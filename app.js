@@ -106,10 +106,13 @@ function extraMedia(n){
 function referenceKey(f){return f.n===9?"privacy":f.unit.id==="break"?null:f.slide.visual;}
 function referenceTable(f){
  const r=window.HC_REFERENCE?.[referenceKey(f)];if(!r)return "";
- return '<section class="reference-table"><h3>'+h(r.title)+'</h3>'+(r.intro?'<p>'+h(r.intro)+'</p>':'')+(referenceKey(f)==="tokens"?tokenDiagram():"")+'<div class="table-scroll"><table><thead><tr>'+r.headers.map(c=>'<th scope="col">'+h(c)+'</th>').join('')+'</tr></thead><tbody>'+r.rows.map(row=>'<tr>'+row.map((c,i)=>i===0?'<th scope="row">'+h(c)+'</th>':'<td>'+h(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(r.note?'<p class="reference-note">'+h(r.note)+'</p>':'')+'</section>';
+ return '<section class="reference-table"><h3>'+h(r.title)+'</h3>'+(r.intro?'<p>'+h(r.intro)+'</p>':'')+(referenceKey(f)==="tokens"?twoMemos()+tokenDiagram():"")+'<div class="table-scroll"><table><thead><tr>'+r.headers.map(c=>'<th scope="col">'+h(c)+'</th>').join('')+'</tr></thead><tbody>'+r.rows.map(row=>'<tr>'+row.map((c,i)=>i===0?'<th scope="row">'+h(c)+'</th>':'<td>'+h(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(r.note?'<p class="reference-note">'+h(r.note)+'</p>':'')+'</section>';
 }
 function tokenDiagram(){
  return '<figure class="token-diagram"><figcaption>마감일 한 줄을 찾을 때 모델 안에서 일어나는 일</figcaption><ol><li><b>입력</b><span>질문과 공지 원문을 함께 받습니다.</span></li><li><b>토큰화</b><span>텍스트를 작은 조각으로 나누어 표현합니다.</span></li><li><b>생성</b><span>앞의 내용을 참고해 답을 한 조각씩 이어 씁니다.</span></li></ol></figure>';
+}
+function twoMemos(){
+ return '<div class="concept"><p>같은 제출 기한을 전하는 두 가지 글</p><dl><dt>짧은 메모</dt><dd>공무팀 장비 목록 제출 — 12월 11일 오후 4시.</dd><dt>안내 메일</dt><dd>안녕하세요. 장비 반입 일정을 검토할 수 있도록 공무팀에서는 현장별 장비 목록을 취합해 주세요. 제출 기한은 12월 11일 오후 4시입니다.</dd></dl></div>';
 }
 function guide(f){
  const s=f.slide,script=currentMode==="script";
@@ -132,6 +135,7 @@ function slideVisual(f){
  };
  if(f.n===1||f.unit.id==="break")return '<div class="slide-join"><img src="assets/join-qr.png" alt="강의실 접속 QR 코드"><div><b>참가자 접속 주소</b><strong>zeusk302-png.github.io/hc/</strong><small>PC에서는 주소로 접속하고 예문을 복사하세요.</small></div></div>';
  const key=referenceKey(f)||f.slide.visual;
+ if(key==="tokens")return twoMemos();
  const img=media[key]?key:extraMedia(f.n)[0];
 
  if(img)return picture(img);
