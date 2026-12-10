@@ -50,17 +50,20 @@ body.presenting{margin:0;overflow:hidden}
 .pd-bio figcaption{margin-top:clamp(10px,1.8vh,22px)}
 .pd-bio figcaption h1{font-size:clamp(46px,4.6vw,90px)}
 .pd-bio figcaption span{font-size:clamp(18px,1.8vw,34px);color:var(--pd-muted)}
-.pd-facts section,.pd-credit-columns section{border-top:1px solid var(--pd-rule);padding:.48em 0}
+.pd-facts section{border-top:1px solid var(--pd-rule);padding:.48em 0}
 .pd-facts section:first-child{border:0;padding-top:0}
-.pd-facts h2,.pd-credit-columns h2,.pd-prompt header h2{font-size:clamp(15px,1.42vw,28px);font-weight:725;color:var(--pd-rust);margin-bottom:.24em}
+.pd-facts h2,.pd-prompt header h2{font-size:clamp(15px,1.42vw,28px);font-weight:725;color:var(--pd-rust);margin-bottom:.24em}
 .pd-facts p{font-size:clamp(20px,1.86vw,35px);line-height:1.35;letter-spacing:-.018em}
 .pd-facts section:first-child p{font-size:clamp(22px,2.12vw,40px);font-weight:700}
 .pd-board>.pd-credits{display:flex;flex-direction:column;justify-content:center}
-.pd-credit-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,90px);margin-top:clamp(16px,2.6vh,42px)}
-.pd-credit-columns section{border-top:2px solid var(--pd-rust);margin:0 0 .55em}
-.pd-credit-columns .pd-pairs>div{padding:.28em 0 .32em}
-.pd-credit-columns .pd-pairs dt{font-size:clamp(18px,1.9vw,36px);color:var(--pd-ink)}
-.pd-credit-columns .pd-pairs dd{font-size:clamp(16px,1.47vw,28px);color:var(--pd-muted);margin-top:.08em}
+.pd-credit-groups{margin-top:clamp(13px,2vh,28px)}
+.pd-credit-groups section{display:grid;grid-template-columns:minmax(128px,14%) 1fr;align-items:start;gap:1.5vw;padding:clamp(8px,1.3vh,20px) 0;border-top:1px solid var(--pd-rule)}
+.pd-credit-groups section:first-child{border-top:2px solid var(--pd-rust)}
+.pd-credit-groups h2{font-size:clamp(17px,1.45vw,28px);font-weight:710;color:var(--pd-rust)}
+.pd-credit-groups dl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.15vh,16px) 2.2vw}
+.pd-credit-groups dt{font-size:clamp(18px,1.7vw,34px);font-weight:720;line-height:1.22}
+.pd-credit-groups dd{font-size:clamp(16px,1.35vw,26px);line-height:1.35;color:var(--pd-muted)}
+.pd-credit-groups dl dd{margin-top:.16em}
 .pd-lesson{display:flex;flex-direction:column;gap:clamp(16px,2.9vh,45px)}
 .pd-visual-layout,.pd-argument{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(26px,3.6vw,75px);align-items:center;flex:1}
 .pd-argument{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
@@ -82,9 +85,6 @@ body.presenting{margin:0;overflow:hidden}
 .pd-figure figcaption{color:var(--pd-muted);font-size:clamp(14px,1.16vw,23px);line-height:1.38;margin:.48em 0 0}
 .pd-links{display:flex;flex-wrap:wrap;gap:.45em 1em;margin-top:.62em;font-size:clamp(14px,1.23vw,23px)}
 .pd-links a{display:inline-flex;align-items:center;gap:.2em;text-decoration:underline;text-underline-offset:.2em;color:var(--pd-rust);font-weight:650}
-.pd-actions{border-top:2px solid var(--pd-ink);display:grid;grid-template-columns:1fr 1fr;padding-top:.55em!important;column-gap:4%;align-items:start;margin-top:auto!important}
-.pd-actions dt{font-size:clamp(14px,1.26vw,24px);font-weight:720;color:var(--pd-rust);margin-bottom:.18em}
-.pd-actions dd{font-size:clamp(17px,1.42vw,28px);line-height:1.4;letter-spacing:-.01em}
 .pd-practice{justify-content:center}
 .pd-practice .pd-heading h1{font-size:clamp(38px,3.9vw,76px)}
 .pd-practice .pd-heading p{font-size:clamp(17px,1.63vw,31px)}
@@ -104,7 +104,6 @@ body.presenting{margin:0;overflow:hidden}
  .pd-heading h1,.pd-credits h1{font-size:clamp(32px,3.66vw,57px)}
  .pd-heading p{margin-top:8px;font-size:clamp(18px,1.73vw,25px)}
  .pd-image-open img{height:42vh}
- .pd-credit-columns{margin-top:12px}
  .pd-facts section{padding:.38em 0}
  .pd-pairs>div{padding:.3em 0}
 }
@@ -122,9 +121,7 @@ body.presenting{margin:0;overflow:hidden}
  .pd-cover h1{font-size:clamp(58px,10.5vw,86px)}
  .pd-visual-layout,.pd-argument,.pd-prompt-layout,.pd-board>.pd-pause{grid-template-columns:1fr;gap:20px}
  .pd-board>.pd-cover{grid-template-columns:1fr 1fr;gap:18px}
- .pd-credit-columns{gap:23px}
- .pd-actions{grid-template-columns:1fr;gap:10px}
- .pd-actions>div{display:grid;grid-template-columns:88px 1fr;gap:6px}
+ .pd-credit-groups section{grid-template-columns:100px 1fr;gap:15px}
  .pd-single{max-width:none}
  .pd-evidence{padding:0;border-left:0}
  .pd-image-open img{height:auto;max-height:48vh}
@@ -141,9 +138,9 @@ body.presenting{margin:0;overflow:hidden}
  .pd-footer nav{gap:0}
  .pd-footer .pd-return{gap:.2em}
  .pd-arrow{padding-inline:.37em}
- .pd-board>.pd-cover,.pd-board>.pd-bio,.pd-credit-columns{grid-template-columns:1fr}
+ .pd-board>.pd-cover,.pd-board>.pd-bio{grid-template-columns:1fr}
  .pd-cover-byline{margin-top:15px}
- .pd-cover-actions,.pd-credit-columns{gap:12px}
+ .pd-cover-actions{gap:12px}
  .pd-cover-copy>p,.pd-heading p{font-size:19px}
  .pd-board>.pd-bio{align-items:start}
  .pd-bio>figure{max-width:none;display:grid;grid-template-columns:130px 1fr;align-items:end;gap:15px}
@@ -153,9 +150,8 @@ body.presenting{margin:0;overflow:hidden}
  .pd-bio figcaption span{font-size:16px}
  .pd-facts section{padding:.5em 0}
  .pd-board>.pd-credits{justify-content:flex-start}
- .pd-actions>div{display:block}
- .pd-actions dt{margin:0 0 3px}
- .pd-actions dd{font-size:16px}
+ .pd-credit-groups section,.pd-credit-groups dl{grid-template-columns:1fr;gap:10px}
+ .pd-credit-groups section{padding:14px 0}
  .pd-prompt{padding:14px}
  .pd-prompt-text{font-size:17px}
  .pd-practice .pd-heading h1{font-size:31px}
@@ -187,3 +183,15 @@ body.presenting{margin:0;overflow:hidden}
 .pd-chart strong{line-height:1.15;font-size:1.4em;font-variant-numeric:tabular-nums;color:var(--pd-rust)}
 .pd-track{display:block;height:clamp(7px,.65vw,11px);background:#e7dfd5}
 .pd-track i{display:block;height:100%;background:var(--pd-rust)}
+
+/* Give the two reference screens enough space to read the marked controls and the real file. */
+.pd-inspection{flex:1;display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.55fr);gap:clamp(22px,3vw,55px);align-items:center}
+.pd-inspection-copy p{font-size:clamp(19px,1.78vw,34px);line-height:1.5}
+.pd-inspection .pd-image-open img{height:clamp(260px,60vh,820px)}
+.pd-lesson:has(>.pd-inspection){gap:clamp(8px,1.5vh,18px)}
+.pd-lesson:has(>.pd-inspection)>.pd-heading h1{font-size:clamp(33px,3.4vw,68px)}
+@media(max-width:800px){
+ .pd-inspection{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+ .pd-inspection .pd-image-open img{height:auto;max-height:none}
+ .pd-inspection-copy p{font-size:18px}
+}

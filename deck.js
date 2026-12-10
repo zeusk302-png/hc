@@ -27,8 +27,10 @@
   }
   function links(items = []) {
     if (!items.length) return '';
-    return '<div class="pd-links">' + items.map(([label, url]) => '<a href="' + escape(url) +
-      '" target="_blank" rel="noopener noreferrer">' + escape(label) + icon('ext') + '</a>').join('') + '</div>';
+    return '<div class="pd-links">' + items.map(([label, url]) => {
+      const attributes = url === 'assets/practice/CLAUDE.md' ? ' download="CLAUDE.md"' : ' target="_blank" rel="noopener noreferrer"';
+      return '<a href="' + escape(url) + '"' + attributes + '>' + escape(label) + icon('ext') + '</a>';
+    }).join('') + '</div>';
   }
   function pairs(items = []) {
     if (!items.length) return '';
@@ -50,11 +52,6 @@
         '%</strong></div><span class="pd-track" aria-hidden="true"><i style="width:' + width + '%"></i></span></li>';
     }).join('') + '</ul>';
   }
-  function actions(page) {
-    const parts = [['함께 볼 화면', page.show], ['따라 하기', page.do]].filter(([, value]) => value);
-    return parts.length ? '<dl class="pd-actions">' + parts.map(([label, value]) =>
-      '<div><dt>' + label + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>' : '';
-  }
   function header(title, description = '') {
     return '<header class="pd-heading"><h1>' + escape(title) + '</h1>' +
       (description ? '<p>' + escape(description) + '</p>' : '') + '</header>';
@@ -74,13 +71,14 @@
     return '<article class="pd-bio"><figure><img src="' + escape(lecturer.photo) +
       '" alt="' + escape(lecturer.name) + ' 강사"><figcaption><h1>' + escape(lecturer.name) + '</h1><span lang="en">' +
       escape(lecturer.english) + '</span></figcaption></figure><div class="pd-facts">' +
-      lecturer.facts.map(([label, rows]) => '<section><h2>' + escape(label) + '</h2>' +
+      lecturer.facts.map(([label, rows]) => '<section>' + (label ? '<h2>' + escape(label) + '</h2>' : '') +
       rows.map(row => '<p>' + escape(row) + '</p>').join('') + '</section>').join('') + '</div></article>';
   }
-  function experience(heading, groups) {
-    return '<article class="pd-credits">' + header(heading) + '<div class="pd-credit-columns">' +
-      groups.map(col => '<div>' + col.map(([label, rows]) => '<section><h2>' + escape(label) + '</h2>' +
-        pairs(rows) + '</section>').join('') + '</div>').join('') + '</div></article>';
+  function experience() {
+    return '<article class="pd-credits">' + header('주요 출강') + '<div class="pd-credit-groups">' +
+      lecturer.teaching.map(([label, rows]) => '<section><h2>' + escape(label) + '</h2><dl>' +
+        rows.map(([name, subject]) => '<div><dt>' + escape(name) + '</dt><dd>' + escape(subject) +
+          '</dd></div>').join('') + '</dl></section>').join('') + '</div></article>';
   }
 
   function promptPaper(page, extra) {
@@ -96,8 +94,8 @@
     if (unit.id === 'break') {
       return '<article class="pd-pause"><div><p class="pd-break-time">' + escape(unit.start + '–' + unit.end) + '</p>' + heading +
         points(page.points) + pairs(page.pairs) + '</div><div class="pd-pause-files"><h2>재개 후 사용할 원문</h2>' +
-        links([['경남테크노파크 제안요청서','assets/gntp.pdf#page=12'],['항만 공사 문서','assets/port.pdf']]) +
-        '<p>' + escape(page.do) + '</p></div></article>';
+        links([['경남테크노파크 제안요청서','assets/gntp.pdf#page=12'],['항만 설계서','assets/port.pdf#page=9']]) +
+        '</div></article>';
     }
     let main;
     if (isPrompt) {
@@ -105,6 +103,10 @@
     } else if (page.chart?.length) {
       main = '<div class="pd-argument"><div>' + heading + links(page.links) + '</div>' +
         '<div>' + chart(page.chart) + '</div></div>';
+    } else if (page.image === 'assets/ui-workspace-map.webp' || page.image === 'assets/ui-claude-file.webp') {
+      main = header(page.title) + '<div class="pd-inspection"><div class="pd-inspection-copy"><p>' +
+        escape(page.body) + '</p>' + points(page.points) + pairs(page.pairs) + links(page.links) + '</div>' +
+        figure(page.image, page.alt, page.caption) + '</div>';
     } else if (page.image) {
       const hasDetails = page.points?.length || page.pairs?.length;
       main = (hasDetails ? header(page.title) : '') + '<div class="pd-visual-layout"><div class="pd-readout">' +
@@ -117,7 +119,7 @@
         (evidence ? '<div class="pd-evidence">' + evidence + '</div>' : '') + '</div>';
     }
     return '<article class="pd-lesson pd-unit-' + escape(unit.id) + (isPrompt ? ' pd-practice' : '') +
-      '">' + (isPrompt ? heading : '') + main + (isPrompt ? links(page.links) : '') + actions(page) + '</article>';
+      '">' + (isPrompt ? heading : '') + main + (isPrompt ? links(page.links) : '') + '</article>';
   }
   const slides = [{ unit:{id:'setup', label:'해천 임직원 실무교육',start:'10:00',end:'12:00'}, type:'cover',html:cover }];
   let profileInserted = false;
@@ -137,14 +139,9 @@
         slides.push({unit, page, type:page.prompt && !splitPrompt ? 'prompt' : 'lesson'});
       }
       if (!profileInserted && unit.id === 'setup') {
-        const stint = label => lecturer.teaching.find(([title]) => title === label);
-        const groups = (...labels) => labels.map(stint).filter(Boolean);
         slides.push(
           {unit, label:'강사 소개', type:'bio', html:biography},
-          {unit, label:'강사 소개', type:'credits', html:() => experience('주요 출강', [
-            groups('공기업·기업 교육','교원 연수'),groups('대학교')])},
-          {unit, label:'강사 소개', type:'credits', html:() => experience('국비교육과 청년 직무교육', [
-            groups('국비교육'),groups('청년·직무 교육')])}
+          {unit, label:'출강 이력', type:'credits', html:experience}
         );
         profileInserted = true;
       }
@@ -172,7 +169,7 @@
       '<div class="pd-board" tabindex="0" role="region" aria-label="' + escape((item.page?.title || item.label || '표지') + ' 발표 내용') + '">' +
       (item.html ? item.html() : lesson(item)) + '</div>' +
       '<footer class="pd-footer"><a class="pd-return" href="#' + escape(item.type === 'cover' ? 'contents' : item.unit.id) + '">' + icon('guide') +
-      '<span>따라하기 자료</span></a><div class="pd-page" aria-label="' + current + ' / ' + slides.length + '장"><b>' +
+      '<span>교재로 돌아가기</span></a><div class="pd-page" aria-label="' + current + ' / ' + slides.length + '장"><b>' +
       String(current).padStart(2,'0') + '</b><span>/</span>' + slides.length +
       '</div><nav aria-label="발표 장 이동"><span data-pd-nav="prev">' + nav(current-1, 'back') +
       '</span><span data-pd-nav="next">' + nav(current+1,'next') + '</span></nav></footer>' +

@@ -5,8 +5,8 @@ window.HC_INSTRUCTOR = {
   english: 'Hugo Seyoung kim',
   photo: 'assets/kim-seyoung.png',
   facts: [
-    ['현직', ['현 (주) 파운드리머 주식회사 부사장', '현 휴고스튜디오 대표']],
-    ['학력·연구실', ['부산대학교 대학원 정보융합학과 인공지능 전공', '시각 지능 및 인지 연구실', '부산대학교 공과대학 정보컴퓨터 공학부']],
+    ['', ['現 ㈜파운드리머 부사장', '現 휴고스튜디오 대표', '前 ㈜그리드위즈 선임 연구원', '前 수협중앙회 전산직']],
+    ['', ['부산대학교 대학원 정보융합학과 인공지능 전공', '시각 지능 및 인지 연구실', '부산대학교 공과대학 정보컴퓨터 공학부']],
     ['주요 연구 분야', ['컴퓨터 비전, 모델 경량화, 엣지 AI']],
     ['주요 사업 분야', ['스마트 팩토리 시스템 설계 및 구현', '온프레미스 서버 구축 및 사내 AI Agent 개발', 'AI Agent 컨설팅 및 교육']]
   ],
@@ -18,6 +18,7 @@ window.HC_INSTRUCTOR = {
     ['대학교', [
       ['경남대학교', '교원 대상 생성형 AI 활용 실습'],
       ['연성대학교 교수혁신센터', '교수역량강화 특강 · AI Agent, MCP, 바이브코딩'],
+      ['서울과학기술대학교', '교수역량강화 특강 · AI Agent, MCP, 바이브코딩'],
       ['울산대학교', '교직원 대상 AI 에이전트 활용 · 공공데이터 업무 자동화']
     ]],
     ['교원 연수', [
@@ -25,10 +26,8 @@ window.HC_INSTRUCTOR = {
       ['부산보건고등학교', '교직원 대상 AI 에이전트 활용 연수']
     ]],
     ['국비교육', [
-      ['코드코리아', '미래일경험 프로젝트 · 바이브코딩 기반 피지컬 AI 교육'],
-      ['부산대학교 소프트웨어교육원', 'K-Digital Training 프로젝트 멘토·심사위원']
-    ]],
-    ['청년·직무 교육', [
+      ['미래 일경험 프로젝트', '바이브 코딩 기반 피지컬 AI 교육'],
+      ['부산대학교 소프트웨어교육원', 'K-Digital Training 프로젝트 멘토·심사위원'],
       ['부산청년잡카페', '바이브코딩으로 개인 브랜딩 사이트 제작'],
       ['부산경영자협회 청년잡센터', '바이브코딩으로 웹페이지 만들기']
     ]]
@@ -71,14 +70,9 @@ window.HC_INSTRUCTOR = {
   function resources(links) {
     return '<div class="lesson-links">'+links.map(([label, href]) => {
       const isExternal = /^https?:\/\//.test(href);
-      return '<a href="'+escape(href)+'"'+(isExternal ? ' target="_blank" rel="noopener noreferrer"':'')+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
+      const download = href === 'assets/practice/CLAUDE.md' ? ' download="CLAUDE.md"' : '';
+      return '<a href="'+escape(href)+'"'+(isExternal ? ' target="_blank" rel="noopener noreferrer"':'')+download+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
     }).join('')+'</div>';
-  }
-  function participation(page) {
-    const entries = [];
-    if (page.show) entries.push('<div><dt>함께 볼 화면</dt><dd>'+escape(page.show)+'</dd></div>');
-    if (page.do) entries.push('<div><dt>따라 하기</dt><dd>'+escape(page.do)+'</dd></div>');
-    return entries.length ? '<dl class="practice-actions">'+entries.join('')+'</dl>' : '';
   }
   function article(page, unitId, index) {
     const anchor = unitId+'-p-'+(index+1);
@@ -90,7 +84,7 @@ window.HC_INSTRUCTOR = {
       (page.points?.length ? list(page.points) : '')+
       (page.pairs?.length ? pairs(page.pairs) : '')+
       (page.prompt ? prompt(page.prompt) : '')+
-      participation(page)+
+      (page.do ? '<p class="practice-direction">'+escape(page.do)+'</p>' : '')+
       (page.links?.length ? resources(page.links) : '')+
       '</article>';
   }
@@ -110,7 +104,7 @@ window.HC_INSTRUCTOR = {
     '<strong>'+escape(unit.label)+'</strong>'+arrow+'</a>').join('');
   document.querySelector('#units').innerHTML = course.map(chapter).join('');
 
-  const facts = instructor.facts.map(([label, lines])=>'<section><h3>'+escape(label)+'</h3>'+
+  const facts = instructor.facts.map(([label, lines])=>'<section>'+(label ? '<h3>'+escape(label)+'</h3>' : '')+
     lines.map(line=>'<p>'+escape(line)+'</p>').join('')+'</section>').join('');
   const history = instructor.teaching.map(([label, entries])=>'<section><h4>'+escape(label)+'</h4><dl>'+
     entries.map(([org,detail])=>'<div><dt>'+escape(org)+'</dt><dd>'+escape(detail)+'</dd></div>').join('')+'</dl></section>').join('');

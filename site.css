@@ -127,10 +127,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 #guide .copy-panel button { border: 1px solid #80554b; color: #66372f; background: #fffaf2; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 670; min-height: 42px; white-space: nowrap }
 #guide .copy-panel button:hover { background: #fff }
 #guide .copy-panel pre { margin-top: 10px; color: #342c27; font: inherit; font-size: 17px; white-space: pre-wrap; line-height: 1.6 }
-#guide .practice-actions { margin-top: 17px }
-.practice-actions>div { display: grid; grid-template-columns: 90px 1fr; gap: 8px; margin-top: 6px; font-size: 16px; line-height: 1.55 }
-.practice-actions dt { color: #5c3f36; font-weight: 710 }
-.practice-actions dd { color: #585047 }
+#guide .practice-direction { margin-top: 17px; font-size: 17px; line-height: 1.55; color: var(--muted) }
 .lesson-links { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 18px; margin-top: 12px }
 #guide .lesson-links a { display: inline-flex; min-height: 40px; align-items: center; gap: 2px; color: var(--accent); font-size: 16px; font-weight: 630; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b99889 }
 #guide .lesson-links .g-icon { width: 15px; height: 15px }
@@ -156,6 +153,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 #guide .instructor-history>h3 { font: 700 32px/1.3 var(--serif); letter-spacing: -.04em; margin-bottom: 20px }
 .history-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px 34px }
 .history-columns section { border-top: 1px solid #a39385; padding-top: 10px }
+.history-columns section:last-child { grid-column: 1 / -1 }
+.history-columns section:last-child dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 0 24px }
 .history-columns dl>div { margin-top: 12px }
 .history-columns dt { font-size: 18px; font-weight: 670; line-height: 1.4 }
 .history-columns dd { color: var(--muted); font-size: 16px; line-height: 1.5 }
@@ -243,7 +242,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
   .material-links { column-gap: 14px }
   #guide .material-links a:not(.material-extra) { align-items: flex-end; gap: 5px }
   .material-links svg { max-width: 17px }
-  .practice-actions>div { grid-template-columns: 77px 1fr; font-size: 15.5px }
+  #guide .practice-direction { font-size: 16px }
   .lesson-pairs>div { grid-template-columns: 84px 1fr; gap: 9px }
   .lesson-chart li { grid-template-columns: minmax(98px,1fr) minmax(46px,.85fr) 53px; gap: 7px }
   .lesson-chart li b { font-size: 17px }
