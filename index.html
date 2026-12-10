@@ -2,55 +2,90 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
-  <title>해천 실무교육 · 현장 문서로 배우는 Claude</title>
-  <meta name="description" content="12월 11일 오전 10시부터 12시까지. 해천 현장 공지를 예로 들어 Claude Team의 첫 사용부터 모델 선택, 계획 모드까지 익히는 실습 안내서.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <title>생성형 AI 첫걸음 · 해천 임직원 교육</title>
+  <meta name="description" content="12월 11일 해천 임직원 교육. Windows에서 Claude를 시작하고, 경남테크노파크와 항만 자료를 읽으며 생성형 AI의 원리와 업무 활용법을 익힙니다.">
   <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=1211-2">
-  <link rel="stylesheet" href="./fieldguide.css">
-  <link rel="stylesheet" href="./controls.css">
-  <link rel="stylesheet" href="./deck.css">
-  <script defer src="./fieldguide.js"></script>
-  <script defer src="./controls.js"></script>
-  <script defer src="./deck.js"></script>
-  <script defer src="./app.js?v=1211-2"></script>
+  <link rel="stylesheet" href="./site.css?v=1211-intro">
+  <link rel="stylesheet" href="./deck.css?v=1211-intro">
+  <script defer src="./course.js?v=1211-intro"></script>
+  <script defer src="./guide.js?v=1211-intro"></script>
+  <script defer src="./deck.js?v=1211-intro"></script>
+  <script defer src="./app.js?v=1211-intro"></script>
 </head>
 <body>
   <div id="guide">
-    <a class="skip" href="#contents">수업 목차로 건너뛰기</a>
+    <a class="skip" href="#contents">수업 차례로 건너뛰기</a>
     <header class="mast">
-      <div class="mast-inner">
-        <a class="identity" href="#top" aria-label="해천 실무교육 첫 화면"><img src="assets/haechun-logo.png" alt="HAECHUN 해천" width="162" height="30"></a>
-        <nav class="mast-nav" aria-label="안내서 메뉴">
-          <a href="#contents" class="mast-index"><span>수업 </span>목차</a>
-          <button type="button" data-qr class="qr-link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zm4 4h2v2h-2zm0-6v3m-6 3v2"/></svg>접속 QR</button>
-          <a class="project-link" href="#ppt/1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M5 5v11h14V5M12 16v5m-5 0 5-4 5 4"/></svg>발표 화면</a>
+      <div class="g-wrap mast-inner">
+        <a href="#top" class="brand" aria-label="해천 임직원 교육 첫 화면">
+          <img src="assets/haechun-logo.png" alt="해천" width="135" height="26"><span>임직원 교육</span>
+        </a>
+        <nav aria-label="메인 메뉴" class="mast-nav">
+          <a href="#contents" class="nav-index">수업 차례</a>
+          <a href="#materials" class="nav-material">실습 자료</a>
+          <button type="button" class="nav-qr" data-qr aria-label="접속 QR 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 14h3v3h-3zM21 14v4m-7 3h4m3-1v1"/></svg><span>접속 QR</span></button>
+          <a href="#ppt/1" class="present-link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0 4-4 4 4"/></svg><span>발표 화면</span></a>
         </nav>
       </div>
     </header>
     <main id="top">
-      <section class="cover" aria-labelledby="workshop-title">
-        <div class="cover-copy">
-          <p class="cover-kicker"><span></span>해천 임직원 실무교육</p>
-          <h1 id="workshop-title">현장 문서로<br>배우는 Claude</h1>
-          <p class="cover-lead">장비 반입 공지를 읽고, 두 팀의 할 일과<br class="wide-only"> 제출 기한을 Claude와 함께 찾아봅니다.</p>
-          <a href="#setup" class="read-link">첫 실습 시작하기 <span aria-hidden="true">↓</span></a>
+      <section class="g-wrap guide-hero" aria-labelledby="guide-heading">
+        <div class="hero-copy">
+          <p class="session-date"><time datetime="2026-12-11">2026년 12월 11일 금요일</time><span>10:00–12:00</span></p>
+          <h1 id="guide-heading">생성형 AI<br> <em>첫걸음</em></h1>
+          <p class="hero-standfirst">긴 공문에서 우리 팀이 챙길 조건을 어떻게 찾을까요? 생성형 AI의 원리부터 배우고, 경남테크노파크 제안요청서와 항만 자료로 직접 연습합니다.</p>
+          <div class="hero-actions">
+            <a class="guide-action primary" href="#setup">Windows 설치부터 시작<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+            <a class="quiet-action" href="#instructor">강사 소개</a>
+          </div>
         </div>
-        <figure class="cover-plate"><img src="assets/cable-field-plate.webp" width="1536" height="1024" alt="작업선에서 내려보낸 주황색 해저케이블이 해저면을 따라 놓이는 과정을 그린 교육용 단면 삽화" fetchpriority="high"></figure>
+        <figure class="hero-proof">
+          <figcaption><b>경남테크노파크 제안요청서</b><a href="assets/gntp.pdf#page=12" target="_blank" rel="noopener">PDF 12쪽 열기 ↗</a></figcaption>
+          <button class="proof-source" type="button" data-image="assets/gntp-question.webp" data-alt="경남테크노파크 제안요청서 PDF 12쪽 질의 및 답변 단락" aria-label="질의 및 답변 원문 크게 보기">
+            <img src="assets/gntp-question.webp" width="1119" height="140" alt="경남테크노파크 제안요청서의 질의 기간. 공고 다음일로부터 공고 마감 전일 15:00까지" fetchpriority="high">
+            <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+          </button>
+          <div class="proof-reading"><span>원문에서 찾은 답</span><strong>질의 마감</strong><p>공고 마감 전일 <b>15:00</b></p></div>
+        </figure>
       </section>
-      <div class="cover-meta"><div><strong>12.11 <small>금</small></strong><i></i><span>오전 10시–12시</span></div><div><span>Claude Team</span><i></i><span>Windows 실습</span></div></div>
-      <section id="contents" class="contents wrap" aria-labelledby="contents-title">
-        <div class="contents-heading"><h2 id="contents-title">수업 목차</h2><p>필요한 항목을 누르면 해당 설명으로 이동합니다.</p></div>
-        <nav id="contents-links" class="contents-links" aria-label="수업 단원"></nav>
+      <section id="contents" class="g-wrap itinerary" aria-labelledby="contents-title">
+        <div class="section-heading">
+          <h2 id="contents-title">오늘의 수업</h2>
+          <p>시작할 단원을 누르면 설명과 실습 예문으로 이동합니다.</p>
+        </div>
+        <nav id="contents-links" class="contents-links" aria-label="시간대별 수업 차례"></nav>
       </section>
-      <div id="units"></div>
+      <section id="materials" class="material-band" aria-labelledby="material-title">
+        <div class="g-wrap material-inner">
+          <div class="material-title"><h2 id="material-title">실습 자료</h2><p>두 원문을 같은 연습 폴더에 저장하세요.</p></div>
+          <div class="material-links">
+            <a href="assets/gntp.pdf" download><span><small>첫 번째 실습 · PDF</small><b>경남TP 제안요청서</b></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></a>
+            <a href="assets/port.pdf" download><span><small>두 번째 실습 · PDF</small><b>항만 설계서</b></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></a>
+            <a class="material-extra" href="assets/practice-all.zip" download>추가 자료까지 5종 받기 <span>ZIP ↓</span></a>
+          </div>
+        </div>
+      </section>
+      <div id="units" class="guide-units"></div>
+      <section id="instructor" class="instructor-section" aria-labelledby="instructor-title">
+        <div class="g-wrap">
+          <div class="section-heading"><h2 id="instructor-title">강사 소개</h2></div>
+          <div id="instructor-profile"></div>
+        </div>
+      </section>
     </main>
-    <footer class="foot"><div class="wrap foot-inner"><div><b>해천 실무교육</b><p>12월 11일 · Claude 첫걸음</p></div><nav aria-label="마무리 메뉴"><button type="button" data-qr>접속 QR</button><a href="#top">처음으로 ↑</a></nav></div></footer>
+    <footer class="guide-foot"><div class="g-wrap">
+      <p><strong>해천 임직원 교육</strong><span>생성형 AI 첫걸음</span></p>
+      <nav aria-label="페이지 이동"><button type="button" data-qr>접속 QR</button><a href="#top">맨 위로 ↑</a></nav>
+    </div></footer>
   </div>
   <div id="deck" hidden role="main" aria-label="수업 발표 화면"></div>
-  <dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-tools"><h2 id="viewer-title"></h2><button type="button" id="close-viewer" autofocus>닫기 ×</button></div><div id="viewer-content"></div></dialog>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-tools"><h2 id="viewer-title"></h2><button type="button" id="close-viewer" autofocus>닫기 <span aria-hidden="true">×</span></button></div>
+    <div id="viewer-content"></div>
+  </dialog>
   <p id="toast" role="status" aria-live="polite"></p>
-  <noscript>실습 예문과 화면을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  <noscript>수업 예문과 발표 자료를 보려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
 </body>
 </html>

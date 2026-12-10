@@ -8,28 +8,13 @@
   const toast = document.querySelector('#toast');
   const pageTitle = document.title;
   const joinURL = 'https://zeusk302-png.github.io/hc/';
-  const units = [
-    ['setup','10:00','10:20','설치·로그인','회사의 Claude를 내 PC에서 열기',window.HC_GUIDE.setup],
-    ['notice','10:20','10:35','첫 업무 요청','공지에서 내 팀의 마감 찾기',window.HC_GUIDE.notice],
-    ['concepts','10:35','10:55','토큰·컨텍스트·한도','Claude는 무엇을 읽고 기억할까요?',window.HC_GUIDE.concepts],
-    ['models','11:05','11:15','모델 선택','같은 공지, 세 가지 모델',window.HC_CONTROLS.models],
-    ['effort','11:15','11:25','검토 강도','얼마나 깊이 살펴볼까요?',window.HC_CONTROLS.effort],
-    ['plan','11:25','11:35','Plan 모드','파일을 만들기 전, 계획부터',window.HC_CONTROLS.plan],
-    ['memory','11:35','11:50','지침과 메모리','우리 팀의 작성 기준 남기기',window.HC_GUIDE.memory],
-    ['work','11:50','12:00','현업에 적용','다음 주에 맡길 업무 고르기',window.HC_GUIDE.work]
-  ];
-  const menus = units.map(([id,start,,label]) => `<a href="#${id}"><span>${label}</span><time>${start}</time></a>`);
-  document.querySelector('#contents-links').innerHTML = menus.join('');
-  const breakTime = '<aside id="break" class="break"><div class="wrap break-inner"><time>10:55–11:05</time><h2>쉬는 시간</h2><p>11시 5분에 모델 선택부터 이어갑니다.</p></div></aside>';
-  document.querySelector('#units').innerHTML = units.map(([id,start,end,,title,body]) =>
-    (id === 'models' ? breakTime : '') + `<section class="unit" id="${id}" aria-labelledby="${id}-title"><div class="wrap"><header class="unit-header"><time>${start}–${end}</time><h2 id="${id}-title">${title}</h2></header>${body()}</div></section>`
-  ).join('');
-
   const oldSteps = [
-    'top','setup','setup','setup','setup','concepts','context-window','account-usage',
-    'notice','notice','refine-notice','break','context-window','resume-session','resume-session',
-    'account-usage','memory','memory','memory','memory','work','work','work'
+    'top','setup','setup','login','login','concepts','concepts','concepts',
+    'prompt','prompt','prompt','break','concepts','concepts','concepts',
+    'concepts','memory','memory','memory','memory','work','work','work'
   ];
+  const aliases = {notice:'prompt','refine-notice':'prompt','context-window':'concepts',
+    'account-usage':'concepts','resume-session':'concepts',effort:'models',plan:'models'};
   let slide = 0;
   let toastTimer = 0;
   let lastTrigger;
@@ -115,10 +100,14 @@
       key = (legacy && oldSteps[Number(legacy[1])-1]) || 'top';
       history.replaceState(null,'',`#${key}`);
     }
+    if (Object.hasOwn(aliases,key)) {
+      key = aliases[key];
+      history.replaceState(null,'',`#${key}`);
+    }
     const target = document.getElementById(key);
     if (target instanceof HTMLElement) {
       target.scrollIntoView();
-      if (wasDeck && key === 'contents') document.querySelector('.contents-links a').focus({preventScroll:true});
+      if (wasDeck && key === 'contents') document.querySelector('#contents a')?.focus({preventScroll:true});
     } else if (!key || wasDeck) {
       window.scrollTo(0,0);
     }
