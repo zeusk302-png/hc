@@ -7,13 +7,13 @@
   <title>생성형 AI 첫걸음 · 해천 임직원 교육</title>
   <meta name="description" content="12월 11일 해천 임직원 교육. Windows에서 Claude를 시작하고, 경남테크노파크와 항만 자료를 읽으며 생성형 AI의 원리와 업무 활용법을 익힙니다.">
   <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=1211-two-tracks-1">
-  <link rel="stylesheet" href="./deck.css?v=1211-two-tracks-1">
-  <script defer src="./course.js?v=1211-two-tracks-1"></script>
-  <script defer src="./activities.js?v=1211-two-tracks-1"></script>
-  <script defer src="./guide.js?v=1211-two-tracks-1"></script>
-  <script defer src="./deck.js?v=1211-two-tracks-1"></script>
-  <script defer src="./app.js?v=1211-two-tracks-1"></script>
+  <link rel="stylesheet" href="./site.css?v=1211-class-order-2">
+  <link rel="stylesheet" href="./deck.css?v=1211-class-order-2">
+  <script defer src="./course.js?v=1211-class-order-2"></script>
+  <script defer src="./activities.js?v=1211-class-order-2"></script>
+  <script defer src="./guide.js?v=1211-class-order-2"></script>
+  <script defer src="./deck.js?v=1211-class-order-2"></script>
+  <script defer src="./app.js?v=1211-class-order-2"></script>
 </head>
 <body>
   <div id="guide">
@@ -25,7 +25,7 @@
         </a>
         <nav aria-label="메인 메뉴" class="mast-nav">
           <a href="#contents" class="nav-index">수업 차례</a>
-          <a href="#participant-notice" class="nav-material">참가자 예문</a>
+          <a href="#participant-notice" class="nav-material">실습 예문</a>
           <button type="button" class="nav-qr" data-qr aria-label="접속 QR 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 14h3v3h-3zM21 14v4m-7 3h4m3-1v1"/></svg><span>접속 QR</span></button>
           <a href="#ppt/1" class="present-link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0 4-4 4 4"/></svg><span>발표 화면</span></a>
         </nav>
@@ -55,15 +55,15 @@
       <section id="contents" class="g-wrap itinerary" aria-labelledby="contents-title">
         <div class="section-heading">
           <h2 id="contents-title">오늘의 수업</h2>
-          <p>같은 시간에 진행하는 두 활동입니다. 참가자 칸을 누르면 내 과제와 복사용 예문이 열립니다.</p>
         </div>
-        <nav id="contents-links" class="contents-links" aria-label="시간대별 수업 차례"></nav>
+        <nav aria-label="수업 차례"><ol id="contents-links" class="contents-links"></ol></nav>
       </section>
+      <div id="units" class="guide-units"></div>
       <section id="materials" class="material-band" aria-labelledby="material-title">
         <div class="g-wrap material-inner">
           <header class="material-title">
-            <h2 id="material-title">강사 시연용 PDF</h2>
-            <p>강사는 아래 문서로 시연합니다. 참가자는 <a href="#participant-notice">가상 공지</a>와 <a href="#participant-minutes">회의 메모</a>를 교재에서 복사해 개인 실습을 진행합니다.</p>
+            <h2 id="material-title">시연에 사용한 PDF</h2>
+            <p>문서 이름 아래에서 수업에 사용한 사본을 받거나 해당 쪽을 펼쳐 볼 수 있습니다.</p>
           </header>
           <div class="material-records">
             <article class="material-file">
@@ -74,7 +74,7 @@
                 </div>
                 <img src="assets/gntp-cover.webp" width="500" height="707" alt="경남테크노파크 제안요청서 표지" loading="lazy">
               </div>
-              <p>조사 용역을 맡을 업체에 과업과 입찰 절차를 안내하는 문서입니다. 강사가 11:05–11:25에 입찰 담당자용 한 장 브리핑을 만들고, PDF 12쪽에서 질의 마감과 투찰 마감을 구별합니다.</p>
+              <p>조사 용역을 맡을 업체에 과업과 입찰 절차를 안내하는 문서입니다. 입찰 담당자용 한 장 브리핑에 담을 자료로, PDF 12쪽에서 질의 마감과 투찰 마감을 구별합니다.</p>
               <div class="material-actions">
                 <a href="assets/demo/gntp.pdf" download="gntp.pdf" aria-label="강사 시연용 gntp.pdf 사본 받기">강사용 사본 받기 <span aria-hidden="true">↓</span></a>
                 <a href="assets/gntp.pdf#page=12" target="_blank" rel="noopener" aria-label="경남TP 제안요청서 PDF 12쪽, 인쇄 10쪽 새 창에서 열기">PDF 12쪽 열기 <span class="printed-page">(인쇄 10쪽)</span> <span aria-hidden="true">↗</span></a>
@@ -88,7 +88,7 @@
                 </div>
                 <img src="assets/port-cover.webp" width="500" height="354" alt="부산항 안전컨설팅용역 설계서 표지" loading="lazy">
               </div>
-              <p>안전컨설팅 업체가 수행할 일과 보고 절차를 정한 문서입니다. 강사가 11:38–11:55에 PDF 9쪽 월간공정보고를 예로 들어, 지침 파일 적용 전후에 제출처와 기한을 어떻게 정리하는지 보여줍니다.</p>
+              <p>안전컨설팅 업체가 수행할 일과 보고 절차를 정한 문서입니다. PDF 9쪽 월간공정보고를 기준으로 지침 파일 적용 전후에 제출처와 기한이 어떻게 정리되는지 비교합니다.</p>
               <div class="material-actions">
                 <a href="assets/demo/port.pdf" download="port.pdf" aria-label="강사 시연용 port.pdf 사본 받기">강사용 사본 받기 <span aria-hidden="true">↓</span></a>
                 <a href="assets/port.pdf#page=9" target="_blank" rel="noopener" aria-label="항만 안전컨설팅용역 설계서 PDF 9쪽, 인쇄 4쪽 새 창에서 열기">PDF 9쪽 열기 <span class="printed-page">(인쇄 4쪽)</span> <span aria-hidden="true">↗</span></a>
@@ -109,7 +109,6 @@
           </section>
         </div>
       </section>
-      <div id="units" class="guide-units"></div>
       <section id="instructor" class="instructor-section" aria-labelledby="instructor-title">
         <div class="g-wrap">
           <div class="section-heading"><h2 id="instructor-title">강사 소개</h2></div>

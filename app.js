@@ -13,7 +13,7 @@
     'prompt','prompt','prompt','break','concepts','concepts','concepts',
     'concepts','memory','memory','memory','memory','work','work','work'
   ];
-  const aliases = {'work-p-2':'priority-p-1',notice:'participant-notice','refine-notice':'prompt','context-window':'concepts',
+  const aliases = {'prompt-demo':'prompt-p-1','models-demo':'models-p-1','memory-demo':'memory-p-1','work-p-2':'priority-p-1',notice:'participant-notice','refine-notice':'prompt','context-window':'concepts',
     'account-usage':'concepts','resume-session':'concepts',effort:'models',plan:'models'};
   let slide = 0;
   let toastTimer = 0;

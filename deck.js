@@ -3,17 +3,7 @@
 
   const course = window.HC_COURSE;
   const lecturer = window.HC_INSTRUCTOR;
-  const practice = window.HC_PRACTICE || {};
-  const demoFiles = {
-    prompt: ['강사용 gntp.pdf 받기', 'assets/demo/gntp.pdf'],
-    memory: ['강사용 port.pdf 받기', 'assets/demo/port.pdf']
-  };
-  const downloads = new Set(['assets/practice/CLAUDE.md', 'assets/changwon-brief.txt', ...Object.values(demoFiles).map(item => item[1])]);
-  const assignments = {
-    prompt: '교재의 가상 공지를 Claude에 보내 세 줄 요약과 담당·할 일·기한표를 받으세요. 회신 시각과 품의 시각을 원문에서 확인합니다.',
-    models: '교재의 회의 메모를 복사해 회의록을 만드세요. 확정된 반입 일정과 검토 중인 하역 장소를 나눈 뒤 대화를 열어 둡니다.',
-    memory: '방금 만든 회의록이 있는 대화에 교재 예문을 보내 업무보고 초안을 받으세요. 두 마감과 아직 정해지지 않은 사항을 원문과 맞춰 봅니다.'
-  };
+  const downloads = new Set(['assets/practice/CLAUDE.md', 'assets/changwon-brief.txt', 'assets/demo/gntp.pdf', 'assets/demo/port.pdf']);
   const marks = {
     back: '<path d="m14 5-7 7 7 7"/>',
     next: '<path d="m10 5 7 7-7 7"/>',
@@ -99,23 +89,20 @@
 
   function promptPaper(page, instructor) {
     const paragraphs = String(page.prompt).trim().split(/\n+/);
-    const label = instructor ? '강사가 Claude에 보낼 예문' : 'Claude에 붙여넣을 예문';
-    return '<section class="pd-prompt"><header><h2>' + label + '</h2>' + copy(page.prompt,instructor ? '강사 예문 복사' : '예문 복사') + '</header>' +
+    const isChecklist = page.id === 'participant-input-rules';
+    const label = isChecklist ? '내 문서에 남길 체크리스트' : instructor ? '시연에 쓰는 예문' : 'Claude에 붙여넣을 예문';
+    const buttonLabel = isChecklist ? '입력 기준 복사' : instructor ? '시연 예문 복사' : '예문 복사';
+    return '<section class="pd-prompt"><header><h2>' + label + '</h2>' + copy(page.prompt,buttonLabel) + '</header>' +
       '<div class="pd-prompt-text">' + paragraphs.map(line => '<p>' + escape(line) + '</p>').join('') + '</div></section>';
   }
   function lesson(item) {
     const { page, unit, type } = item;
     const isPrompt = type === 'prompt';
     const heading = header(page.title, isPrompt && item.followup ? '' : page.body);
-    if (unit.id === 'break') {
-      return '<article class="pd-pause"><div><p class="pd-break-time">' + escape(unit.start + '–' + unit.end) + '</p>' + heading +
-        points(page.points) + pairs(page.pairs) + '</div><div class="pd-pause-files"><h2>11:05에 가상 공지로 시작합니다</h2>' +
-        links([['참가자 공지 실습 열기','#participant-notice']]) +
-        '</div></article>';
-    }
+    if (unit.id === 'break') return '<article class="pd-pause">' + header('잠시 쉬어 갑니다', '다음에는 가상 공지에서 담당자가 할 일과 기한을 찾아봅니다.') + '</article>';
     let main;
     if (isPrompt) {
-      main = '<div class="pd-prompt-layout">' + promptPaper(page, unit.audience === 'instructor' || page.audience === 'instructor') + '</div>';
+      main = '<div class="pd-prompt-layout">' + promptPaper(page, item.instructor) + '</div>';
     } else if (page.layout === 'mindmap') {
       main = heading + figure(page.image, page.alt, page.caption, 'pd-workflow-map', page.mobileImage);
     } else if (page.chart?.length) {
@@ -142,41 +129,20 @@
   const slides = [{ unit:{id:'setup', label:'해천 임직원 실무교육',start:'10:00',end:'12:00'}, type:'cover',html:cover }];
   let profileInserted = false;
   course.forEach(unit => {
-    const activities = practice[unit.id];
-    if (assignments[unit.id] && activities?.length) {
-      const activity = activities[0];
-      slides.push({unit, type:'lesson', label:'참가자 실습', guideAnchor:activity.id, page:{
-        title:activity.title, body:assignments[unit.id],
-        pairs:[['참가자 교재', '예문 복사를 누르고 Claude에 붙여넣으세요. 예문에 원자료가 들어 있습니다.'],['강사 화면',unit.title]],
-        links:[['내 실습 예문 열기','#' + activity.id]]
-      }});
-    }
-    if (unit.id === 'work' && activities?.length) {
-      activities.forEach(activity => {
-        const criteria = activity.points || activity.prompt.split('\n').slice(1);
-        const description = activity.prompt ? '교재에서 한 장짜리 기준을 복사해 현업에 맞게 검토하세요. 다음 회차에는 업무 자료 2~3건의 연습용 사본을 준비합니다.' : activity.body;
-        slides.push({unit, type:'lesson', label:'참가자 마무리', guideAnchor:activity.id, page:{
-          title:activity.title, body:description, points:criteria,
-          links:[['교재에서 열기','#' + activity.id]]
-        }});
-      });
-    }
-    unit.pages.forEach((entry, pageIndex) => {
-      const attachment = !pageIndex && demoFiles[unit.id];
-      const page = attachment && !entry.links?.some(link => link[1] === attachment[1]) ?
-        {...entry, links:[attachment, ...(entry.links || [])]} : entry;
+    window.HC_LESSON_FLOW(unit).forEach(({page:entry, instructor}, index) => {
+      const page = unit.exercise && index === 0 ? {...entry, title:unit.title, body:unit.exercise} : entry;
       const splitPrompt = page.prompt && (page.image || page.points?.length || page.pairs?.length);
       const detailedImage = page.image && (page.pairs?.length >= 4 || page.points?.length >= 4);
       if (page.chart?.length && (page.pairs?.length || page.points?.length || page.image)) {
-        slides.push({unit, page:{...page, title:'개발자는 AI를 어디에 쓸까요?', points:[], pairs:[], image:''}, type:'lesson'});
-        slides.push({unit, page:{...page, chart:[]}, type:'lesson'});
+        slides.push({unit, instructor, page:{...page, title:'개발자는 AI를 어디에 쓸까요?', points:[], pairs:[], image:''}, type:'lesson'});
+        slides.push({unit, instructor, page:{...page, chart:[]}, type:'lesson'});
       } else if (detailedImage) {
-        slides.push({unit, page:{...page, points:[], pairs:[]}, type:'lesson'});
+        slides.push({unit, instructor, page:{...page, points:[], pairs:[]}, type:'lesson'});
         const comparison = unit.id === 'prompt' ? '다섯 요소를 제안요청서에 대입하면' :
           unit.id === 'models' ? '권한 모드에 따라 달라지는 작업' : page.title;
-        slides.push({unit, page:{...page, title:comparison, image:''}, type:'lesson'});
+        slides.push({unit, instructor, page:{...page, title:comparison, image:''}, type:'lesson'});
       } else {
-        slides.push({unit, page, type:page.prompt && !splitPrompt ? 'prompt' : 'lesson'});
+        slides.push({unit, instructor, page, type:page.prompt && !splitPrompt ? 'prompt' : 'lesson'});
       }
       if (!profileInserted && unit.id === 'setup') {
         slides.push(
@@ -185,7 +151,7 @@
         );
         profileInserted = true;
       }
-      if (splitPrompt) slides.push({unit,page,type:'prompt',followup:true});
+      if (splitPrompt) slides.push({unit,instructor,page,type:'prompt',followup:true});
     });
   });
   function nav(index, dir) {
@@ -201,17 +167,14 @@
   function render(index) {
     const current = Math.max(1, Math.min(slides.length, Math.trunc(Number(index)) || 1));
     const item = slides[current-1];
-    const instructor = !item.guideAnchor && (item.page?.audience === 'instructor' || item.unit.audience === 'instructor');
-    const label = item.label || item.unit.label;
-    const mastLabel = instructor && !label.includes('강사 시연') ? '강사 시연 · ' + label : label;
+    const mastLabel = item.label || item.unit.label;
     const target = document.querySelector('#deck');
     const active = target.contains(document.activeElement) && document.activeElement.closest('[data-pd-nav]')?.dataset.pdNav;
     target.innerHTML = '<div class="pd-frame"><header class="pd-mast"><a href="#contents" aria-label="강의 목차"><img src="assets/haechun-logo.png" alt="해천"></a>' +
-      '<span class="pd-section">' + escape(mastLabel) + '</span><time>' + escape(item.unit.start + '–' + item.unit.end) +
-      '</time><button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
+      '<span class="pd-section">' + escape(mastLabel) + '</span><button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
       '<div class="pd-board" tabindex="0" role="region" aria-label="' + escape((item.page?.title || item.label || '표지') + ' 발표 내용') + '">' +
       (item.html ? item.html() : lesson(item)) + '</div>' +
-      '<footer class="pd-footer"><a class="pd-return" href="#' + escape(item.guideAnchor || (item.type === 'cover' ? 'contents' : item.unit.id)) + '">' + icon('guide') +
+      '<footer class="pd-footer"><a class="pd-return" href="#' + escape(item.page?.id || (item.type === 'cover' ? 'contents' : item.unit.id)) + '">' + icon('guide') +
       '<span>교재로 돌아가기</span></a><div class="pd-page" aria-label="' + current + ' / ' + slides.length + '장"><b>' +
       String(current).padStart(2,'0') + '</b><span>/</span>' + slides.length +
       '</div><nav aria-label="발표 장 이동"><span data-pd-nav="prev">' + nav(current-1, 'back') +

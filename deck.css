@@ -12,11 +12,10 @@ body.presenting{margin:0;overflow:hidden}
 .pd-frame button{background:transparent;border:0}
 .pd-icon{width:1.05em;height:1.05em;flex:none}
 .pd-mast,.pd-footer{display:grid;align-items:center;margin:0 var(--pd-pad);gap:16px}
-.pd-mast{grid-template-columns:auto 1fr auto auto;min-height:clamp(44px,6.3vh,82px);border-bottom:2px solid var(--pd-ink);font-size:clamp(14px,1.24vw,24px)}
+.pd-mast{grid-template-columns:auto 1fr auto;min-height:clamp(44px,6.3vh,82px);border-bottom:2px solid var(--pd-ink);font-size:clamp(14px,1.24vw,24px)}
 .pd-mast>a,.pd-mast>button{display:inline-flex;align-items:center;min-height:42px}
 .pd-mast>a img{height:clamp(17px,1.63vw,28px);width:auto;object-fit:contain}
 .pd-section{border-left:1px solid var(--pd-rule);padding-left:16px;font-weight:680;letter-spacing:-.01em}
-.pd-mast time{font-variant-numeric:tabular-nums;color:var(--pd-muted)}
 .pd-mast>button{gap:.46em;font-weight:650;padding:0 0 0 16px;border-left:1px solid var(--pd-rule)}
 .pd-board{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#aaa097 var(--pd-paper);container-type:inline-size}
 .pd-board>article{min-height:100%;margin:0 auto;padding:clamp(23px,3.65vh,62px) var(--pd-pad);width:100%}
@@ -96,8 +95,7 @@ body.presenting{margin:0;overflow:hidden}
 .pd-copy{display:inline-flex;align-items:center;gap:.45em;line-height:1.25;padding:.45em .65em!important;min-height:38px;color:#fff!important;background:var(--pd-rust)!important;font-size:clamp(15px,1.24vw,24px)!important;font-weight:700!important}
 .pd-prompt-text{font-size:clamp(19px,1.85vw,36px);line-height:1.58;overflow-wrap:anywhere}
 .pd-prompt-text p+p{margin-top:.18em}
-.pd-board>.pd-pause{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:4vw}
-.pd-break-time{font-size:clamp(30px,4.5vw,80px);font-variant-numeric:tabular-nums;color:var(--pd-rust);font-weight:640;margin-bottom:.3em!important}
+.pd-board>.pd-pause{display:grid;align-content:center}
 @media(min-width:850px) and (max-height:740px){
  .pd-board>article{padding-block:18px}
  .pd-mast,.pd-footer{min-height:40px}
@@ -113,7 +111,7 @@ body.presenting{margin:0;overflow:hidden}
  #deck{--pd-pad:clamp(16px,4.8vw,32px)}
  .pd-frame{font-size:18px}
  .pd-mast,.pd-footer{gap:8px;min-height:48px}
- .pd-mast{grid-template-columns:auto 1fr auto auto}
+ .pd-mast{grid-template-columns:auto 1fr auto}
  .pd-mast>a img{height:17px}
  .pd-section{padding-left:8px;letter-spacing:-.035em}
  .pd-mast>button{padding-left:8px;min-width:32px}
@@ -121,7 +119,7 @@ body.presenting{margin:0;overflow:hidden}
  .pd-board>article{padding-block:23px}
  .pd-heading h1,.pd-credits h1{font-size:clamp(32px,6vw,49px)}
  .pd-cover h1{font-size:clamp(58px,10.5vw,86px)}
- .pd-visual-layout,.pd-argument,.pd-prompt-layout,.pd-board>.pd-pause{grid-template-columns:1fr;gap:20px}
+ .pd-visual-layout,.pd-argument,.pd-prompt-layout{grid-template-columns:1fr;gap:20px}
  .pd-board>.pd-cover{grid-template-columns:1fr 1fr;gap:18px}
  .pd-credit-groups section{grid-template-columns:100px 1fr;gap:15px}
  .pd-single{max-width:none}
@@ -135,7 +133,6 @@ body.presenting{margin:0;overflow:hidden}
 }
 @media(max-width:580px){
  .pd-mast{font-size:12px}
- .pd-mast time{white-space:nowrap}
  .pd-footer{font-size:13px;gap:3px}
  .pd-footer nav{gap:0}
  .pd-footer .pd-return{gap:.2em}
@@ -161,7 +158,6 @@ body.presenting{margin:0;overflow:hidden}
 }
 
 
-.pd-pause-files h2{font-family:var(--pd-serif);font-size:clamp(25px,2.8vw,53px);letter-spacing:-.028em;line-height:1.25;margin:0 0 .58em}
 .pd-cover-map .pd-image-open{background:transparent!important}
 .pd-cover-map .pd-image-open img{height:auto;max-height:none}
 .pd-cover-map .pd-zoom{position:static;float:right;margin:.16em .35em .1em 0}
@@ -174,9 +170,6 @@ body.presenting{margin:0;overflow:hidden}
  .pd-cover-byline{padding-top:6px;margin-top:9px}
  .pd-cover-map .pd-zoom{position:absolute;right:.25em;bottom:0}
 }
-.pd-pause-files{border-top:2px solid var(--pd-rust);padding-top:1em}
-.pd-pause-files .pd-links{display:grid;font-size:clamp(19px,1.75vw,30px);margin:.3em 0 1em;gap:.6em}
-.pd-pause-files>p{color:var(--pd-muted);font-size:clamp(19px,1.7vw,30px);line-height:1.45}
 
 .pd-summary{font-size:clamp(18px,1.7vw,32px);line-height:1.45;letter-spacing:-.012em}
 .pd-lesson:has(>.pd-heading+.pd-visual-layout){gap:clamp(10px,1.6vh,23px)}

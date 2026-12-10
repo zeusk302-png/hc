@@ -66,16 +66,12 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 23px }
 #guide .section-heading h2, #guide .material-title h2 { font: 700 clamp(37px,3.5vw,57px)/1.2 var(--serif); letter-spacing: -.04em }
 .section-heading p, .material-title p { color: var(--muted); font-size: 17px; letter-spacing: -.018em }
-.agenda-head, .agenda-row { display: grid; grid-template-columns: minmax(120px,.45fr) 1fr 1fr; gap: 14px 30px; align-items: baseline }
-.agenda-head { padding: 9px 0; color: var(--muted); font-weight: 650; border-bottom: 2px solid var(--ink) }
-.agenda-row { padding: 7px 0; border-bottom: 1px solid var(--rule) }
-#guide .agenda-row a { display: flex; align-items: center; min-height: 37px; line-height: 1.5; font-size: 17px }
-#guide .agenda-row a:first-of-type { font-weight: 650 }
-#guide .agenda-row a:hover, .toc-return:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
-.agenda-row small { display: none }
-.agenda-row time, .chapter-sticky time, .break-band time { color: var(--accent); font-size: 16px; font-weight: 640; font-variant-numeric: tabular-nums; white-space: nowrap }
-#guide .track-heading { padding-block: 8px; margin-bottom: 15px; border-block: 1px solid var(--rule); font-size: 18px; color: var(--accent) }
-#guide .track-heading.demo-heading { margin-top: 42px }
+.contents-links { max-width: 52em; margin: 0; padding-left: 2em; list-style-type: decimal-leading-zero }
+.contents-links li { border-bottom: 1px solid var(--rule); padding-left: .55em }
+.contents-links li::marker { color: var(--accent); font-weight: 640; font-variant-numeric: tabular-nums }
+#guide .contents-links a { display: grid; align-content: center; row-gap: 2px; min-height: 44px; padding-block: 7px; font-size: clamp(17px,1.35vw,22px); font-weight: 620; line-height: 1.45 }
+.contents-links small { color: var(--muted); font-size: max(.82em,15px); font-weight: 480 }
+#guide .contents-links a:hover, .toc-return:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
 #guide .worksheet { margin-top: 22px; border-top: 1px solid var(--rule); padding-top: 15px }
 .worksheet-scroll { max-width: 100%; overflow: auto }
 .worksheet table { border-collapse: collapse; min-width: 590px; width: 100%; font-size: 14px }
@@ -111,6 +107,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 .chapter-sticky { position: sticky; top: 103px; border-top: 3px solid var(--accent); padding-top: 14px }
 #guide .chapter-sticky h2 { font: 700 clamp(33px,3.2vw,51px)/1.22 var(--serif); letter-spacing: -.04em; margin: 14px 0 16px }
 .chapter-sticky p { font-size: 18px; line-height: 1.6; color: #514941 }
+#guide .chapter-sticky .chapter-exercise { margin-bottom: 11px; color: var(--accent); font-size: 16px; font-weight: 620 }
 #guide .toc-return { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 560; margin-top: 15px; color: var(--muted) }
 .chapter-reading { max-width: 890px; min-width: 0 }
 .lesson-page { padding-block: 30px 35px; border-top: 1px solid var(--rule); scroll-margin-top: 12px }
@@ -147,11 +144,6 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 .lesson-links { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 18px; margin-top: 12px }
 #guide .lesson-links a { display: inline-flex; min-height: 40px; align-items: center; gap: 2px; color: var(--accent); font-size: 16px; font-weight: 630; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b99889 }
 #guide .lesson-links .g-icon { width: 15px; height: 15px }
-.break-band { background: #e9e3d8; border-bottom: 1px solid var(--rule) }
-.break-band>.g-wrap { display: flex; gap: 28px; align-items: center; justify-content: space-between; padding-block: 27px }
-.break-band .g-wrap>div { display: flex; gap: 16px; align-items: center }
-#guide .break-band h2 { font: 700 27px/1.25 var(--serif); letter-spacing: -.03em }
-.break-band p { color: #514941; font-size: 17px }
 .instructor-section { padding: clamp(45px,5vw,83px) 0; background: #f4f0e9 }
 .instructor-section .section-heading { padding-bottom: 22px; border-bottom: 2px solid var(--ink); margin-bottom: 31px }
 .instructor-bio { display: grid; grid-template-columns: minmax(175px,.7fr) minmax(0,1.8fr); gap: clamp(30px,6vw,92px); max-width: 1150px }
@@ -236,8 +228,6 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
   #guide .lesson-page h3 { font-size: 25px }
   #guide .lesson-body,.lesson-points,.lesson-pairs { font-size: 17px }
   #guide .lesson-figure button { padding: 5px }
-  .break-band>.g-wrap { display: block; padding-block: 22px }
-  .break-band p { margin-top: 6px !important }
   .instructor-bio { gap: 23px }
   .instructor-facts p { font-size: 17px }
   .instructor-facts section:first-child p { font-size: 18px }
@@ -269,10 +259,3 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
   .guide-foot nav { gap: 13px }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important } }
-
-@media(max-width:680px){
-  .agenda-head { display: none }
-  .agenda-row { grid-template-columns: 1fr; gap: 2px; padding: 12px 0 }
-  .agenda-row small { display: inline-block; color: var(--muted); margin-right: 12px; font-weight: 600; white-space: nowrap }
-  #guide .agenda-row a { min-height: 38px; font-size: 16px }
-}
