@@ -14,7 +14,8 @@
     'concepts','memory','memory','memory','memory','work','work','work'
   ];
   const aliases = {'prompt-demo':'prompt-p-1','models-demo':'models-p-1','memory-demo':'memory-p-1','work-p-2':'priority-p-1',notice:'participant-notice','refine-notice':'prompt','context-window':'concepts',
-    'account-usage':'concepts','resume-session':'concepts',effort:'models',plan:'models'};
+    'account-usage':'concepts','resume-session':'concepts',effort:'models-p-3',plan:'models-p-4',
+    materials:'prompt-p-1','material-title':'prompt-p-1','more-materials-title':'prompt-p-5'};
   let slide = 0;
   let toastTimer = 0;
   let lastTrigger;
@@ -69,6 +70,17 @@
   }
   function route() {
     let key = location.hash.slice(1);
+    const legacy = key.match(/^learn\/(\d+)$/);
+    if (legacy || /^(script|speaker|transcript|learn)(\/|$)/.test(key)) {
+      key = (legacy && oldSteps[Number(legacy[1])-1]) || 'top';
+    }
+    if (Object.hasOwn(aliases,key)) key = aliases[key];
+    // Old lesson bookmarks still open the same example after it moves into the deck.
+    if (key && !key.startsWith('ppt/') && !document.getElementById(key)) {
+      const number = window.HC_DECK?.slideForPage(key);
+      if (number) key = 'ppt/' + number;
+    }
+    if (key !== location.hash.slice(1)) history.replaceState(null,'','#' + key);
     const present = key.match(/^ppt\/(\d+)$/);
     if (present && window.HC_DECK) {
       const wanted = Math.max(1,Math.min(Number(present[1]),window.HC_DECK.count));
@@ -95,15 +107,6 @@
     deck.hidden = true;
     slide = 0;
     document.title = pageTitle;
-    const legacy = key.match(/^learn\/(\d+)$/);
-    if (legacy || /^(script|speaker|transcript|learn)(\/|$)/.test(key)) {
-      key = (legacy && oldSteps[Number(legacy[1])-1]) || 'top';
-      history.replaceState(null,'',`#${key}`);
-    }
-    if (Object.hasOwn(aliases,key)) {
-      key = aliases[key];
-      history.replaceState(null,'',`#${key}`);
-    }
     const target = document.getElementById(key);
     if (target instanceof HTMLElement) {
       target.scrollIntoView();

@@ -74,12 +74,11 @@ window.HC_INSTRUCTOR = {
   function resources(links) {
     return '<div class="lesson-links">'+links.map(([label, href]) => {
       const isExternal = /^https?:\/\//.test(href);
-      const download = ['assets/practice/CLAUDE.md','assets/changwon-brief.txt','assets/demo/gntp.pdf','assets/demo/port.pdf'].includes(href) ? ' download="'+escape(href.split('/').pop())+'"' : '';
-      return '<a href="'+escape(href)+'"'+(isExternal ? ' target="_blank" rel="noopener noreferrer"':'')+download+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
+      return '<a href="'+escape(href)+'"'+(isExternal ? ' target="_blank" rel="noopener noreferrer"':'')+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
     }).join('')+'</div>';
   }
-  function article(page, unitId, index, instructor = false) {
-    const anchor = page.id || unitId+'-p-'+(index+1);
+  function article(page) {
+    const anchor = page.id;
     return '<article class="lesson-page" id="'+anchor+'" aria-labelledby="'+anchor+'-title">'+
       '<h3 id="'+anchor+'-title">'+escape(page.title)+'</h3>'+
       (page.body ? '<p class="lesson-body">'+escape(page.body)+'</p>' : '')+
@@ -88,7 +87,7 @@ window.HC_INSTRUCTOR = {
       (page.points?.length ? list(page.points) : '')+
       (page.pairs?.length ? pairs(page.pairs) : '')+
       (page.prompt ? prompt(page.prompt, page.id === 'participant-input-rules') : '')+
-      (page.do && !instructor ? '<p class="practice-direction">'+escape(page.do)+'</p>' : '')+
+      (page.do ? '<p class="practice-direction">'+escape(page.do)+'</p>' : '')+
       (page.worksheet ? worksheet(page.worksheet) : '')+
       (page.links?.length ? resources(page.links) : '')+
       '</article>';
@@ -100,19 +99,43 @@ window.HC_INSTRUCTOR = {
       '<div class="worksheet-scroll" tabindex="0" aria-label="진단표 가로로 보기"><table><thead><tr>'+head.map(key=>'<th scope="col">'+escape(key)+'</th>').join('')+'</tr></thead><tbody>'+
       fields.map(row=>'<tr><th scope="row">'+escape(row[0])+'</th>'+row.slice(1).map(()=>'<td></td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
   }
+  function participantChapter(unit) {
+    const pages = unit.audience === 'instructor' ? [] : unit.pages
+      .map((page, index) => ({...page, id: page.id || unit.id+'-p-'+(index+1)}))
+      .filter(page => page.audience !== 'instructor');
+    const tasks = window.HC_PRACTICE[unit.id] || [];
+    const fallback = tasks.find(page => page.id === 'participant-report-restart');
+    for (const task of tasks) {
+      if (task === fallback) continue;
+      pages.push(task.id === 'participant-report' && fallback
+        ? {...task, links: [['새 대화에서 시작한 경우의 예문', '#'+fallback.id]]}
+        : task);
+    }
+    if (fallback) pages.push(fallback);
+    if (unit.id === 'prompt') pages.push({
+      id: 'notice-five-parts', title: '방금 보낸 공지 예문에서 찾는 프롬프트 5요소',
+      pairs: [
+        ['역할', '구매팀 담당자로서 공지를 읽습니다.'],
+        ['맥락', '다음 주 자재 반입 계획의 결재를 준비합니다.'],
+        ['입력', '예문에 들어 있는 가상 다우오피스 공지가 원문입니다.'],
+        ['작업', '공지를 요약하고 각 부서가 할 일과 기한을 찾습니다.'],
+        ['출력', '세 줄 요약과 ‘담당 | 할 일 | 기한’ 표를 받습니다. 날짜와 시각은 원문대로, 빠진 담당·기한은 “미정”으로 표시합니다.']
+      ]
+    });
+    return {...unit, label:unit.exercise || unit.label, title:unit.exercise || unit.title,
+      lead:unit.exercise ? '' : unit.lead, pages};
+  }
   function chapter(unit) {
-    const pages = window.HC_LESSON_FLOW(unit);
     return '<section id="'+escape(unit.id)+'" class="guide-chapter" aria-labelledby="'+escape(unit.id)+'-title"><div class="g-wrap chapter-layout">'+
       '<div class="chapter-side"><div class="chapter-sticky"><h2 id="'+escape(unit.id)+'-title">'+escape(unit.title)+'</h2>'+
-      (unit.exercise ? '<p class="chapter-exercise">'+escape(unit.exercise)+'</p>' : '')+
-      '<p>'+escape(unit.lead)+'</p><a class="toc-return" href="#contents">수업 차례 ↑</a></div></div>'+
-      '<div class="chapter-reading">'+pages.map(({page, instructor}, index)=>article(page,unit.id,index,instructor)).join('')+
+      (unit.lead ? '<p>'+escape(unit.lead)+'</p>' : '')+'<a class="toc-return" href="#contents">수업 차례 ↑</a></div></div>'+
+      '<div class="chapter-reading">'+unit.pages.map(article).join('')+
       '</div></div></section>';
   }
+  const chapters = course.map(participantChapter).filter(unit => unit.pages.length);
   const toc = document.querySelector('#contents-links');
-  toc.innerHTML = course.map(unit => '<li><a href="#'+escape(unit.id)+'"><span>'+escape(unit.label)+'</span>'+
-    (unit.exercise ? '<small>'+escape(unit.exercise)+'</small>' : '')+'</a></li>').join('');
-  document.querySelector('#units').innerHTML = course.map(chapter).join('');
+  toc.innerHTML = chapters.map(unit => '<li><a href="#'+escape(unit.id)+'"><span>'+escape(unit.label)+'</span></a></li>').join('');
+  document.querySelector('#units').innerHTML = chapters.map(chapter).join('');
 
   const facts = instructor.facts.map(([label, lines])=>'<section>'+(label ? '<h3>'+escape(label)+'</h3>' : '')+
     lines.map(line=>'<p>'+escape(line)+'</p>').join('')+'</section>').join('');

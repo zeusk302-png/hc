@@ -50,6 +50,7 @@
       },
       {
         id: 'participant-report-restart', title: '새 대화에서 시작한 분의 업무보고 예문',
+        guideOnly: true,
         body: '새 대화에는 앞의 회의록이 없습니다. 원자료가 들어 있는 이 예문 한 개를 복사하면 같은 과제를 진행할 수 있습니다.',
         prompt: meetingMemo + '\n\n이 메모로 회의록을 간단히 정리한 뒤, 그 내용을 사용해. ' + reportRequest
       },
@@ -80,19 +81,23 @@
     ]
   };
 
-  // Place each answer check after the example that illustrates what to verify.
-  const checkAfter = {prompt: 'prompt-p-4', models: 'models-p-3', memory: 'memory-p-5'};
-  window.HC_LESSON_FLOW = function (unit) {
-    const tasks = (window.HC_PRACTICE[unit.id] || []).map(page => ({page, instructor: false}));
+  window.HC_DECK_FLOW = function (unit) {
+    const tasks = (window.HC_PRACTICE[unit.id] || [])
+      .filter(page => !page.guideOnly)
+      .map(page => ({page, instructor: false}));
     const examples = unit.pages.map((page, index) => ({
       page: {...page, id: page.id || unit.id + '-p-' + (index + 1)},
       instructor: page.audience === 'instructor' || unit.audience === 'instructor'
     }));
-    if (!tasks.length || !examples.length) return [...tasks, ...examples];
-    const checks = tasks.filter(({page}) => page.id.endsWith('-check'));
-    const flow = tasks.filter(({page}) => !page.id.endsWith('-check'));
-    const after = examples.findIndex(({page}) => page.id === checkAfter[unit.id]);
-    const split = after < 0 ? examples.length : after + 1;
-    return [...flow, ...examples.slice(0,split), ...checks, ...examples.slice(split)];
+    if (!unit.exercise) return [
+      ...tasks,
+      ...examples.filter(entry => !entry.instructor),
+      ...examples.filter(entry => entry.instructor)
+    ];
+    return [
+      ...tasks.filter(({page}) => !page.id.endsWith('-check')),
+      ...examples,
+      ...tasks.filter(({page}) => page.id.endsWith('-check'))
+    ];
   };
 })();

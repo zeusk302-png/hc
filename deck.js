@@ -3,7 +3,7 @@
 
   const course = window.HC_COURSE;
   const lecturer = window.HC_INSTRUCTOR;
-  const downloads = new Set(['assets/practice/CLAUDE.md', 'assets/changwon-brief.txt', 'assets/demo/gntp.pdf', 'assets/demo/port.pdf']);
+  const downloads = new Set(['assets/practice/CLAUDE.md', 'assets/gntp.pdf', 'assets/changwon.pdf', 'assets/demo/port.pdf', 'assets/practice-all.zip']);
   const marks = {
     back: '<path d="m14 5-7 7 7 7"/>',
     next: '<path d="m10 5 7 7-7 7"/>',
@@ -97,12 +97,22 @@
   }
   function lesson(item) {
     const { page, unit, type } = item;
+    if (type === 'assignment') {
+      return '<article class="pd-lesson pd-practice pd-assignment">' + header(unit.title, unit.exercise) +
+        '<p class="pd-task-direction">' + escape(page.body) + '</p>' + promptPaper(page, false) + '</article>';
+    }
     const isPrompt = type === 'prompt';
     const heading = header(page.title, isPrompt && item.followup ? '' : page.body);
     if (unit.id === 'break') return '<article class="pd-pause">' + header('잠시 쉬어 갑니다', '다음에는 가상 공지에서 담당자가 할 일과 기한을 찾아봅니다.') + '</article>';
     let main;
     if (isPrompt) {
       main = '<div class="pd-prompt-layout">' + promptPaper(page, item.instructor) + '</div>';
+    } else if (page.layout === 'prompt-parts') {
+      main = heading + '<dl class="pd-prompt-parts">' + page.pairs.map(([part, sentence]) =>
+        '<div><dt>' + escape(part) + '</dt><dd>' + escape(sentence) + '</dd></div>').join('') + '</dl>';
+    } else if (page.layout === 'bid-brief') {
+      main = heading + '<div class="pd-brief"><h2>팀장 보고 · 핵심 다섯 줄</h2>' + pairs(page.pairs) +
+        '<h2>제출 전 다시 확인할 두 가지</h2>' + points(page.points) + '</div>' + links(page.links);
     } else if (page.layout === 'mindmap') {
       main = heading + figure(page.image, page.alt, page.caption, 'pd-workflow-map', page.mobileImage);
     } else if (page.chart?.length) {
@@ -124,13 +134,17 @@
         (evidence ? '<div class="pd-evidence">' + evidence + '</div>' : '') + '</div>';
     }
     return '<article class="pd-lesson pd-unit-' + escape(unit.id) + (isPrompt ? ' pd-practice' : '') +
+      (page.layout ? ' pd-layout-' + escape(page.layout) : '') +
       '">' + (isPrompt ? heading : '') + main + (isPrompt ? links(page.links) : '') + '</article>';
   }
   const slides = [{ unit:{id:'setup', label:'해천 임직원 실무교육',start:'10:00',end:'12:00'}, type:'cover',html:cover }];
   let profileInserted = false;
   course.forEach(unit => {
-    window.HC_LESSON_FLOW(unit).forEach(({page:entry, instructor}, index) => {
-      const page = unit.exercise && index === 0 ? {...entry, title:unit.title, body:unit.exercise} : entry;
+    window.HC_DECK_FLOW(unit).forEach(({page, instructor}, index) => {
+      if (unit.exercise && index === 0) {
+        slides.push({unit, instructor, page, type:'assignment'});
+        return;
+      }
       const splitPrompt = page.prompt && (page.image || page.points?.length || page.pairs?.length);
       const detailedImage = page.image && (page.pairs?.length >= 4 || page.points?.length >= 4);
       if (page.chart?.length && (page.pairs?.length || page.points?.length || page.image)) {
@@ -164,23 +178,35 @@
     const index = slides.findIndex(slide => slide.page && slide.unit.id === id);
     return index < 0 ? 1 : index + 1;
   }
+  function slideForPage(id) {
+    return slides.findIndex(slide => slide.page?.id === id) + 1;
+  }
   function render(index) {
     const current = Math.max(1, Math.min(slides.length, Math.trunc(Number(index)) || 1));
     const item = slides[current-1];
-    const mastLabel = item.label || item.unit.label;
+    let mastLabel = item.label || item.unit.label;
+    if (item.instructor) {
+      mastLabel = '강사 시연 · ' + mastLabel.replace(/^시연\s*:\s*/, '');
+    } else if (item.unit.exercise) {
+      mastLabel = item.type === 'assignment' ? '참가자 실습' : '참가자 실습 · 결과 확인';
+    }
+    const guide = document.querySelector('#guide');
+    const firstTask = window.HC_PRACTICE[item.unit.id]?.[0];
+    const returnId = [item.page?.id, firstTask?.id, item.unit.id, 'contents'].find(id => id && guide.contains(document.getElementById(id)));
+    const returnLabel = item.unit.exercise ? '참가자 교재 열기' : '교재로 돌아가기';
     const target = document.querySelector('#deck');
     const active = target.contains(document.activeElement) && document.activeElement.closest('[data-pd-nav]')?.dataset.pdNav;
     target.innerHTML = '<div class="pd-frame"><header class="pd-mast"><a href="#contents" aria-label="강의 목차"><img src="assets/haechun-logo.png" alt="해천"></a>' +
       '<span class="pd-section">' + escape(mastLabel) + '</span><button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
       '<div class="pd-board" tabindex="0" role="region" aria-label="' + escape((item.page?.title || item.label || '표지') + ' 발표 내용') + '">' +
       (item.html ? item.html() : lesson(item)) + '</div>' +
-      '<footer class="pd-footer"><a class="pd-return" href="#' + escape(item.page?.id || (item.type === 'cover' ? 'contents' : item.unit.id)) + '">' + icon('guide') +
-      '<span>교재로 돌아가기</span></a><div class="pd-page" aria-label="' + current + ' / ' + slides.length + '장"><b>' +
+      '<footer class="pd-footer"><a class="pd-return" href="#' + escape(item.type === 'cover' ? 'contents' : returnId) + '">' + icon('guide') +
+      '<span>' + escape(returnLabel) + '</span></a><div class="pd-page" aria-label="' + current + ' / ' + slides.length + '장"><b>' +
       String(current).padStart(2,'0') + '</b><span>/</span>' + slides.length +
       '</div><nav aria-label="발표 장 이동"><span data-pd-nav="prev">' + nav(current-1, 'back') +
       '</span><span data-pd-nav="next">' + nav(current+1,'next') + '</span></nav></footer>' +
       '<div class="pd-progress" aria-hidden="true"><span style="width:' + (100*current/slides.length) + '%"></span></div></div>';
     if (active) target.querySelector('[data-pd-nav="'+active+'"] a')?.focus({preventScroll:true});
   }
-  window.HC_DECK = {count:slides.length, firstFor, render};
+  window.HC_DECK = {count:slides.length, firstFor, slideForPage, render};
 })();

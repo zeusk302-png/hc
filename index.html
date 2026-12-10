@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#faf8f3">
   <title>생성형 AI 첫걸음 · 해천 임직원 교육</title>
-  <meta name="description" content="12월 11일 해천 임직원 교육. Windows에서 Claude를 시작하고, 경남테크노파크와 항만 자료를 읽으며 생성형 AI의 원리와 업무 활용법을 익힙니다.">
+  <meta name="description" content="12월 11일 해천 임직원 교육. Windows에서 Claude를 시작하고, 공지 요약·회의록·다우오피스 업무보고를 차례로 연습합니다.">
   <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=1211-class-order-2">
-  <link rel="stylesheet" href="./deck.css?v=1211-class-order-2">
-  <script defer src="./course.js?v=1211-class-order-2"></script>
-  <script defer src="./activities.js?v=1211-class-order-2"></script>
-  <script defer src="./guide.js?v=1211-class-order-2"></script>
-  <script defer src="./deck.js?v=1211-class-order-2"></script>
-  <script defer src="./app.js?v=1211-class-order-2"></script>
+  <link rel="stylesheet" href="./site.css?v=1211-role-split-1">
+  <link rel="stylesheet" href="./deck.css?v=1211-role-split-1">
+  <script defer src="./course.js?v=1211-role-split-1"></script>
+  <script defer src="./activities.js?v=1211-role-split-1"></script>
+  <script defer src="./guide.js?v=1211-role-split-1"></script>
+  <script defer src="./deck.js?v=1211-role-split-1"></script>
+  <script defer src="./app.js?v=1211-role-split-1"></script>
 </head>
 <body>
   <div id="guide">
     <a class="skip" href="#contents">수업 차례로 건너뛰기</a>
     <header class="mast">
       <div class="g-wrap mast-inner">
-        <a href="#top" class="brand" aria-label="해천 임직원 교육 첫 화면">
-          <img src="assets/haechun-logo.png" alt="해천" width="135" height="26"><span>임직원 교육</span>
+        <a href="#top" class="brand" aria-label="해천 참가자 교재 첫 화면">
+          <img src="assets/haechun-logo.png" alt="해천" width="135" height="26"><span>참가자 교재</span>
         </a>
         <nav aria-label="메인 메뉴" class="mast-nav">
           <a href="#contents" class="nav-index">수업 차례</a>
@@ -59,56 +59,6 @@
         <nav aria-label="수업 차례"><ol id="contents-links" class="contents-links"></ol></nav>
       </section>
       <div id="units" class="guide-units"></div>
-      <section id="materials" class="material-band" aria-labelledby="material-title">
-        <div class="g-wrap material-inner">
-          <header class="material-title">
-            <h2 id="material-title">시연에 사용한 PDF</h2>
-            <p>문서 이름 아래에서 수업에 사용한 사본을 받거나 해당 쪽을 펼쳐 볼 수 있습니다.</p>
-          </header>
-          <div class="material-records">
-            <article class="material-file">
-              <div class="material-heading">
-                <div>
-                  <p class="material-meta">경남테크노파크 · 2023년 11월 · 25쪽</p>
-                  <h3>하동 기회발전특구 기본계획 수립을 위한 실태조사 제안요청서</h3>
-                </div>
-                <img src="assets/gntp-cover.webp" width="500" height="707" alt="경남테크노파크 제안요청서 표지" loading="lazy">
-              </div>
-              <p>조사 용역을 맡을 업체에 과업과 입찰 절차를 안내하는 문서입니다. 입찰 담당자용 한 장 브리핑에 담을 자료로, PDF 12쪽에서 질의 마감과 투찰 마감을 구별합니다.</p>
-              <div class="material-actions">
-                <a href="assets/demo/gntp.pdf" download="gntp.pdf" aria-label="강사 시연용 gntp.pdf 사본 받기">강사용 사본 받기 <span aria-hidden="true">↓</span></a>
-                <a href="assets/gntp.pdf#page=12" target="_blank" rel="noopener" aria-label="경남TP 제안요청서 PDF 12쪽, 인쇄 10쪽 새 창에서 열기">PDF 12쪽 열기 <span class="printed-page">(인쇄 10쪽)</span> <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-            <article class="material-file">
-              <div class="material-heading">
-                <div>
-                  <p class="material-meta">부산지방해양수산청 부산항건설사무소 · 2026년 · 37쪽</p>
-                  <h3>부산항 신항·진해신항 건설현장 및 항만시설 안전컨설팅용역 설계서</h3>
-                </div>
-                <img src="assets/port-cover.webp" width="500" height="354" alt="부산항 안전컨설팅용역 설계서 표지" loading="lazy">
-              </div>
-              <p>안전컨설팅 업체가 수행할 일과 보고 절차를 정한 문서입니다. PDF 9쪽 월간공정보고를 기준으로 지침 파일 적용 전후에 제출처와 기한이 어떻게 정리되는지 비교합니다.</p>
-              <div class="material-actions">
-                <a href="assets/demo/port.pdf" download="port.pdf" aria-label="강사 시연용 port.pdf 사본 받기">강사용 사본 받기 <span aria-hidden="true">↓</span></a>
-                <a href="assets/port.pdf#page=9" target="_blank" rel="noopener" aria-label="항만 안전컨설팅용역 설계서 PDF 9쪽, 인쇄 4쪽 새 창에서 열기">PDF 9쪽 열기 <span class="printed-page">(인쇄 4쪽)</span> <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-          </div>
-          <section class="material-more" aria-labelledby="more-materials-title">
-            <div>
-              <h3 id="more-materials-title">긴 문서를 다루는 강사 시연</h3>
-              <p>창원 가이드 원본은 브라우저에서 보고, Claude에는 연락처를 뺀 목차와 사업 설명 발췌만 입력합니다.</p>
-              <a class="material-bundle" href="assets/practice-all.zip" download>참고 원본 5종 받기 <span>(ZIP, 약 23 MB)</span> ↓</a>
-            </div>
-            <ul>
-              <li><strong>2026 창원특례시 중소기업 지원 가이드</strong> <small>448쪽</small><p><a href="assets/changwon.pdf#page=11" target="_blank" rel="noopener">PDF 11쪽 목차</a>에서 <a href="assets/changwon.pdf#page=377" target="_blank" rel="noopener">377쪽 안전장비 대여</a>로 이동합니다. <a href="assets/changwon-brief.txt" download="changwon-brief.txt">강사용 발췌 받기</a></p></li>
-              <li><strong>2026년 경남 지역기업 성장사다리 지원사업 통합공고</strong> <small>24쪽</small><p>선택 참고 자료 · PDF 4쪽에 신청 자격이 나옵니다.</p></li>
-              <li><strong>2024 건설공사 안전관리 매뉴얼</strong> <small>122쪽</small><p>선택 참고 자료 · PDF 4~5쪽 목차에서 점검 항목을 찾을 수 있습니다.</p></li>
-            </ul>
-          </section>
-        </div>
-      </section>
       <section id="instructor" class="instructor-section" aria-labelledby="instructor-title">
         <div class="g-wrap">
           <div class="section-heading"><h2 id="instructor-title">강사 소개</h2></div>
