@@ -25,7 +25,11 @@
     (id === 'models' ? breakTime : '') + `<section class="unit" id="${id}" aria-labelledby="${id}-title"><div class="wrap"><header class="unit-header"><time>${start}–${end}</time><h2 id="${id}-title">${title}</h2></header>${body()}</div></section>`
   ).join('');
 
-  const oldSteps = ['top','setup','setup','setup','setup','setup','setup','notice','notice','notice','notice','concepts','concepts','concepts','resume-session','concepts','break','memory','memory','memory','work','work','work'];
+  const oldSteps = [
+    'top','setup','setup','setup','setup','concepts','context-window','account-usage',
+    'notice','notice','refine-notice','break','context-window','resume-session','resume-session',
+    'account-usage','memory','memory','memory','memory','work','work','work'
+  ];
   let slide = 0;
   let toastTimer = 0;
   let lastTrigger;
