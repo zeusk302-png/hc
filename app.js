@@ -13,7 +13,7 @@
     'prompt','prompt','prompt','break','concepts','concepts','concepts',
     'concepts','memory','memory','memory','memory','work','work','work'
   ];
-  const aliases = {notice:'prompt','refine-notice':'prompt','context-window':'concepts',
+  const aliases = {'work-p-2':'priority-p-1',notice:'participant-notice','refine-notice':'prompt','context-window':'concepts',
     'account-usage':'concepts','resume-session':'concepts',effort:'models',plan:'models'};
   let slide = 0;
   let toastTimer = 0;
@@ -50,12 +50,12 @@
     const prompt = trigger.dataset.prompt;
     try {
       await navigator.clipboard.writeText(prompt);
-      showToast('복사했습니다. Claude 입력칸에 붙여넣으세요.');
+      showToast('복사했습니다.');
     } catch {
       const block = document.createElement('p');
       block.className = 'copy-selection';
       block.textContent = prompt;
-      openViewer('선택한 예문을 복사하세요',block,trigger);
+      openViewer('선택된 내용을 복사하세요',block,trigger);
       const range = document.createRange();
       range.selectNodeContents(block);
       const selection = window.getSelection();
@@ -63,7 +63,7 @@
       selection.addRange(range);
       if (document.execCommand('copy')) {
         viewer.close();
-        showToast('복사했습니다. Claude 입력칸에 붙여넣으세요.');
+        showToast('복사했습니다.');
       }
     }
   }

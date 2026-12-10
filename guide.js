@@ -65,19 +65,21 @@ window.HC_INSTRUCTOR = {
       responsive+'<span class="zoom-icon">'+zoom+'</span></button>'+
       (page.caption ? '<figcaption>'+escape(page.caption)+'</figcaption>' : '')+'</figure>';
   }
-  function prompt(value) {
-    return '<section class="copy-panel"><div><strong>Claude에 붙여넣을 예문</strong><button type="button" data-prompt="'+escape(value)+'">'+copy+'예문 복사</button></div>'+
+  function prompt(value, instructor, isChecklist) {
+    const title = isChecklist ? '내 문서에 보관할 입력 기준' : instructor ? '강사가 Claude에 붙여넣을 예문' : 'Claude에 붙여넣을 예문';
+    const action = isChecklist ? '기준표 복사' : '예문 복사';
+    return '<section class="copy-panel"><div><strong>'+title+'</strong><button type="button" data-prompt="'+escape(value)+'">'+copy+action+'</button></div>'+
       '<pre>'+escape(value)+'</pre></section>';
   }
   function resources(links) {
     return '<div class="lesson-links">'+links.map(([label, href]) => {
       const isExternal = /^https?:\/\//.test(href);
-      const download = href === 'assets/practice/CLAUDE.md' ? ' download="CLAUDE.md"' : '';
+      const download = ['assets/practice/CLAUDE.md','assets/changwon-brief.txt','assets/demo/gntp.pdf','assets/demo/port.pdf'].includes(href) ? ' download="'+escape(href.split('/').pop())+'"' : '';
       return '<a href="'+escape(href)+'"'+(isExternal ? ' target="_blank" rel="noopener noreferrer"':'')+download+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
     }).join('')+'</div>';
   }
-  function article(page, unitId, index) {
-    const anchor = unitId+'-p-'+(index+1);
+  function article(page, unitId, index, instructor = false) {
+    const anchor = page.id || unitId+'-p-'+(index+1);
     return '<article class="lesson-page" id="'+anchor+'" aria-labelledby="'+anchor+'-title">'+
       '<h3 id="'+anchor+'-title">'+escape(page.title)+'</h3>'+
       (page.body ? '<p class="lesson-body">'+escape(page.body)+'</p>' : '')+
@@ -85,10 +87,18 @@ window.HC_INSTRUCTOR = {
       (page.chart?.length ? percentageChart(page.chart) : '')+
       (page.points?.length ? list(page.points) : '')+
       (page.pairs?.length ? pairs(page.pairs) : '')+
-      (page.prompt ? prompt(page.prompt) : '')+
-      (page.do ? '<p class="practice-direction">'+escape(page.do)+'</p>' : '')+
+      (page.prompt ? prompt(page.prompt, instructor, page.id === 'participant-input-rules') : '')+
+      (page.do && !instructor ? '<p class="practice-direction">'+escape(page.do)+'</p>' : '')+
+      (page.worksheet ? worksheet(page.worksheet) : '')+
       (page.links?.length ? resources(page.links) : '')+
       '</article>';
+  }
+  function worksheet(rows) {
+    const [head,...fields] = rows;
+    const tsv = rows.map(row=>row.join('\t')).join('\n');
+    return '<section class="worksheet"><h4>내 업무 흐름 진단표</h4><p>쓰는 시스템에 표시하고 반복 업무를 적으세요. 종이에 옮기거나 빈 엑셀 시트의 A1 칸에 붙여넣을 수 있습니다.</p><button type="button" data-prompt="'+escape(tsv)+'">'+copy+'엑셀용 빈 양식 복사</button>'+
+      '<div class="worksheet-scroll" tabindex="0" aria-label="진단표 가로로 보기"><table><thead><tr>'+head.map(key=>'<th scope="col">'+escape(key)+'</th>').join('')+'</tr></thead><tbody>'+
+      fields.map(row=>'<tr><th scope="row">'+escape(row[0])+'</th>'+row.slice(1).map(()=>'<td></td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
   }
   function chapter(unit) {
     const time = escape(unit.start)+'–'+escape(unit.end);
@@ -96,14 +106,39 @@ window.HC_INSTRUCTOR = {
       return '<section class="break-band" id="break"><div class="g-wrap">'+
         '<div><time>'+time+'</time><h2>'+escape(unit.label)+'</h2></div><p>'+escape(unit.lead)+'</p></div></section>';
     }
+    const tasks = window.HC_PRACTICE[unit.id] || [];
+    const instructor = unit.audience === 'instructor';
+    const taskHeading = tasks.length ? '<h3 class="track-heading">참가자 개인 실습</h3>' : '';
+    const demoHeading = instructor ? '<h3 class="track-heading demo-heading" id="'+escape(unit.id)+'-demo">강사 시연 · '+escape(unit.title)+'</h3>' : '';
     return '<section id="'+escape(unit.id)+'" class="guide-chapter" aria-labelledby="'+escape(unit.id)+'-title"><div class="g-wrap chapter-layout">'+
-      '<div class="chapter-side"><div class="chapter-sticky"><time>'+time+'</time><h2 id="'+escape(unit.id)+'-title">'+escape(unit.title)+'</h2>'+
+      '<div class="chapter-side"><div class="chapter-sticky"><time>'+time+'</time><h2 id="'+escape(unit.id)+'-title">'+escape(tasks.length ? tasks[0].title : unit.title)+'</h2>'+
       '<p>'+escape(unit.lead)+'</p><a class="toc-return" href="#contents">수업 차례 ↑</a></div></div>'+
-      '<div class="chapter-reading">'+unit.pages.map((page,i)=>article(page,unit.id,i)).join('')+'</div></div></section>';
+      '<div class="chapter-reading">'+taskHeading+tasks.map((page,i)=>article(page,unit.id,i)).join('')+demoHeading+
+      unit.pages.map((page,i)=>article(page,unit.id,i,instructor)).join('')+'</div></div></section>';
   }
   const toc = document.querySelector('#contents-links');
-  toc.innerHTML = course.map(unit => '<a href="#'+escape(unit.id)+'"><time>'+escape(unit.start)+'–'+escape(unit.end)+'</time>'+
-    '<strong>'+escape(unit.label)+'</strong>'+arrow+'</a>').join('');
+  const tracks = {
+    setup: ['Windows 설치 및 빈 연습 폴더 준비','설치 화면과 수업 흐름 안내'],
+    intro: ['내 업무에 해당하는 AI 활용 사례 고르기','생성형 AI 원리와 현업 활용 사례'],
+    priority: ['반복 업무 5개 진단 · 1~5순위 정하기','경남TP 입찰을 예로 기한 찾기 시연'],
+    login: ['초대받은 회사 Team으로 로그인','개인 공간과 회사 작업공간 구별'],
+    privacy: ['데이터 설정 확인 · 입력할 문장 가려보기','가명·익명 차이와 비식별 처리 전후 비교'],
+    code: ['빈 폴더 열기 · 첫 문장 복사해 보내기','Code의 입력칸과 파일 첨부 위치'],
+    concepts: ['첫 세션을 마치고 사용량 확인','토큰·컨텍스트·사용 한도 설명'],
+    break: ['휴식 · 11시 5분 재개','설치·로그인 개별 도움'],
+    prompt: ['공지 3줄 요약 · 할 일과 기한표','경남TP 입찰 브리핑 · 창원 448쪽 자료 탐색'],
+    models: ['회의 메모를 회의록으로 정리','모델 · Effort · Plan 모드 비교'],
+    memory: ['회의록을 다우오피스 업무보고로 전환','항만 설계서로 지침 적용 전후 비교'],
+    work: ['자동화 우선순위 5개와 AI 입력 기준 정리','산출물 점검과 다음 회차 안내']
+  };
+  toc.innerHTML = '<div class="agenda-head"><span>시간</span><span>참가자가 하는 일</span><span>강사가 보여줄 내용</span></div>'+course.map(unit => {
+    const tasks = window.HC_PRACTICE[unit.id] || [];
+    const [task,demo] = tracks[unit.id];
+    const demoId = unit.audience === 'instructor' ? unit.id+'-demo' : unit.id === 'priority' ? 'priority-p-3' : unit.id;
+    return '<div class="agenda-row"><time>'+escape(unit.start)+'–'+escape(unit.end)+'</time>'+
+      '<a href="#'+escape(tasks[0]?.id || unit.id)+'"><small>참가자</small>'+escape(task)+'</a>'+
+      '<a href="#'+escape(demoId)+'"><small>강사</small>'+escape(demo)+'</a></div>';
+  }).join('');
   document.querySelector('#units').innerHTML = course.map(chapter).join('');
 
   const facts = instructor.facts.map(([label, lines])=>'<section>'+(label ? '<h3>'+escape(label)+'</h3>' : '')+

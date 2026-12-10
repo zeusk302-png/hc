@@ -28,7 +28,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 #guide a:focus-visible, button:focus-visible, #viewer a:focus-visible { outline: 3px solid #a63824; outline-offset: 4px }
 #guide ::selection, #viewer ::selection { background: #edc6b4; color: #261815 }
 #guide .g-wrap { width: min(var(--measure), calc(100% - 2 * var(--gutter))); margin-inline: auto }
-#guide .g-icon, #guide .mast-nav svg, #guide .guide-action svg, #guide .material-links svg {
+#guide .g-icon, #guide .mast-nav svg, #guide .guide-action svg {
   width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
 }
 .skip { position: fixed; top: 5px; left: 5px; z-index: 20; transform: translateY(-160%); background: white; padding: 7px 14px }
@@ -44,7 +44,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 .mast-nav :is(a,button):hover { color: var(--accent) }
 #guide .mast-nav .present-link { padding: 5px 15px; min-height: 40px; color: white; background: #302924; border: 1px solid #302924 }
 #guide .mast-nav .present-link:hover { background: var(--accent); border-color: var(--accent) }
-.guide-hero { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.17fr); gap: clamp(28px,4.1vw,70px); align-items: center; padding-block: clamp(32px,4vw,65px) clamp(37px,3.9vw,64px) }
+.guide-hero { display: grid; grid-template-columns: minmax(0,.76fr) minmax(0,1.24fr); gap: clamp(24px,3.4vw,56px); align-items: center; padding-block: clamp(32px,4vw,65px) clamp(37px,3.9vw,64px) }
 .hero-copy { min-width: 0; padding-bottom: 12px }
 .session-date { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 15px; font-variant-numeric: tabular-nums; font-weight: 620; line-height: 1.35; font-size: clamp(14px,1.1vw,17px); color: #6d3931 }
 .session-date span { border-left: 1px solid #bca69a; padding-left: 15px }
@@ -56,40 +56,56 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 #guide .guide-action.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent) }
 #guide .guide-action.primary:hover { background: #50201e }
 #guide .quiet-action { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #948579; color: #4d4037; min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; font-weight: 600 }
-.hero-proof { min-width: 0; padding: clamp(14px,2vw,29px); background: #eae3d7; border-top: 2px solid #715744 }
-.hero-proof figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; padding: 0 0 14px; color: #554331; font-size: 15px }
-.hero-proof figcaption b { font-weight: 660 }
-#guide .hero-proof figcaption a { color: #675241; text-decoration: underline; text-underline-offset: 3px; padding-block: 3px }
-#guide .proof-source { display: grid; place-items: center; width: 100%; overflow: hidden; min-height: clamp(155px,16vw,242px); position: relative; padding: clamp(10px,1.2vw,18px); background: #fff; border: 1px solid #c7bbaa; cursor: zoom-in }
-#guide .proof-source img { display: block; width: 100%; height: auto; max-height: 230px; object-fit: contain }
-.proof-source span { display: grid; place-items: center; width: 31px; height: 31px; position: absolute; right: 6px; bottom: 6px; background: #fff; border: 1px solid #bba997; color: #524338 }
-.proof-source svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.6 }
-.proof-reading { position: relative; margin-top: 21px; padding: 17px 0 0; border-top: 1px solid #baaa97; display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 10px }
-.proof-reading::before { content: ''; display: block; position: absolute; top: -20px; left: 20px; height: 17px; width: 1px; background: #8f7160 }
-.proof-reading span { font-size: 14px; color: #6a5a4b; grid-column: 1/-1; margin-bottom: 4px }
-.proof-reading strong { font: 700 clamp(22px,2vw,33px)/1.3 var(--serif); letter-spacing: -.04em }
-.proof-reading p { color: var(--accent); font-size: clamp(18px,1.75vw,27px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25 }
-.proof-reading p b { font: 700 clamp(27px,3.2vw,47px)/1 var(--serif); letter-spacing: -.055em; white-space: nowrap }
+.hero-map { min-width: 0 }
+#guide .hero-map button { display: grid; width: 100%; padding: 0; cursor: zoom-in }
+.hero-map picture, #guide .hero-map img { display: block; width: 100%; height: auto }
+.hero-map span { justify-self: end; display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; color: var(--muted); font-size: 14px }
+.hero-map button:hover span { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.hero-map svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.6 }
 .itinerary { border-top: 2px solid var(--ink); padding: 33px 0 48px }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 23px }
 #guide .section-heading h2, #guide .material-title h2 { font: 700 clamp(37px,3.5vw,57px)/1.2 var(--serif); letter-spacing: -.04em }
 .section-heading p, .material-title p { color: var(--muted); font-size: 17px; letter-spacing: -.018em }
-.contents-links { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5,auto); grid-auto-flow: column; column-gap: clamp(30px,5vw,84px) }
-#guide .contents-links a { display: grid; grid-template-columns: 112px 1fr 20px; align-items: center; gap: clamp(8px,1.2vw,20px); min-height: 55px; border-top: 1px solid var(--rule); padding: 8px 0 }
-.contents-links time, .chapter-sticky time, .break-band time { color: var(--accent); font-size: 16px; font-weight: 640; font-variant-numeric: tabular-nums; white-space: nowrap }
-.contents-links strong { font-size: 19px; letter-spacing: -.025em; font-weight: 620; line-height: 1.3 }
-.contents-links .g-icon { color: #746556 }
-#guide .contents-links a:hover strong, .toc-return:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
+.agenda-head, .agenda-row { display: grid; grid-template-columns: minmax(120px,.45fr) 1fr 1fr; gap: 14px 30px; align-items: baseline }
+.agenda-head { padding: 9px 0; color: var(--muted); font-weight: 650; border-bottom: 2px solid var(--ink) }
+.agenda-row { padding: 7px 0; border-bottom: 1px solid var(--rule) }
+#guide .agenda-row a { display: flex; align-items: center; min-height: 37px; line-height: 1.5; font-size: 17px }
+#guide .agenda-row a:first-of-type { font-weight: 650 }
+#guide .agenda-row a:hover, .toc-return:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
+.agenda-row small { display: none }
+.agenda-row time, .chapter-sticky time, .break-band time { color: var(--accent); font-size: 16px; font-weight: 640; font-variant-numeric: tabular-nums; white-space: nowrap }
+#guide .track-heading { padding-block: 8px; margin-bottom: 15px; border-block: 1px solid var(--rule); font-size: 18px; color: var(--accent) }
+#guide .track-heading.demo-heading { margin-top: 42px }
+#guide .worksheet { margin-top: 22px; border-top: 1px solid var(--rule); padding-top: 15px }
+.worksheet-scroll { max-width: 100%; overflow: auto }
+.worksheet table { border-collapse: collapse; min-width: 590px; width: 100%; font-size: 14px }
+.worksheet th, .worksheet td { padding: 8px 4px; border: 1px solid var(--rule); text-align: center }
+.worksheet thead { background: #eee9df }
+#guide .worksheet button { display: inline-flex; gap: 8px; align-items: center; margin-block: 10px; padding: 8px 12px; border: 1px solid var(--accent); color: var(--accent) }
+#guide .material-title a, #guide .material-more li a { text-decoration: underline; text-underline-offset: 3px }
 .material-band { background: #eee9df; border-block: 1px solid var(--rule) }
-.material-inner { padding-block: 34px; display: grid; grid-template-columns: minmax(210px,.7fr) minmax(0,1.7fr); align-items: start; gap: clamp(23px,5vw,90px) }
-#guide .material-title p { margin-top: 10px }
-.material-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 23px }
-#guide .material-links a { display: flex; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid #a89b8d; padding: 4px 0 9px }
-.material-links a:hover b, .material-links a:hover span { color: var(--accent) }
-.material-links small { display: block; color: var(--muted); font-size: 14px }
-.material-links b { font-size: 22px; font-weight: 650; line-height: 1.3 }
-#guide a.material-extra { margin-top: 12px; width: fit-content; min-height: 42px; border: none; grid-column: 1/-1; font-size: 16px; font-weight: 610 }
-.material-extra span { color: var(--accent); font-size: 14px }
+.material-inner { padding-block: clamp(32px,4vw,56px) }
+.material-title { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px }
+.material-title p strong { color: var(--ink) }
+.material-records { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(22px,4vw,60px); margin-block: 27px }
+.material-file { display: flex; flex-direction: column; border-top: 2px solid var(--accent); padding-top: 17px }
+.material-heading { display: grid; grid-template-columns: minmax(0,1fr) clamp(85px,8vw,125px); align-items: start; gap: 18px }
+.material-heading img { width: auto; height: auto; max-height: 128px; justify-self: end; background: white; border: 1px solid #cbbfb0 }
+.material-meta { font-size: 15px; color: var(--muted); line-height: 1.5 }
+#guide .material-heading h3 { margin-top: 6px; font-size: clamp(22px,2.1vw,32px); line-height: 1.35; letter-spacing: -.04em; text-wrap: balance }
+#guide .material-file>p { margin-block: 14px 17px; color: #4a413a; font-size: 17px; line-height: 1.65 }
+.material-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 17px; margin-top: auto }
+#guide .material-actions a, #guide .material-bundle { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--accent); font-size: 16px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px }
+#guide .material-actions a[download] { padding: 5px 13px; background: var(--accent); color: #fff; text-decoration: none }
+#guide .material-actions a[download]:hover { background: #50201e }
+.printed-page, .material-bundle span { font-size: .9em; font-weight: 540 }
+.material-more { display: grid; grid-template-columns: minmax(200px,.8fr) minmax(0,1.5fr); gap: 19px 34px; border-top: 1px solid #b7ab9c; padding-top: 20px }
+.material-more h3 { font-size: 21px; letter-spacing: -.03em }
+#guide .material-more p { color: var(--muted); font-size: 16px }
+.material-more ul { list-style: none; padding: 0 }
+.material-more li+li { margin-top: 9px }
+.material-more li strong { font-size: 17px; line-height: 1.45 }
+.material-more small { color: var(--accent); font-size: 15px; white-space: nowrap }
 .guide-chapter { border-bottom: 1px solid var(--rule) }
 .chapter-layout { display: grid; grid-template-columns: minmax(205px,.64fr) minmax(0,1.5fr); gap: clamp(32px,6vw,99px); padding-block: clamp(42px,5.3vw,86px) }
 .chapter-sticky { position: sticky; top: 103px; border-top: 3px solid var(--accent); padding-top: 14px }
@@ -182,11 +198,10 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
 @media (min-width: 1500px) { .hero-copy { padding-right: 24px } }
 @media (max-width: 1020px) {
   .mast-nav { gap: 17px }
-  .guide-hero { grid-template-columns: .97fr 1.03fr }
+  .guide-hero { grid-template-columns: minmax(0,.76fr) minmax(0,1.24fr); gap: 20px }
   .session-date { gap: 7px }
   .session-date span { padding-left: 8px }
   .chapter-layout { grid-template-columns: minmax(190px,.65fr) minmax(0,1.5fr); gap: 30px }
-  .material-inner { grid-template-columns: .6fr 1.3fr }
 }
 @media (max-width: 760px) {
   :root { --gutter: clamp(17px,5vw,29px); scroll-padding-top: 69px }
@@ -202,19 +217,16 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
   #guide .mast-nav .present-link { min-height: 38px; padding: 4px 10px }
   .guide-hero { grid-template-columns: 1fr; padding-block: 29px 27px; gap: 23px }
   .hero-copy { padding-bottom: 0 }
-  #guide .hero-copy h1 { font-size: clamp(56px,10.8vw,80px); line-height: 1.1; margin: 16px 0 }
+  #guide .hero-copy h1 { font-size: clamp(35px,9.9vw,72px); line-height: 1.1; margin: 16px 0 }
   .hero-copy h1 br { display: none }
   .hero-standfirst { max-width: 35em; font-size: 18px }
   .hero-actions { margin-top: 20px }
-  #guide .proof-source { min-height: 118px }
   .itinerary { padding: 22px 0 28px }
   .section-heading { display: block; margin-bottom: 16px }
   .section-heading p { margin-top: 6px !important; font-size: 16px }
-  .contents-links { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row }
-  #guide .contents-links a { min-height: 49px; grid-template-columns: 105px 1fr 18px }
-  .contents-links strong { font-size: 17px }
-  .material-inner { grid-template-columns: 1fr; padding-block: 24px; gap: 15px }
-  .material-links b { font-size: 18px }
+  .material-records, .material-more { grid-template-columns: 1fr }
+  .material-records { margin-block: 20px }
+  .material-title { display: grid }
   .chapter-layout { grid-template-columns: 1fr; gap: 23px; padding-block: 32px }
   .chapter-sticky { position: static; padding-top: 10px }
   #guide .chapter-sticky h2 { font-size: clamp(33px,6.5vw,41px); margin: 7px 0 8px }
@@ -239,9 +251,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
   .hero-copy h1 { text-wrap: balance }
   .hero-actions { gap: 15px }
   #guide .guide-action { font-size: 16px }
-  .material-links { column-gap: 14px }
-  #guide .material-links a:not(.material-extra) { align-items: flex-end; gap: 5px }
-  .material-links svg { max-width: 17px }
+  .material-heading { grid-template-columns: minmax(0,1fr) 73px; gap: 12px }
+  .material-actions { gap: 4px 12px }
   #guide .practice-direction { font-size: 16px }
   .lesson-pairs>div { grid-template-columns: 84px 1fr; gap: 9px }
   .lesson-chart li { grid-template-columns: minmax(98px,1fr) minmax(46px,.85fr) 53px; gap: 7px }
@@ -258,3 +269,10 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Pr
   .guide-foot nav { gap: 13px }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important } }
+
+@media(max-width:680px){
+  .agenda-head { display: none }
+  .agenda-row { grid-template-columns: 1fr; gap: 2px; padding: 12px 0 }
+  .agenda-row small { display: inline-block; color: var(--muted); margin-right: 12px; font-weight: 600; white-space: nowrap }
+  #guide .agenda-row a { min-height: 38px; font-size: 16px }
+}
