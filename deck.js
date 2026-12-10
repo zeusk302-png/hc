@@ -19,10 +19,12 @@
   function escape(value) {
     return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   }
-  function figure(src, alt, caption, className = '') {
+  function figure(src, alt, caption, className = '', mobileImage = '') {
+    const img = '<img src="' + escape(src) + '" alt="' + escape(alt || '') + '">';
+    const picture = mobileImage ? '<picture><source media="(max-width: 640px)" srcset="' + escape(mobileImage) + '">' + img + '</picture>' : img;
     return '<figure class="pd-figure ' + className + '"><button class="pd-image-open" type="button" data-image="' +
       escape(src) + '" data-alt="' + escape(alt || caption || '') + '" aria-label="' + escape((alt || '자료') + ' 확대') +
-      '"><img src="' + escape(src) + '" alt="' + escape(alt || '') + '"><span class="pd-zoom">' +
+      '">' + picture + '<span class="pd-zoom">' +
       icon('zoom') + ' 확대</span></button>' + (caption ? '<figcaption>' + escape(caption) + '</figcaption>' : '') + '</figure>';
   }
   function links(items = []) {
@@ -100,6 +102,8 @@
     let main;
     if (isPrompt) {
       main = '<div class="pd-prompt-layout">' + promptPaper(page, item.followup) + '</div>';
+    } else if (page.layout === 'mindmap') {
+      main = heading + figure(page.image, page.alt, page.caption, 'pd-workflow-map', page.mobileImage);
     } else if (page.chart?.length) {
       main = '<div class="pd-argument"><div>' + heading + links(page.links) + '</div>' +
         '<div>' + chart(page.chart) + '</div></div>';

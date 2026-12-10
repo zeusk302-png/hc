@@ -195,3 +195,15 @@ body.presenting{margin:0;overflow:hidden}
  .pd-inspection .pd-image-open img{height:auto;max-height:none}
  .pd-inspection-copy p{font-size:18px}
 }
+
+.pd-lesson:has(>.pd-workflow-map){justify-content:center;gap:clamp(8px,1.6vh,22px)}
+.pd-lesson:has(>.pd-workflow-map) .pd-heading h1{font-size:clamp(31px,3vw,64px)}
+.pd-lesson:has(>.pd-workflow-map) .pd-heading p{margin-top:.3em;font-size:clamp(17px,1.45vw,27px)}
+.pd-workflow-map{width:100%}
+.pd-workflow-map .pd-image-open{width:100%;margin:auto;background:transparent!important}
+.pd-workflow-map .pd-image-open img{height:clamp(230px,57vh,850px);width:100%;max-height:none}
+.pd-workflow-map figcaption{color:var(--pd-rust);font-size:clamp(17px,1.55vw,30px);font-weight:650;text-align:center}
+@media(max-width:640px){
+ .pd-workflow-map .pd-image-open img{height:auto}
+ .pd-lesson:has(>.pd-workflow-map){justify-content:flex-start}
+}

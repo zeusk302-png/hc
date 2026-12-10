@@ -59,8 +59,10 @@ window.HC_INSTRUCTOR = {
   function figure(page) {
     const src = escape(page.image);
     const alt = escape(page.alt || page.title);
+    const picture = '<img loading="lazy" decoding="async" src="'+src+'" alt="'+alt+'">';
+    const responsive = page.mobileImage ? '<picture><source media="(max-width: 640px)" srcset="'+escape(page.mobileImage)+'">'+picture+'</picture>' : picture;
     return '<figure class="lesson-figure"><button type="button" data-image="'+src+'" data-alt="'+alt+'" aria-label="'+alt+' 크게 보기">'+
-      '<img loading="lazy" decoding="async" src="'+src+'" alt="'+alt+'"><span class="zoom-icon">'+zoom+'</span></button>'+
+      responsive+'<span class="zoom-icon">'+zoom+'</span></button>'+
       (page.caption ? '<figcaption>'+escape(page.caption)+'</figcaption>' : '')+'</figure>';
   }
   function prompt(value) {

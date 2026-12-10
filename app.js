@@ -33,7 +33,7 @@
     const box = document.createElement('div');
     box.className = 'viewer-shot';
     const image = document.createElement('img');
-    image.src = trigger.dataset.image;
+    image.src = trigger.querySelector('picture img')?.currentSrc || trigger.dataset.image;
     image.alt = trigger.dataset.alt || '수업 화면';
     const caption = document.createElement('p');
     caption.textContent = image.alt;
