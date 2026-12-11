@@ -5,6 +5,7 @@
   const lecturer = window.HC_INSTRUCTOR;
   const downloads = new Set(['assets/practice/CLAUDE.md', 'assets/gntp.pdf', 'assets/changwon.pdf', 'assets/demo/port.pdf', 'assets/practice-all.zip']);
   const marks = {
+    download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
     back: '<path d="m14 5-7 7 7 7"/>',
     next: '<path d="m10 5 7 7-7 7"/>',
     zoom: '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5M7 10h6m-3-3v6"/>',
@@ -197,7 +198,9 @@
     const target = document.querySelector('#deck');
     const active = target.contains(document.activeElement) && document.activeElement.closest('[data-pd-nav]')?.dataset.pdNav;
     target.innerHTML = '<div class="pd-frame"><header class="pd-mast"><a href="#contents" aria-label="강의 목차"><img src="assets/haechun-logo.png" alt="해천"></a>' +
-      '<span class="pd-section">' + escape(mastLabel) + '</span><button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
+      '<span class="pd-section">' + escape(mastLabel) + '</span>' +
+      '<a class="pd-downloads" href="pdf/" target="_blank" rel="noopener" aria-label="강사 시연용 원본 PDF 받기 (새 탭)">' + icon('download') + '원본 PDF 받기</a>' +
+      '<button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
       '<div class="pd-board" tabindex="0" role="region" aria-label="' + escape((item.page?.title || item.label || '표지') + ' 발표 내용') + '">' +
       (item.html ? item.html() : lesson(item)) + '</div>' +
       '<footer class="pd-footer"><a class="pd-return" href="#' + escape(item.type === 'cover' ? 'contents' : returnId) + '">' + icon('guide') +

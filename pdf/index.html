@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>강사용 원본 PDF · 해천 임직원 교육</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    .library { max-width: 64rem; margin: auto; padding: 0 clamp(1rem, 4vw, 3.5rem) 3rem }
+    .library header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; border-bottom: 2px solid var(--ink) }
+    .library header img { display: block; width: 7.5rem; height: auto }
+    .library header a { color: var(--ink); font-size: 1rem }
+    .library a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+    .intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; margin: clamp(2rem, 5vw, 4rem) 0 2rem }
+    h1 { margin: 0; font: 500 clamp(2.2rem, 5.5vw, 4rem)/1.22 var(--serif); letter-spacing: -.05em }
+    h2 { margin: 2rem 0 .35rem; font-size: 1.15rem; color: var(--accent) }
+    .library ul { margin: 0; padding: 0; border-top: 1px solid var(--ink); list-style: none }
+    .library li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--rule) }
+    .library li p { margin: 0; color: var(--muted); font-size: .9rem }
+    .library li strong { display: block; font-size: clamp(1.05rem, 2.3vw, 1.3rem); line-height: 1.4 }
+    .library .get { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-height: 44px; padding: .4em .85em; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: 1rem; font-weight: 650; white-space: nowrap }
+    .library .get:hover { border-color: var(--accent); color: var(--accent) }
+    .library .all, .library .all:hover { border-color: var(--accent); background: var(--accent); color: white }
+    .port-actions { display: grid; justify-items: end }
+    .port-actions .alternate { display: inline-flex; align-items: center; min-height: 40px; font-size: .9rem; color: var(--accent); text-underline-offset: .17em }
+    @media (max-width: 420px) {
+      .library li { gap: .6rem }
+      .library li strong { overflow-wrap: anywhere }
+      .library li .get { padding-inline: .6em }
+    }
+  </style>
+</head>
+<body>
+  <div class="library">
+    <header>
+      <img src="../assets/haechun-logo.png" alt="해천">
+      <a href="../#ppt/1">발표 첫 장으로</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>강사용 원본 PDF</h1>
+        <a class="get all" href="../assets/practice-all.zip" download="해천_원본_PDF_5종.zip">5종 한 번에 받기 (ZIP) <span aria-hidden="true">↓</span></a>
+      </div>
+      <section aria-labelledby="demo">
+        <h2 id="demo">시연 자료</h2>
+        <ul>
+          <li><div><p>경남테크노파크 · 25쪽</p><strong>하동 기회발전특구 기본계획 수립을 위한 실태조사 제안요청서</strong></div><a class="get" href="../assets/gntp.pdf" download="gntp.pdf" aria-label="경남TP 제안요청서 PDF 받기">PDF 받기 <span aria-hidden="true">↓</span></a></li>
+          <li><div><p>창원특례시 · 448쪽</p><strong>2026 창원특례시 중소기업 지원 가이드</strong></div><a class="get" href="../assets/changwon.pdf" download="changwon.pdf" aria-label="창원특례시 중소기업 지원 가이드 PDF 받기">PDF 받기 <span aria-hidden="true">↓</span></a></li>
+          <li><div><p>부산지방해양수산청 부산항건설사무소 · 37쪽</p><strong>부산항 신항·진해신항 건설현장 및 항만시설 안전컨설팅용역 설계서</strong></div><div class="port-actions"><a class="get" href="../assets/port.pdf" download="port.pdf" aria-label="항만 안전컨설팅용역 설계서 원본 PDF 받기">PDF 받기 <span aria-hidden="true">↓</span></a><a class="alternate" href="../assets/demo/port.pdf" download="port.pdf" aria-label="항만 설계서 시연용 가림본 받기">시연용 가림본 <span aria-hidden="true">↓</span></a></div></li>
+        </ul>
+      </section>
+      <section aria-labelledby="extra">
+        <h2 id="extra">참고 자료</h2>
+        <ul>
+          <li><div><p>경남테크노파크 · 24쪽</p><strong>2026년 경남 지역기업 성장사다리 지원사업 통합공고</strong></div><a class="get" href="../assets/growth.pdf" download="경남_지역기업_성장사다리_통합공고.pdf" aria-label="경남 지역기업 성장사다리 통합공고 PDF 받기">PDF 받기 <span aria-hidden="true">↓</span></a></li>
+          <li><div><p>국토교통부 서울지방국토관리청 · 122쪽</p><strong>2024 건설공사 안전관리 매뉴얼</strong></div><a class="get" href="../assets/safety-manual.pdf" download="건설공사_안전관리_매뉴얼.pdf" aria-label="건설공사 안전관리 매뉴얼 PDF 받기">PDF 받기 <span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
