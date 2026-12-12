@@ -9,11 +9,21 @@
   <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./site.css?v=1211-role-split-1">
   <link rel="stylesheet" href="./deck.css?v=1211-pdf-1">
-  <script defer src="./course.js?v=1211-role-split-1"></script>
-  <script defer src="./activities.js?v=1211-role-split-1"></script>
-  <script defer src="./guide.js?v=1211-role-split-1"></script>
-  <script defer src="./deck.js?v=1211-pdf-1"></script>
-  <script defer src="./app.js?v=1211-role-split-1"></script>
+  <link rel="stylesheet" href="./series.css?v=1212-1">
+  <script>window.HC_LESSONS = {};</script>
+  <script defer src="./course.js?v=1212-1"></script>
+  <script defer src="./activities.js?v=1212-1"></script>
+  <script defer src="./lessons/02.js?v=1212-1"></script>
+  <script defer src="./lessons/03.js?v=1212-1"></script>
+  <script defer src="./lessons/04.js?v=1212-1"></script>
+  <script defer src="./lessons/05.js?v=1212-1"></script>
+  <script defer src="./lessons/06.js?v=1212-1"></script>
+  <script defer src="./lessons/07.js?v=1212-1"></script>
+  <script defer src="./lessons/08.js?v=1212-1"></script>
+  <script defer src="./series.js?v=1212-1"></script>
+  <script defer src="./guide.js?v=1212-1"></script>
+  <script defer src="./deck.js?v=1212-1"></script>
+  <script defer src="./app.js?v=1212-1"></script>
 </head>
 <body>
   <div id="guide">
@@ -24,6 +34,7 @@
           <img src="assets/haechun-logo.png" alt="해천" width="135" height="26"><span>참가자 교재</span>
         </a>
         <nav aria-label="메인 메뉴" class="mast-nav">
+          <a href="#sessions" class="nav-days">회차 선택</a>
           <a href="#contents" class="nav-index">수업 차례</a>
           <a href="#participant-notice" class="nav-material">실습 예문</a>
           <button type="button" class="nav-qr" data-qr aria-label="접속 QR 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 14h3v3h-3zM21 14v4m-7 3h4m3-1v1"/></svg><span>접속 QR</span></button>
@@ -32,6 +43,7 @@
       </div>
     </header>
     <main id="top">
+      <nav id="sessions" aria-label="회차 선택" class="g-wrap series-nav"></nav>
       <section class="g-wrap guide-hero" aria-labelledby="guide-heading">
         <div class="hero-copy">
           <p class="session-date"><time datetime="2026-12-11">2026년 12월 11일 금요일</time><span>10:00–12:00</span></p>

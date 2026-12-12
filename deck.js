@@ -32,7 +32,7 @@
   function links(items = []) {
     if (!items.length) return '';
     return '<div class="pd-links">' + items.map(([label, url]) => {
-      const download = downloads.has(url);
+      const download = downloads.has(url) || /\.(zip|txt)$/.test(url);
       const internal = url.startsWith('#');
       const attributes = download ? ' download="' + escape(url.split('/').pop()) + '"' : internal ? '' : ' target="_blank" rel="noopener noreferrer"';
       return '<a href="' + escape(url) + '"' + attributes + '>' + escape(label) + (download ? ' ↓' : icon(internal ? 'guide' : 'ext')) + '</a>';
@@ -67,6 +67,13 @@
   }
 
   function cover() {
+    if (window.HC_SESSION) {
+      const {day, lesson, exhibit} = window.HC_SESSION;
+      return '<article class="pd-cover series-cover"><div class="pd-cover-copy"><p class="session-date">' +
+        day + '회 · ' + escape(lesson.systems) + '</p>' + header(lesson.title,lesson.subtitle) +
+        '<div class="pd-cover-actions"><button type="button" data-qr>' + icon('qr') + '참가자 교재 QR</button></div></div>' +
+        exhibit + '</article>';
+    }
     return '<article class="pd-cover"><div class="pd-cover-copy"><h1>생성형 AI<br> 첫걸음</h1>' +
       '<p>오늘도 반복한 일 중 AI에 먼저 맡겨 보고 싶은 일은 무엇인가요?</p>' +
       '<div class="pd-cover-actions"><a class="pd-solid" href="https://claude.com/download" target="_blank" rel="noopener noreferrer">Windows용 Claude 받기' + icon('ext') +
@@ -91,16 +98,17 @@
   function promptPaper(page, instructor) {
     const paragraphs = String(page.prompt).trim().split(/\n+/);
     const isChecklist = page.id === 'participant-input-rules';
-    const label = isChecklist ? '내 문서에 남길 체크리스트' : instructor ? '시연에 쓰는 예문' : 'Claude에 붙여넣을 예문';
-    const buttonLabel = isChecklist ? '입력 기준 복사' : instructor ? '시연 예문 복사' : '예문 복사';
+    const label = isChecklist ? '내 문서에 남길 체크리스트' : instructor ? '시연에 쓰는 예문' : page.test ? '프로젝트 지침 설정에 붙여넣기' : 'Claude에 붙여넣을 예문';
+    const buttonLabel = isChecklist ? '입력 기준 복사' : instructor ? '시연 예문 복사' : page.test ? '지침 복사' : '예문 복사';
+    const test = page.test ? '<header class="trial"><h2>새 대화에서 시험하기</h2>' + copy(page.test,'시험 문장 복사') + '</header><p class="pd-prompt-text">' + escape(page.test) + '</p>' : '';
     return '<section class="pd-prompt"><header><h2>' + label + '</h2>' + copy(page.prompt,buttonLabel) + '</header>' +
-      '<div class="pd-prompt-text">' + paragraphs.map(line => '<p>' + escape(line) + '</p>').join('') + '</div></section>';
+      '<div class="pd-prompt-text">' + paragraphs.map(line => '<p>' + escape(line) + '</p>').join('') + '</div>' + test + '</section>';
   }
   function lesson(item) {
     const { page, unit, type } = item;
     if (type === 'assignment') {
       return '<article class="pd-lesson pd-practice pd-assignment">' + header(unit.title, unit.exercise) +
-        '<p class="pd-task-direction">' + escape(page.body) + '</p>' + promptPaper(page, false) + '</article>';
+        '<p class="pd-task-direction">' + escape(page.body) + '</p>' + links(page.links) + promptPaper(page, false) + '</article>';
     }
     const isPrompt = type === 'prompt';
     const heading = header(page.title, isPrompt && item.followup ? '' : page.body);
@@ -116,6 +124,8 @@
         '<h2>제출 전 다시 확인할 두 가지</h2>' + points(page.points) + '</div>' + links(page.links);
     } else if (page.layout === 'mindmap') {
       main = heading + figure(page.image, page.alt, page.caption, 'pd-workflow-map', page.mobileImage);
+    } else if (page.code || page.table) {
+      main = '<div class="pd-argument"><div>' + heading + links(page.links) + '</div><div>' + window.HC_EXAMPLE(page) + '</div></div>';
     } else if (page.chart?.length) {
       main = '<div class="pd-argument"><div>' + heading + links(page.links) + '</div>' +
         '<div>' + chart(page.chart) + '</div></div>';
@@ -138,7 +148,7 @@
       (page.layout ? ' pd-layout-' + escape(page.layout) : '') +
       '">' + (isPrompt ? heading : '') + main + (isPrompt ? links(page.links) : '') + '</article>';
   }
-  const slides = [{ unit:{id:'setup', label:'해천 임직원 실무교육',start:'10:00',end:'12:00'}, type:'cover',html:cover }];
+  const slides = [{ unit:{id:course[0].id, label:'해천 임직원 실무교육'}, type:'cover',html:cover }];
   let profileInserted = false;
   course.forEach(unit => {
     window.HC_DECK_FLOW(unit).forEach(({page, instructor}, index) => {
@@ -186,11 +196,14 @@
     const current = Math.max(1, Math.min(slides.length, Math.trunc(Number(index)) || 1));
     const item = slides[current-1];
     let mastLabel = item.label || item.unit.label;
-    if (item.instructor) {
+    if (window.HC_SESSION && item.instructor) {
+      mastLabel = '강사 시연 · ' + item.unit.exercise.split('.')[0];
+    } else if (item.instructor) {
       mastLabel = '강사 시연 · ' + mastLabel.replace(/^시연\s*:\s*/, '');
     } else if (item.unit.exercise) {
       mastLabel = item.type === 'assignment' ? '참가자 실습' : '참가자 실습 · 결과 확인';
     }
+    if (window.HC_SESSION) mastLabel = window.HC_SESSION.day + '회  /  ' + mastLabel;
     const guide = document.querySelector('#guide');
     const firstTask = window.HC_PRACTICE[item.unit.id]?.[0];
     const returnId = [item.page?.id, firstTask?.id, item.unit.id, 'contents'].find(id => id && guide.contains(document.getElementById(id)));

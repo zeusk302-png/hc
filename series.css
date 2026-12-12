@@ -1,0 +1,68 @@
+.series-nav { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); border-bottom:1px solid var(--rule) }
+#guide .series-nav a { display:flex; justify-content:center; align-items:baseline; gap:.55em; padding:17px 3px 13px; border-bottom:3px solid transparent; line-height:1.4; font-size:clamp(15px,1.22vw,19px) }
+.series-nav a span { font-size:.87em; color:var(--muted); font-variant-numeric:tabular-nums }
+#guide .series-nav :is(a:hover,a[aria-current]) { color:var(--accent); border-bottom-color:var(--accent); background:#f3eee5 }
+.series-day #guide .guide-hero { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:6vw }
+.series-day #guide .hero-copy h1 { font-size:clamp(44px,4.8vw,82px); text-wrap:balance; line-height:1.2; letter-spacing:-.055em }
+.series-day .session-date { display:block; overflow-wrap:anywhere }
+.series-day .work-sample { display:grid; align-items:center; margin:0; padding:clamp(18px,2.2vw,40px); background:repeating-linear-gradient(120deg,transparent 0 5px,#ad90700d 5px 6px),#eee6d9; align-self:center; color:var(--ink); min-width:0; font-size:clamp(16px,1.3vw,25px) }
+.sample-page { padding:1.6em 1.7em 1.35em; background:#fffdf8; box-shadow:1px 2px 0 #d5cabc,3px 5px 0 #f8f3ea,4px 6px 0 #d5cabc,0 12px 24px #65452312; border-top:3px solid var(--accent) }
+.sample-meta { display:flex; justify-content:space-between; align-items:baseline; gap:.5em; font-size:.86em; color:var(--accent); font-weight:650 }
+.sample-page>strong { display:block; font:700 1.65em/1.24 var(--serif); letter-spacing:-.035em; margin:.6em 0 }
+.sample-page dl>div { display:grid; grid-template-columns:26% 1fr; border-top:1px solid var(--rule); padding:.5em 0; gap:.7em; line-height:1.45 }
+.sample-page dt { color:var(--muted) }
+.sample-page dd { font-weight:650 }
+.sample-page dl>div:last-child dd,.sample-page ins { color:var(--accent) }
+.sample-page del { color:var(--muted); padding-right:.6em }
+.sample-page img { width:100%; max-height:26vh; object-fit:cover; display:block }
+.series-day .sample-page figcaption { border-top:1.5px solid var(--ink); padding-top:.9em; font-size:.95em; line-height:1.48; color:#443831 }
+#deck .series-cover { grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:5vw }
+#deck .series-cover .session-date { font-size:clamp(16px,1.4vw,28px); margin-bottom:1.4em }
+#deck .series-cover h1 { font-size:clamp(38px,4.6vw,88px); line-height:1.2; text-wrap:balance }
+#deck .series-cover .pd-heading p { font-size:clamp(19px,1.8vw,36px) }
+#guide .lesson-links a[download] { padding:.5em 1em; text-decoration:none; color:white; background:var(--accent) }
+.series-day .pd-assignment .pd-links { margin:0 }
+.series-day .trial { margin-top:1em }
+.series-day .pd-practice .pd-heading h1 { font-size:clamp(30px,3vw,58px) }
+.series-day .pd-assignment .pd-heading p { font-size:clamp(20px,1.8vw,37px) }
+.series-day .pd-prompt-text { font-size:clamp(18px,1.6vw,31px); line-height:1.47 }
+.series-day .pd-prompt { padding:1.8vh 1.8vw }
+.series-day .pd-prompt-text p { white-space:pre-wrap; overflow-wrap:anywhere }
+.series-day .pd-lesson { gap:1.75vh }
+.series-day .pd-argument .pd-heading h1 { font-size:clamp(35px,3.35vw,66px); line-height:1.23 }
+.series-day .pd-argument .pd-heading p { font-size:clamp(19px,1.67vw,34px) }
+.series-day .pd-pairs dd { overflow-wrap:anywhere }
+.example-ledger table { table-layout:fixed; width:100%; border-collapse:collapse; font-size:clamp(15px,1.5vw,28px) }
+.example-ledger :is(th,td) { padding:.7em .15em; text-align:center; border-bottom:1px solid var(--rule) }
+.example-ledger th { background:#3d3833; color:white }
+.example-ledger tr:last-child td { color:var(--accent); background:#f7e7d9; font-weight:700 }
+.example-ledger figcaption { padding-top:1em; font-size:.95em }
+.example-code { background:#f2ece3; border-left:3px solid var(--accent); padding:1.2em; font:500 clamp(16px,1.42vw,25px)/1.7 Consolas,Pretendard,sans-serif; white-space:pre-wrap; overflow-wrap:anywhere }
+@media (max-width:1080px) {
+ #guide .series-nav a { flex-direction:column; align-items:center; gap:2px; padding-block:9px }
+ .mast-nav { gap:14px }
+ .mast-inner .brand span { display:none }
+}
+@media (max-width:800px) {
+ .series-nav { grid-template-columns:repeat(4,minmax(0,1fr)) }
+ #guide .series-nav a { font-size:15px; gap:0 }
+ .series-day #guide .guide-hero, #deck .series-cover { grid-template-columns:1fr }
+ .series-day .sample-page { padding:1em }
+ .series-day .pd-prompt { padding:14px 12px }
+ .series-day .pd-prompt-text { font-size:17px }
+ .series-day .pd-lesson { gap:16px }
+}
+@media (max-width:645px) {
+ .mast-nav .nav-index { display:none }
+ #guide .mast-nav .nav-days { font-size:14px }
+ .series-day #guide .hero-copy h1 { font-size:clamp(34px,8vw,46px) }
+ .series-day .work-sample { padding:13px; font-size:15px }
+ .sample-page>strong { font-size:1.45em }
+}
+@media (max-width:375px) {
+ #guide .brand img { width:74px }
+ .mast-nav { gap:7px }
+ #guide .mast-nav .present-link { padding:4px 7px }
+ .mast-nav .present-link svg { display:none }
+ #guide .series-nav a { font-size:14px }
+}

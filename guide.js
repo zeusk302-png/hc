@@ -51,11 +51,19 @@ window.HC_INSTRUCTOR = {
     return '<dl class="lesson-pairs">'+items.map(([key, value]) =>
       '<div><dt>'+escape(key)+'</dt><dd>'+escape(value)+'</dd></div>').join('')+'</dl>';
   }
-  function percentageChart(items) {
-    return '<ul class="lesson-chart" aria-label="업무별 현재 AI 사용 응답 비율">'+items.map(([label, percent]) =>
+  function percentageChart(items, label = '업무별 현재 AI 사용 응답 비율') {
+    return '<ul class="lesson-chart" aria-label="'+escape(label)+'">'+items.map(([label, percent]) =>
       '<li><span>'+escape(label)+'</span><i aria-hidden="true"><i style="width:'+Math.max(0, Math.min(100, Number(percent)))+'%"></i></i><b>'+escape(percent)+'%</b></li>'
     ).join('')+'</ul>';
   }
+  window.HC_EXAMPLE = function example(page) {
+    if (page.code) return '<pre class="example-code">'+escape(page.code)+'</pre>';
+    if (!page.table) return '';
+    const [head,...rows] = page.table;
+    return '<figure class="example-ledger"><table><thead><tr>'+head.map(x=>'<th scope="col">'+escape(x)+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+escape(x)+'</td>').join('')+'</tr>').join('')+
+      '</tbody></table><figcaption>'+escape(page.note)+'</figcaption></figure>';
+  };
   function figure(page) {
     const src = escape(page.image);
     const alt = escape(page.alt || page.title);
@@ -65,16 +73,20 @@ window.HC_INSTRUCTOR = {
       responsive+'<span class="zoom-icon">'+zoom+'</span></button>'+
       (page.caption ? '<figcaption>'+escape(page.caption)+'</figcaption>' : '')+'</figure>';
   }
-  function prompt(value, isChecklist) {
-    const title = isChecklist ? '내 문서에 보관할 입력 기준' : 'Claude에 붙여넣을 예문';
-    const action = isChecklist ? '기준표 복사' : '예문 복사';
+  function prompt(page) {
+    const isChecklist = page.id === 'participant-input-rules';
+    const value = page.prompt;
+    const title = isChecklist ? '내 문서에 보관할 입력 기준' : page.test ? '프로젝트 지침 설정에 붙여넣기' : 'Claude에 붙여넣을 예문';
+    const action = isChecklist ? '기준표 복사' : page.test ? '지침 복사' : '예문 복사';
+    const test = page.test ? '<div class="trial"><strong>새 대화에서 시험하기</strong><button type="button" data-prompt="'+escape(page.test)+'">'+copy+'시험 문장 복사</button></div><pre>'+escape(page.test)+'</pre>' : '';
     return '<section class="copy-panel"><div><strong>'+title+'</strong><button type="button" data-prompt="'+escape(value)+'">'+copy+action+'</button></div>'+
-      '<pre>'+escape(value)+'</pre></section>';
+      '<pre>'+escape(value)+'</pre>'+test+'</section>';
   }
   function resources(links) {
     return '<div class="lesson-links">'+links.map(([label, href]) => {
       const isExternal = /^https?:\/\//.test(href);
-      return '<a href="'+escape(href)+'"'+(isExternal ? ' target="_blank" rel="noopener noreferrer"':'')+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
+      const attributes = isExternal ? ' target="_blank" rel="noopener noreferrer"' : /\.(zip|txt)$/.test(href) ? ' download' : '';
+      return '<a href="'+escape(href)+'"'+attributes+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
     }).join('')+'</div>';
   }
   function article(page) {
@@ -83,13 +95,15 @@ window.HC_INSTRUCTOR = {
       '<h3 id="'+anchor+'-title">'+escape(page.title)+'</h3>'+
       (page.body ? '<p class="lesson-body">'+escape(page.body)+'</p>' : '')+
       (page.image ? figure(page) : '')+
-      (page.chart?.length ? percentageChart(page.chart) : '')+
+      (page.chart?.length ? percentageChart(page.chart, page.chartLabel) : '')+
+      window.HC_EXAMPLE(page)+
       (page.points?.length ? list(page.points) : '')+
       (page.pairs?.length ? pairs(page.pairs) : '')+
-      (page.prompt ? prompt(page.prompt, page.id === 'participant-input-rules') : '')+
+      (page.prompt && page.links?.length ? resources(page.links) : '')+
+      (page.prompt ? prompt(page) : '')+
       (page.do ? '<p class="practice-direction">'+escape(page.do)+'</p>' : '')+
       (page.worksheet ? worksheet(page.worksheet) : '')+
-      (page.links?.length ? resources(page.links) : '')+
+      (!page.prompt && page.links?.length ? resources(page.links) : '')+
       '</article>';
   }
   function worksheet(rows) {
@@ -122,6 +136,7 @@ window.HC_INSTRUCTOR = {
         ['출력', '세 줄 요약과 ‘담당 | 할 일 | 기한’ 표를 받습니다. 날짜와 시각은 원문대로, 빠진 담당·기한은 “미정”으로 표시합니다.']
       ]
     });
+    if (window.HC_SESSION && unit.exercise) pages[0] = {...pages[0], title:'실습 순서'};
     return {...unit, label:unit.exercise || unit.label, title:unit.exercise || unit.title,
       lead:unit.exercise ? '' : unit.lead, pages};
   }

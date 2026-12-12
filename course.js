@@ -130,9 +130,9 @@
           links: [['소유자 설정 안내','https://support.claude.com/en/articles/10504844-manage-user-feedback-settings-on-team-and-enterprise-plans'],['기업 데이터 학습 정책','https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training'],['대화 보관·삭제 기준','https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data']]
         },
         {
-          title: '질문에 필요한 정보만 남깁니다', body: '개인정보 보호법 제3조는 처리 목적을 명확히 하고 필요한 범위에서 개인정보를 최소화하도록 합니다. 실제 사내 자료를 쓸 때는 회사가 허용한 도구와 자료 범위를 확인합니다.',
-          pairs: [['개인정보','이름·개인 연락처·계좌·서명·얼굴은 질문에 필요 없으면 삭제합니다. 현장명과 직책만으로 한 사람을 알아볼 수 있는지도 봅니다.'],['회사 기밀','미공개 입찰가·원가·거래처별 단가·도면은 회사 반출 기준에 따릅니다. 교육용 예문에서는 업체를 A사로 바꾸고 금액을 뺍니다.'],['인증 정보','비밀번호·인증번호·접근키는 입력에서 제외합니다.']],
-          links: [['개인정보 보호법 제3조','https://www.law.go.kr/법령/개인정보보호법/제3조'],['개인정보위의 생성형 AI 이용자 가이드','https://www.korea.kr/multi/visualNewsView.do?newsId=148967924']]
+          title: '회사 Team에 어느 서류까지 넣을까요?', body: '상용 약관은 입력과 출력을 고객 기밀로 다룹니다. 실무에서는 회사의 이용 기준과 거래처·발주처와 맺은 약정에서 허용한 범위부터 확인합니다.',
+          pairs: [['견적 비교','허용된 업무라면 비교에 필요한 규격·수량·단가·운반비를 남깁니다. 외부 처리를 제한한 도면은 필요한 승인을 먼저 확인합니다.'],['개인정보','처리 근거와 위탁·국외 이전 요건이 확인된 업무에서 필요한 항목만 사용합니다. 견적 비교에 필요 없는 담당자 개인 연락처와 서명은 뺍니다.'],['인증 정보','비밀번호·인증번호·접근키는 입력에서 제외합니다.']],
+          links: [['Anthropic 상용 약관 B·E','https://www.anthropic.com/legal/commercial-terms'],['개인정보 보호법 제3조','https://www.law.go.kr/법령/개인정보보호법/제3조'],['처리위탁 · 제26조','https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034265383'],['국외 이전 · 제28조의8','https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029331979']]
         },
         {
           title: '납기만 물을 때 무엇을 지울까요?', body: '가상 구매 메일입니다. 납기를 확인하려는 사람이 AI에게 보여 줄 문장을 먼저 골라 보세요.',

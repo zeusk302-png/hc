@@ -7,7 +7,8 @@
   const viewerContent = document.querySelector('#viewer-content');
   const toast = document.querySelector('#toast');
   const pageTitle = document.title;
-  const joinURL = 'https://zeusk302-png.github.io/hc/';
+  const day = window.HC_SESSION?.day;
+  const joinURL = 'https://zeusk302-png.github.io/hc/' + (day ? '?day=' + day : '');
   const oldSteps = [
     'top','setup','setup','login','login','concepts','concepts','concepts',
     'prompt','prompt','prompt','break','concepts','concepts','concepts',
@@ -44,7 +45,7 @@
   function showQR(trigger) {
     const box = document.createElement('div');
     box.className = 'qr-box';
-    box.innerHTML = `<img src="assets/join-qr.png" alt="해천 교육 페이지 접속 QR 코드"><p>휴대폰 카메라로 비추면 안내서가 열립니다.</p><a href="${joinURL}">zeusk302-png.github.io/hc/</a>`;
+    box.innerHTML = `<img src="assets/join-${day || 'qr'}.png" alt="해천 교육 페이지 접속 QR 코드"><p>휴대폰 카메라로 비추면 ${day || 1}회 교재가 열립니다.</p><a href="${joinURL}">${joinURL.replace('https://','')}</a>`;
     openViewer('내 기기에서 열기',box,trigger);
   }
   async function copyPrompt(trigger) {
@@ -90,7 +91,7 @@
       slide = wanted;
       document.body.classList.add('presenting');
       window.HC_DECK.render(wanted);
-      document.title = `해천 실무교육 · 발표 ${wanted}/${window.HC_DECK.count}`;
+      document.title = `해천 실무교육 ${day || 1}회 · 발표 ${wanted}/${window.HC_DECK.count}`;
       window.scrollTo(0,0);
       if (enteringDeck) {
         deck.tabIndex = -1;
