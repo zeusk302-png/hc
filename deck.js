@@ -201,10 +201,10 @@
     const current = Math.max(1, Math.min(slides.length, Math.trunc(Number(index)) || 1));
     const item = slides[current-1];
     let mastLabel = item.label || item.unit.label;
-    if (window.HC_SESSION?.day === 2 && item.page) {
-      mastLabel = (item.instructor ? '강사 시연  /  ' : item.page.prompt ? '참가자 실습  /  ' : '') + item.unit.label;
-    } else if (window.HC_SESSION && item.instructor) {
-      mastLabel = '강사 시연 · ' + item.unit.exercise.split('.')[0];
+    if (window.HC_SESSION && item.page) {
+      mastLabel = (item.instructor ? '강사 시연  /  ' : item.page.prompt ? '참가자 실습  /  ' : '') + (item.unit.short || item.unit.label);
+    } else if (window.HC_SESSION) {
+      mastLabel = item.label || item.unit.label;
     } else if (item.instructor) {
       mastLabel = '강사 시연 · ' + mastLabel.replace(/^시연\s*:\s*/, '');
     } else if (item.unit.exercise) {
@@ -218,9 +218,9 @@
     const target = document.querySelector('#deck');
     const active = target.contains(document.activeElement) && document.activeElement.closest('[data-pd-nav]')?.dataset.pdNav;
     const markup = '<div class="pd-frame"><header class="pd-mast"><a href="#contents" aria-label="강의 목차"><img src="assets/haechun-logo.png" alt="해천"></a>' +
-      '<span class="pd-section">' + (window.HC_SESSION?.day === 2 ? '<span>'+escape(mastLabel)+'</span>' +
+      '<span class="pd-section">' + (window.HC_SESSION ? '<span>'+escape(mastLabel)+'</span>' +
       (current === 2 ? '' : '<a class="pd-outline" href="#ppt/2">발표 목차</a>') : escape(mastLabel)) + '</span>' +
-      (window.HC_SESSION?.day === 2 ? '<button type="button" class="pd-downloads" data-qr aria-label="참가자 교재 QR">' + icon('qr') + '<span>교재 QR</span></button>' :
+      (window.HC_SESSION ? '<button type="button" class="pd-downloads" data-qr aria-label="참가자 교재 QR">' + icon('qr') + '<span>교재 QR</span></button>' :
         '<a class="pd-downloads" href="pdf/" target="_blank" rel="noopener" aria-label="강사 시연용 원본 PDF 받기 (새 탭)">' + icon('download') + '원본 PDF 받기</a>') +
       '<button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
       '<div class="pd-board" tabindex="0" role="region" aria-label="' + escape((item.page?.title || item.label || '표지') + ' 발표 내용') + '">' +

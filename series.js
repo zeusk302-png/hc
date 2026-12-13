@@ -1,149 +1,175 @@
 (function prepareLesson() {
   'use strict';
-  const titles = ['AI 첫걸음', '업무 자동화', '입찰 분석', '제안서', '계약 검토', '구매 대조', '시공 기록', '팀 자동화'];
-  const requested = Number(new URLSearchParams(location.search).get('day'));
-  const day = window.HC_LESSONS[requested] ? requested : 1;
-  const lesson = window.HC_LESSONS[day];
-  const menu = document.querySelector('#sessions');
-  titles.forEach((title, index) => {
-    const number = index + 1;
-    const link = document.createElement('a');
-    link.href = number === 1 ? './' : '?day=' + number;
-    if (day === number) link.setAttribute('aria-current', 'page');
-    link.innerHTML = '<span>' + number + '회</span><b>' + title + '</b>';
-    menu.append(link);
+  const titles=['AI 첫걸음','업무 자동화','근거 검색','제안서','계약 검토','구매 대조','시공 기록','팀 자동화'];
+  const requested=Number(new URLSearchParams(location.search).get('day'));
+  const day=window.HC_LESSONS[requested]?requested:1;
+  const lesson=window.HC_LESSONS[day];
+  const $=selector=>document.querySelector(selector);
+  titles.forEach((title,index)=>{
+    const number=index+1;
+    const link=document.createElement('a');
+    link.href=number===1?'./':'?day='+number;
+    if(day===number)link.setAttribute('aria-current','page');
+    link.innerHTML='<span>'+number+'회</span><b>'+title+'</b>';
+    $('#sessions').append(link);
   });
-  if (!lesson) return;
-  if (lesson.prepare) {
-    lesson.prepare();
-    return;
-  }
+  if(!lesson)return;
+  if(typeof lesson.prepare==='function'){lesson.prepare();return;}
 
-  // These short exhibits are fictional teaching examples, also shown on the cover slide.
-  const exhibits = {
-    3: ['입찰 검토표 · A-17', '정정된 시각은 하나입니다', [
-      ['현장설명', '1월 8일'],
-      ['투찰 마감', '<del>1월 12일 14시</del> <ins>16시</ins>'],
-      ['개찰', '1월 13일 10시']
-    ], '공고 1쪽과 정정문 1쪽을 함께 확인합니다.'],
-    4: ['기술제안서 · A-17', '평가표에서 목차까지', [
-      ['평가 기준', '무엇을 평가하는가?'],
-      ['수행 계획', '누가 어떤 순서로 수행하는가?'],
-      ['증빙 자료', '이 문장을 입증할 자료가 있는가?']
-    ], '평가 항목 하나를 골라 본문과 증빙을 짝지어 봅니다.'],
-    5: ['계약 관리 대장 · C-17', '계약은 연장됐습니다', [
-      ['변경 전', '6월 30일'],
-      ['변경 후', '7월 15일'],
-      ['보증서 만료', '6월 30일'],
-      ['갱신본', '아직 받지 못함']
-    ], '7월 1일부터 15일까지의 보증은 무엇으로 확인할까요?'],
-    6: ['구매 대조표 · PO-01', '발주 100개, 입고는 몇 개?', [
-      ['발주서', '100개'],
-      ['명세 T01', '60개 · 4월 12일'],
-      ['명세 T02', '36개 · 4월 14일'],
-      ['미입고', '100 − (60 + 36) = 4개']
-    ], '전표에 같은 명세번호가 두 번 보이면 원본부터 확인합니다.'],
-    7: ['동백부두 · 사진대지 연습', '자재 반입', [], '2026. 12. 14.  /  교육용 AI 생성 사진'],
-    8: ['팀 공유 · 검수 기록', '다른 사람도 같은 답을 얻을까요?', [
-      ['입력', '발주 수량과 실제 입고 기록'],
-      ['기준', '기록이 없으면 미확인으로 표시'],
-      ['재시험', '다른 팀원이 새 자료로 확인']
-    ], '걸린 시간과 직접 고친 항목을 함께 남깁니다.']
+  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const arrow='<svg class="g-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>';
+  const linkList=item=>item.links||(item.link?[item.link]:[]);
+  const attachLinks=entry=>({...entry,links:linkList(entry)});
+  const title=escape(lesson.title);
+  const dayLabel=day+'회';
+  const exerciseLabels={
+    3:['질문과 범위','검색 도구','검색어 비교','근거로 답변','정정 반영'],
+    4:['목차','수행계획','증빙','자체 검토','발표 자료'],
+    5:['조건표','확인 질문','변경 비교','협의안','관리 대장'],
+    6:['견적 요청','조건 비교','전표 대조','입고 검산','월간 보고'],
+    7:['작업일보','주간 보고','안전 기록','사진대지','업무 도구'],
+    8:['마감 알림','교차 시험','업무 Skill','효과 측정','확산 계획']
   };
-  const [overline, heading, rows, note] = exhibits[day];
-  const exhibit = '<figure class="work-sample"><div class="sample-page"><div class="sample-meta"><span>' +
-    overline + '</span><span>가상 사례</span></div><strong>' + heading + '</strong>' +
-    (day === 7 ? '<img src="assets/practice/delivery.jpg" alt="자재가 든 나무 상자를 반입한 모의 현장">' :
-      '<dl>' + rows.map(([term, value]) => '<div><dt>' + term + '</dt><dd>' + value + '</dd></div>').join('') + '</dl>') +
-    '<figcaption>' + note + '</figcaption></div></figure>';
+  const stories={
+    3:[['첫 공고','14시','원문','처음 찾은 시각만으로 답하면 이후 정정을 놓칩니다.'],['정정 1호','16시','변경','같은 공고번호인지 보고 바뀐 항목만 확인합니다.'],['최종 근거','1월 12일','16시','무엇이 바뀌었는지 두 원문의 위치와 함께 남깁니다.']],
+    4:[['보유 장비','2대','A + B','두 대를 보유해도 이 일에 쓸 수 있는지는 별도입니다.'],['배정 확인','1대','장비 A','확정된 건 한 대입니다. B는 확답이 올 때까지 제외합니다.'],['추가 확인','2대','A + B','배정 확인서를 받은 뒤 본문과 발표의 수치를 함께 고칩니다.']],
+    5:[['기존 계약','6월 30일','종료','처음에는 계약과 보증이 같은 날 끝납니다.'],['변경 합의','7월 15일','연장','계약이 늘어도 보증까지 연장됐는지 따로 확인합니다.'],['보증 대장','15일','확인 필요','갱신본이 없다면 7월 1일부터 15일까지의 증빙을 요청합니다.']],
+    6:[['발주','100개','주문','발주 수량은 받기로 한 수량입니다.'],['입고 명세','96개','60 + 36','실제 명세 두 건을 합하면 네 개가 덜 들어왔습니다.'],['매입 전표','132개','중복 후보','36개짜리 명세가 한 번 더 보입니다. 삭제 전에 원전표를 확인합니다.']],
+    7:[['현장 메모','계획','자재 반입','계획에 있다는 이유만으로 완료 처리하면 안 됩니다.'],['증빙 사진','반입','현장 확인','사진에서 보이는 것만 적습니다. 사진만으로 수량은 확정할 수 없습니다.'],['작업일보','수량','확인 필요','기록이 더 필요하면 확인할 항목과 담당 역할을 남깁니다.']],
+    8:[['종전 업무','40분','한 건','먼저 직접 처리했을 때 걸린 시간을 잽니다.'],['자동화 후','20분','8 + 12','실행 8분에 직접 검토하고 고친 12분을 더합니다.'],['첫 달 효과','3시간','12건 기준','12건에서 줄인 240분 중 첫 설정 60분을 뺍니다.']]
+  };
+  const story=stories[day];
+  const exhibit='<figure class="lesson-model" data-model="'+day+'"><div class="model-scene" role="img" aria-label="'+escape(story.map(r=>r.slice(0,3).join(' ')).join(' → '))+'"><img src="assets/lessons/story-'+day+'.webp" width="1600" height="810" alt="" fetchpriority="high"></div>'+
+    '<figcaption><div class="model-tabs" role="group" aria-label="설명용 가상 사례">'+story.map(([label,value],i)=>'<button type="button" data-pick="'+i+'" aria-pressed="false"><span>'+label+'</span>'+value+'</button>').join(arrow)+'</div><p aria-live="polite">가상 사례 · 항목을 눌러 판단 근거를 확인하세요.</p></figcaption></figure>';
+  window.HC_SESSION={day,lesson,exhibit};
+  document.body.classList.add('series-day','workshop2','applied');
+  document.title=dayLabel+' · '+lesson.title+' | 해천 임직원 교육';
+  $('meta[name="description"]').content=lesson.subtitle;
+  $('.session-date').textContent=dayLabel+'  /  '+lesson.systems;
+  $('#guide-heading').textContent=lesson.title;
+  $('.hero-standfirst').textContent=lesson.subtitle;
+  $('.hero-actions').innerHTML='<a class="guide-action primary" href="#review">내 자료 준비하기 '+arrow+'</a><a class="quiet-action" href="#contents">수업 순서 보기</a>';
+  $('.nav-material').href='#practice-1';
+  $('.nav-material').textContent='첫 실습';
+  $('.nav-qr').insertAdjacentHTML('beforebegin','<a class="d-secondary" href="#homework">'+(day===8?'현업 적용':'숙제')+'</a><a class="d-secondary" href="#videos">참고 영상</a>');
+  $('.hero-map').outerHTML=exhibit;
+  $('.brand span').textContent=day+'회차 교재';
+  $('.guide-foot p span').textContent=dayLabel+' · '+lesson.title;
+  $('#contents-title').textContent='수업 순서';
+  $('#contents .section-heading').insertAdjacentHTML('beforeend','<p>총 180분 · 휴식 10분 포함</p>');
+  lesson.cover=(scene,qr)=>'<article class="pd-cover series-cover"><div class="pd-cover-copy"><p class="session-date">'+dayLabel+'  /  '+escape(lesson.systems)+'</p><h1>'+title+'</h1><p>'+escape(lesson.question)+'</p><div class="pd-cover-actions"><button type="button" data-qr>'+qr+'참가자 교재 QR</button></div></div>'+scene+'</article>';
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-pick]');
+    if(!button)return;
+    const container=button.closest('.lesson-model');
+    const active=button.getAttribute('aria-pressed')==='true'?-1:Number(button.dataset.pick);
+    container.dataset.selected=String(active);
+    container.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===active)));
+    container.querySelector('p').textContent=active<0?'가상 사례 · 항목을 눌러 판단 근거를 확인하세요.':story[active][3];
+    container.dispatchEvent(new CustomEvent('select-part',{bubbles:true,detail:active}));
+  });
+  if(location.protocol!=='file:')import('./lessons/story.js?v=13e').then(m=>m.mount(day,story)).catch(()=>{});
 
-  window.HC_SESSION = {day, lesson, exhibit};
-  document.body.classList.add('series-day');
-  document.title = day + '회 · ' + lesson.title + ' | 해천 임직원 교육';
-  document.querySelector('meta[name="description"]').content = lesson.subtitle;
-  document.querySelector('.session-date').textContent = day + '회  /  ' + lesson.systems;
-  document.querySelector('#guide-heading').textContent = lesson.title;
-  document.querySelector('.hero-standfirst').textContent = lesson.subtitle;
-  document.querySelector('.guide-action.primary').href = '#practice-1';
-  document.querySelector('.guide-action.primary').firstChild.textContent = '첫 실습으로';
-  document.querySelector('.nav-material').href = '#practice-1';
-  document.querySelector('.hero-map').outerHTML = exhibit;
-  document.querySelector('.guide-foot p span').textContent = day + '회 · ' + lesson.title;
-  const pedagogy = [
-    '공고문과 정정문에서 같은 항목을 나란히 찾습니다.',
-    '평가자가 확인할 근거를 목차 옆에 적습니다.',
-    '서명본과 검토안의 상태를 구분합니다.',
-    '원본 명세와 수식으로 금액과 수량을 검산합니다.',
-    '계획과 실제 기록을 구분해 옮깁니다.',
-    '반복할 규칙과 사람이 확인할 예외를 정합니다.'
-  ];
-  const lessonLinks = entry => entry.link ? [entry.link] : [];
-  const units = [
-    {id:'review', label:'이전 과제 점검', title:'지난 작업 돌아보기', pages:[
-      {title:'어느 부분을 직접 고쳤나요?', body:lesson.warmup,
-        pairs:[['오늘 만들 결과', lesson.outputs.join(' · ')], ['사용할 자료', '교재에 있는 연습 자료를 사용합니다. 현업에 적용할 때는 회사에서 승인한 업무와 자료 범위를 확인하세요.']]}
+  const videos=window.HC_VIDEOS[day];
+  const agenda=()=>'<ol class="d-agenda">'+units.filter(u=>u.min).map(unit=>
+    '<li><a href="#ppt/'+window.HC_DECK.firstFor(unit.id)+'"><b>'+escape(unit.short||unit.label)+'</b><span>'+unit.min+'분 '+arrow+'</span></a></li>').join('')+'</ol>';
+  const films=()=>'<div class="study-films">'+videos.map(([id,channel,name,body,language],idx)=>
+    '<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+id+'"><span class="play-film" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M11 7l12 8-12 8z"/></svg></span><span><small>'+escape(channel)+(language?' · '+escape(language):'')+'</small><strong>'+escape(name)+'</strong><span>'+escape(body)+'</span></span>'+arrow+'</a>').join('')+'</div>';
+  const diagram=()=>'<div class="method-plate">'+story.map(([name,value,sub,desc],i)=>'<div><span>'+name+'</span><b>'+value+'</b><p>'+desc+'</p></div>').join('')+'</div>';
+  const retrieval=()=>'<ol class="retrieval-flow">'+[
+    ['folder','내 PC · 입력','03_입력자료 / 검색대상','허용된 TXT 사본만 넣습니다.'],
+    ['pc','내 PC · 검색','검색시작.bat → 색인.json','일치한 줄에서 문서명과 위치를 봅니다.'],
+    ['cloud','회사 계정 · 답변','질문과 선택한 발췌','보내도 되는 문장만 골라 붙입니다.']
+  ].map(([img,stage,name,detail])=>'<li><img src="lessons/security/images/'+img+'.webp" alt=""><div><small>'+stage+'</small><strong>'+name+'</strong><span>'+detail+'</span></div></li>').join('')+'</ol>';
+  lesson.visual=name=>({agenda,films,diagram,retrieval})[name]();
+
+  const exercise=(page,instructor=false)=>({...attachLinks(page),...(instructor?{audience:'instructor'}:{copyTitle:'Claude Code에서 내 업무로 실습하기',copyAction:'요청문 복사'})});
+  const taskTitle=day===8?'현업 적용':'숙제';
+  const units=[
+    {id:'agenda',label:'수업 순서',pages:[{deckOnly:true,title:'오늘의 수업',body:lesson.subtitle+'\n\n180분 · 휴식 10분 포함',visual:'agenda'}]},
+    {id:'review',label:'지난 과제와 오늘 쓸 자료',short:'과제와 자료 확인',min:20,title:'지난 결과에서 출발합니다',lead:lesson.warmup,pages:[
+      {deckOnly:true,title:'지난번에 어디까지 해 보셨나요?',body:lesson.warmup,points:lesson.outputs},
+      {id:'prepare',title:'내 자료 한 건을 준비하세요',body:lesson.prepare,pairs:[
+        ['사용 전 확인','회사 기준과 거래처 약정상 처리 가능한 사본에서 필요한 부분만 남깁니다. 정보는 Claude에 보내기 전에 가립니다.'],
+        ['이전 작업이 없다면','승인된 자료가 없을 때는 공개 가능한 항목명과 가상 값으로 시작하세요. 아래에 자료가 없는 분을 위한 별도 예시도 있습니다.'],
+        ['작업 위치','Code에서 회사 조직과 Local을 확인하고 실습에서 안내하는 폴더만 엽니다. 원본과 결과물은 따로 보관합니다.']],
+        links:[['2회차 자료 보호 구성도','lessons/security/index.html#map']]},
+      {id:'method',title:lesson.question,body:'아래 가상 사례에서 판단에 필요한 값과 근거를 찾아보세요.',visual:'diagram'},
+      {guideOnly:true,title:'이번 시간에 남길 결과물',points:lesson.outputs}
     ]},
-    {id:'basics', label:'기본 원리와 도구 사용법', title:'시작하기 전에', lead:pedagogy[day-3],
-      pages:lesson.concepts.map(entry => ({...entry,links:lessonLinks(entry)}))}
+    {id:'basics',label:'업무 원리와 도구 사용법',short:'개념과 사용법',min:30,title:'실습 전에 확인할 원리',lead:'내 업무에서 그대로 쓸 수 있는 규칙과 담당자가 판단할 부분을 구분합니다.',pages:lesson.concepts.map(attachLinks)}
   ];
-  const basics = units[1].pages;
-  const screenshots = {
-    3: [['기존 대화를 옮기기 전 확인할 것','대화를 프로젝트로 옮길 때는 대상 이름과 공유 범위를 먼저 확인하세요. 같은 조직 안에서도 공고마다 자료 열람 대상이 다를 수 있습니다.','project-choice','Claude 도움말 · 프로젝트 이동 창의 Shared 표시',1]],
-    5: [['질문할 문구를 선택하고 메모 열기','문서 사본에서 “검사 후 즉시” 부분을 선택합니다. 화면 위쪽 메모를 눌러 “검사 신청일과 합격일 중 언제부터 계산합니까?”라고 적어 보세요.','word-comment','Microsoft 지원 · Word에서 메모 창을 여는 위치',2]],
-    7: [['사진을 넣기 전에 폴더부터 확인하기','Code에서 새 대화를 열고 실습용 폴더를 선택합니다. 그 안에 현장사진 폴더가 있는지 탐색기에서 먼저 확인하세요. 새 결과 파일도 같은 실습 폴더에 저장합니다.','ui-folder','Windows 폴더 선택 예시 · 이번에는 압축을 푼 상위 폴더를 선택합니다.',2]]
-  };
-  for (const [title,body,file,caption,concept] of screenshots[day] || []) {
-    const image = file === 'ui-folder' ? 'assets/ui-folder.webp' : 'assets/lessons/'+file+'.png';
-    basics.push({title,body,caption,image,alt:caption,links:lessonLinks(lesson.concepts[concept])});
+  if(day===3)units.find(u=>u.id==='basics').pages.splice(1,0,{
+    title:'어디까지 내 PC에서 처리할까요?',
+    body:'도구를 만드는 대화를 마친 뒤 탐색기에서 검색을 실행합니다. 아래는 외부 통신이 없는 도구로 확인한 경우의 흐름입니다.\n\n사람이 고른 문장을 Claude에 보내는 순간 그 내용이 PC 밖으로 나갑니다. 보내기 전 회사 기준을 다시 확인하세요.',
+    visual:'retrieval',links:[['데이터 흐름 자세히 보기','lessons/security/index.html#map']]
+  });
+  const evidence={'assets/safety-manual.pdf#page=11':'assets/lessons/review.png'};
+  for(const [name,numbers] of [['gntp',[4,5,7,10,12,13,14,18,19]],['port',[7,9,14]]]){
+    for(const page of numbers)evidence['assets/'+name+'.pdf#page='+page]='assets/lessons/demos/'+name+'-'+page+'.webp';
   }
-  if (day === 4) basics.push({
-    title:'본문 12쪽을 나누는 방법', body:'A-17의 정성평가 60점을 기준으로 배분했습니다. 조사 방법은 20점이므로 12쪽 중 4쪽을 씁니다.',
-    chart:[['과업 이해 · 2쪽',16.7],['조사 방법 · 4쪽',33.3],['일정 · 2쪽',16.7],['안전관리 · 2쪽',16.7],['성과품 관리 · 2쪽',16.7]],
-    chartLabel:'전체 12쪽 중 항목별 분량 비율 · 소수 첫째 자리 반올림'
-  });
-  if (day === 6) basics.push({
-    title:'같은 명세가 두 번 보입니다', body:'입고는 명세서 두 장으로 확인합니다. 매입장의 A03이 취소 또는 정정 건인지 원전표를 확인하기 전까지 삭제하지 않습니다.',
-    table:[['전표','명세','수량','검토'],['A01','T01','60개','입고 1차'],['A02','T02','36개','입고 2차'],['A03','T02','36개','중복 후보']],
-    note:'실제 입고 96개  /  전표 수량의 단순 합계 132개'
-  });
-  if (day === 8) basics.push({
-    title:'폴더 안에서 이 파일을 확인합니다', body:'실습 3에서 만든 ZIP을 풀고 quote-check 폴더에서 SKILL.md를 메모장으로 열어 보세요. 두 구분선 사이에 이름과 설명이 있고 그 아래부터 처리 순서가 이어집니다.',
-    code:'---\nname: quote-check\ndescription: 자재 견적의 납기와 총액을 비교할 때 사용\n---\n\n# 견적 비교\n1. 품목·규격·수량과 세금 기준을 맞춘다.\n2. 수량 × 단가에 별도 운반비를 한 번 더한다.\n3. 납기나 금액이 비면 확인 필요로 남긴다.',
-    links:lessonLinks(lesson.concepts[1])
-  });
-  const evidence = {
-    'assets/gntp.pdf#page=5': ['registration','경남TP · PDF 5쪽','업종 등록 마감의 기준이 되는 날짜와 업종코드 1169를 찾습니다.'],
-    'assets/gntp.pdf#page=18': ['evaluation','경남TP · PDF 18쪽','정성평가 배점만 읽어 봅니다. 같은 항목 안에서 두 줄로 나뉜 배점을 합산합니다.'],
-    'assets/port.pdf#page=14': ['security','항만 설계서 · PDF 14쪽','9항의 승인 주체와 10항의 분류 기준을 찾습니다. 실제 과업 자료를 외부 AI에서 처리할 수 있는지는 이 조항과 발주청의 승인 범위를 확인합니다.'],
-    'assets/safety-manual.pdf#page=11': ['review','건설공사 안전관리 매뉴얼 · PDF 11쪽','검토·확인, 제출, 승인서 발급을 각각 누가 하는지 원문에서 짚어 봅니다.']
-  };
-  const tasks = {};
-  lesson.labs.forEach((lab, index) => {
-    const number = index + 1;
-    const id = 'practice-' + number;
-    const demo = lab.demo;
-    const title = '시연 · ' + demo.title;
-    const exercise = '실습 ' + number + '. ' + lab.title;
-    const links = lessonLinks(lab);
-    const demoLinks = lessonLinks(demo);
-    tasks[id] = [
-      {id:id+'-task', title:lab.title, body:lab.instruction, prompt:lab.prompt, links, test:lab.test},
-      {id:id+'-check', title:'내 결과와 대조하기', pairs:lab.checks}
-    ];
-    const pages = [{title:demo.title, body:demo.body, prompt:demo.prompt, links:demoLinks}];
-    const source = evidence[demo.link?.[1]];
-    if (source) {
-      const [image,caption,body] = source;
-      pages.push({title:caption, body, image:'assets/lessons/'+image+'.png', alt:body,caption:'시연 원문 발췌 · '+caption, links:demoLinks});
+  lesson.labs.forEach((lab,i)=>{
+    const number=i+1, id='practice-'+number, demo=lab.demo;
+    const pages=[exercise({...lab,title:lab.title,id:id+'-task',body:lab.instruction})];
+    if(lab.tip)pages[0].do=lab.tip;
+    if(lab.tip)pages.push({title:'이 단계에서 주의할 점',body:lab.tip,deckOnly:true});
+    if(lab.followup)pages.push(exercise({...lab.followup,id:id+'-again'}));
+    pages.push({id:id+'-check',title:exerciseLabels[day][i]+' · 결과 확인',pairs:lab.checks});
+    const source=demo.link?.[1], clip=evidence[source];
+    if(clip||demo.image){
+      const caption=demo.caption||demo.link?.[0]||demo.title;
+      pages.push({audience:'instructor',title:demo.title,body:demo.body,image:demo.image||clip,alt:caption,caption,links:linkList(demo)});
     }
-    pages.push({title:'시연 결과에서 확인할 점', body:demo.title, pairs:demo.pairs, links:demoLinks});
-    units.push({id, title, label:demo.title, exercise, audience:'instructor', pages});
+    pages.push(exercise({...demo,id:id+'-show'},true));
+    pages.push({audience:'instructor',title:'시연 결과 확인',body:demo.title,pairs:demo.pairs,links:linkList(demo)});
+    units.push({id,short:'실습 '+number+' · '+exerciseLabels[day][i],label:'실습 '+number+' · '+lab.title,title:lab.title,lead:lab.instruction,min:lab.minutes,pages});
+    if(number===2)units.push({id:'break',label:'휴식',min:10,pages:[{deckOnly:true,pauseTitle:'10분 쉬어 갑니다',pauseBody:'원본과 현재 결과가 따로 저장됐는지 확인하세요. 자리를 비울 때 Windows 키와 L을 함께 눌러 화면을 잠급니다.'}]});
   });
-  units.push({id:'finish', label:'산출물 확인과 현업 과제', title:'오늘 만든 자료 정리하기', pages:[
-    {title:'오늘의 산출물', points:lesson.outputs},
-    {title:day === 8 ? '부서에 적용하기' : '다음 수업까지 해 볼 일', body:lesson.homework,
-      pairs:[[day === 8 ? '교육 후' : '다음 회차',lesson.bridge]]}
-  ]});
-  window.HC_PRACTICE = tasks;
-  window.HC_COURSE = units;
+  const record=['시험 기록지 받기 · CSV','assets/practice/check-'+day+'.csv'];
+  units.push({id:'finish',label:'결과 확인과 '+taskTitle,min:20,title:'다른 자료로 다시 시험합니다',lead:'결과가 달라졌다면 어디에서 달라졌는지 원문까지 다시 찾아보세요.',pages:[
+    {title:'오늘의 결과물',points:lesson.outputs},
+    {id:'homework',title:day===8?'교육 후 일주일 안에 해 볼 일':'숙제 · 내 업무로 한 번 더',body:lesson.homework,pairs:lesson.tests,links:[record]},
+    {id:'next-class',title:day===8?'부서 회의에 가져갈 것':'다음 수업 준비',body:lesson.bridge,links:[['복습 영상 세 편','#videos']]}
+  ]},{id:'videos',label:'복습용 유튜브',title:'수업 뒤 다시 볼 장면',lead:'영상은 새 탭에서 열립니다. 영상 속 다른 서비스와 설치 과정은 선택 사항입니다.',pages:[{guideOnly:true,title:'무엇을 확인하며 볼까요?',visual:'films'}]});
+  window.HC_COURSE=units;
+  window.HC_PRACTICE={};
+  lesson.decorate=chapters=>{
+    const items=document.querySelectorAll('#contents-links li');
+    chapters.forEach((chapter,index)=>{
+      const section=$('#'+chapter.id);
+      section.querySelector('h2').insertAdjacentHTML('afterbegin','<span class="chapter-no">'+String(index+1).padStart(2,'0')+'</span> ');
+      items[index].querySelector('a').insertAdjacentHTML('beforeend',arrow);
+      if(!chapter.id.startsWith('practice-'))return;
+      const number=Number(chapter.id.split('-')[1]);
+      const first=section.querySelector('.lesson-page');
+      first.querySelector('h3').textContent='실습 '+number+' · 내 자료로 시작하기';
+      first.querySelector('.lesson-body')?.remove();
+      first.insertAdjacentHTML('afterbegin','<a class="sample-return" href="#sample-'+number+'">대체 자료 사용 중 · 실습 '+number+' 예시로 이동 ↑</a>');
+    });
+    $('#practice-2').insertAdjacentHTML('afterend','<aside class="d-intermission"><div class="g-wrap"><strong>10분 휴식</strong><span>자리를 비울 때는 Windows 키와 L을 눌러 화면을 잠가 주세요.</span><a href="#practice-3">다음 실습 '+arrow+'</a></div></aside>');
+    $('#instructor').hidden=true;
+    mountSamples();
+  };
+  function mountSamples(){
+    const panel=document.createElement('details');
+    panel.id='sample';
+    const samples=lesson.samples;
+    const links=entry=>linkList(entry).map(([label,url])=>'<a href="'+escape(url)+'" '+(/\.(zip|txt|csv|hwpx)$/.test(url)?'download':'target="_blank" rel="noopener noreferrer"')+'>'+escape(label)+'</a>').join('');
+    panel.innerHTML='<summary><span>사용할 자료가 없는 분만 <b>가상 자료로 연습하기</b></span><span class="sample-toggle"><span>펼치기</span><span>접기</span> ↕</span></summary>'+
+      '<nav class="lesson-links">'+samples.map((_,i)=>'<a href="#sample-'+(i+1)+'">실습 '+(i+1)+'</a>').join('')+'</nav>'+
+      samples.map((lab,i)=>{
+        const n=i+1;
+        return '<section id="sample-'+n+'"><h3>'+n+'. '+escape(lab.title)+'</h3><p>'+escape(lab.instruction)+'</p>'+
+          (linkList(lab).length?'<div class="lesson-links">'+links(lab)+'</div>':'')+
+          [lab,lab.followup,lab.test?{prompt:lab.test,title:'새 대화에서 확인'}:null].filter(v=>v?.prompt).map(s=>
+          '<section class="copy-panel"><div><strong>'+escape(s===lab?'가상 자료용 요청문':s.title)+'</strong><button type="button" data-prompt="'+escape(s.prompt)+'">요청문 복사</button></div><pre>'+escape(s.prompt)+'</pre></section>').join('')+
+          '<dl class="sample-tree">'+lab.checks.map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v)+'</dd></div>').join('')+'</dl>'+
+          '<div class="lesson-links"><a href="#practice-'+n+'">기본 실습 '+n+' 보기</a><a href="#practice-'+n+'-check">결과 확인</a><a href="'+(n===samples.length?'#homework':'#sample-'+(n+1))+'">'+(n===samples.length?taskTitle:'다음 예시')+' '+arrow+'</a></div></section>';
+      }).join('');
+    $('#review .chapter-reading').append(panel);
+    const reveal=hash=>{if(panel.contains(document.getElementById(hash.slice(1))))panel.open=true;};
+    reveal(location.hash);
+    window.addEventListener('hashchange',()=>reveal(location.hash));
+    document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#sample"]');if(a)reveal(a.hash);});
+  }
 })();

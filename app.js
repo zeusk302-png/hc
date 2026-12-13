@@ -8,7 +8,7 @@
   const toast = document.querySelector('#toast');
   const pageTitle = document.title;
   const day = window.HC_SESSION?.day;
-  const joinURL = 'https://zeusk302-png.github.io/hc/' + (day ? '?day=' + day : '');
+  const joinURL = 'https://zeusk302-png.github.io/hc/' + (day ? day + '/' : '');
   const oldSteps = [
     'top','setup','setup','login','login','concepts','concepts','concepts',
     'prompt','prompt','prompt','break','concepts','concepts','concepts',
