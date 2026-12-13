@@ -32,7 +32,7 @@
   function links(items = []) {
     if (!items.length) return '';
     return '<div class="pd-links">' + items.map(([label, url]) => {
-      const download = downloads.has(url) || /\.(zip|txt)$/.test(url);
+      const download = downloads.has(url) || /\.(zip|txt|csv|hwpx)$/.test(url);
       const internal = url.startsWith('#');
       const attributes = download ? ' download="' + escape(url.split('/').pop()) + '"' : internal ? '' : ' target="_blank" rel="noopener noreferrer"';
       return '<a href="' + escape(url) + '"' + attributes + '>' + escape(label) + (download ? ' ↓' : icon(internal ? 'guide' : 'ext')) + '</a>';
@@ -69,6 +69,7 @@
   function cover() {
     if (window.HC_SESSION) {
       const {day, lesson, exhibit} = window.HC_SESSION;
+      if (lesson.cover) return lesson.cover(exhibit, icon('qr'));
       return '<article class="pd-cover series-cover"><div class="pd-cover-copy"><p class="session-date">' +
         day + '회 · ' + escape(lesson.systems) + '</p>' + header(lesson.title,lesson.subtitle) +
         '<div class="pd-cover-actions"><button type="button" data-qr>' + icon('qr') + '참가자 교재 QR</button></div></div>' +
@@ -101,7 +102,7 @@
     const label = isChecklist ? '내 문서에 남길 체크리스트' : instructor ? '시연에 쓰는 예문' : page.test ? '프로젝트 지침 설정에 붙여넣기' : 'Claude에 붙여넣을 예문';
     const buttonLabel = isChecklist ? '입력 기준 복사' : instructor ? '시연 예문 복사' : page.test ? '지침 복사' : '예문 복사';
     const test = page.test ? '<header class="trial"><h2>새 대화에서 시험하기</h2>' + copy(page.test,'시험 문장 복사') + '</header><p class="pd-prompt-text">' + escape(page.test) + '</p>' : '';
-    return '<section class="pd-prompt"><header><h2>' + label + '</h2>' + copy(page.prompt,buttonLabel) + '</header>' +
+    return '<section class="pd-prompt"><header><h2>' + escape(page.copyTitle || label) + '</h2>' + copy(page.prompt,page.copyAction || buttonLabel) + '</header>' +
       '<div class="pd-prompt-text">' + paragraphs.map(line => '<p>' + escape(line) + '</p>').join('') + '</div>' + test + '</section>';
   }
   function lesson(item) {
@@ -112,7 +113,7 @@
     }
     const isPrompt = type === 'prompt';
     const heading = header(page.title, isPrompt && item.followup ? '' : page.body);
-    if (unit.id === 'break') return '<article class="pd-pause">' + header('잠시 쉬어 갑니다', '다음에는 가상 공지에서 담당자가 할 일과 기한을 찾아봅니다.') + '</article>';
+    if (unit.id === 'break') return '<article class="pd-pause">' + header(page.pauseTitle || '잠시 쉬어 갑니다', page.pauseBody || '다음에는 가상 공지에서 담당자가 할 일과 기한을 찾아봅니다.') + '</article>';
     let main;
     if (isPrompt) {
       main = '<div class="pd-prompt-layout">' + promptPaper(page, item.instructor) + '</div>';
@@ -124,7 +125,7 @@
         '<h2>제출 전 다시 확인할 두 가지</h2>' + points(page.points) + '</div>' + links(page.links);
     } else if (page.layout === 'mindmap') {
       main = heading + figure(page.image, page.alt, page.caption, 'pd-workflow-map', page.mobileImage);
-    } else if (page.code || page.table) {
+    } else if (page.code || page.table || page.visual) {
       main = '<div class="pd-argument"><div>' + heading + links(page.links) + '</div><div>' + window.HC_EXAMPLE(page) + '</div></div>';
     } else if (page.chart?.length) {
       main = '<div class="pd-argument"><div>' + heading + links(page.links) + '</div>' +
@@ -152,6 +153,7 @@
   let profileInserted = false;
   course.forEach(unit => {
     window.HC_DECK_FLOW(unit).forEach(({page, instructor}, index) => {
+      if (page.guideOnly) return;
       if (unit.exercise && index === 0) {
         slides.push({unit, instructor, page, type:'assignment'});
         return;
@@ -196,7 +198,9 @@
     const current = Math.max(1, Math.min(slides.length, Math.trunc(Number(index)) || 1));
     const item = slides[current-1];
     let mastLabel = item.label || item.unit.label;
-    if (window.HC_SESSION && item.instructor) {
+    if (window.HC_SESSION?.day === 2 && item.page) {
+      mastLabel = (item.instructor ? '강사 시연  /  ' : item.page.prompt ? '참가자 실습  /  ' : '') + item.unit.label;
+    } else if (window.HC_SESSION && item.instructor) {
       mastLabel = '강사 시연 · ' + item.unit.exercise.split('.')[0];
     } else if (item.instructor) {
       mastLabel = '강사 시연 · ' + mastLabel.replace(/^시연\s*:\s*/, '');
@@ -211,8 +215,10 @@
     const target = document.querySelector('#deck');
     const active = target.contains(document.activeElement) && document.activeElement.closest('[data-pd-nav]')?.dataset.pdNav;
     target.innerHTML = '<div class="pd-frame"><header class="pd-mast"><a href="#contents" aria-label="강의 목차"><img src="assets/haechun-logo.png" alt="해천"></a>' +
-      '<span class="pd-section">' + escape(mastLabel) + '</span>' +
-      '<a class="pd-downloads" href="pdf/" target="_blank" rel="noopener" aria-label="강사 시연용 원본 PDF 받기 (새 탭)">' + icon('download') + '원본 PDF 받기</a>' +
+      '<span class="pd-section">' + (window.HC_SESSION?.day === 2 ? '<span>'+escape(mastLabel)+'</span>' +
+      (current === 2 ? '' : '<a class="pd-outline" href="#ppt/2">발표 목차</a>') : escape(mastLabel)) + '</span>' +
+      (window.HC_SESSION?.day === 2 ? '<a class="pd-downloads" href="assets/day2/haechun-02.zip" download>' + icon('download') + '실습 자료</a>' :
+        '<a class="pd-downloads" href="pdf/" target="_blank" rel="noopener" aria-label="강사 시연용 원본 PDF 받기 (새 탭)">' + icon('download') + '원본 PDF 받기</a>') +
       '<button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
       '<div class="pd-board" tabindex="0" role="region" aria-label="' + escape((item.page?.title || item.label || '표지') + ' 발표 내용') + '">' +
       (item.html ? item.html() : lesson(item)) + '</div>' +

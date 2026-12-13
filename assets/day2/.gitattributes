@@ -1,0 +1,3 @@
+# Preserve Windows line endings in the worksheets and zipped originals.
+*.csv -text whitespace=cr-at-eol
+lab/*.txt -text whitespace=cr-at-eol

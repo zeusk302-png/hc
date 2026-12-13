@@ -1,6 +1,6 @@
 (function prepareLesson() {
   'use strict';
-  const titles = ['AI 첫걸음', '공무 문서', '입찰 분석', '제안서', '계약 검토', '구매 대조', '시공 기록', '팀 자동화'];
+  const titles = ['AI 첫걸음', '업무 자동화', '입찰 분석', '제안서', '계약 검토', '구매 대조', '시공 기록', '팀 자동화'];
   const requested = Number(new URLSearchParams(location.search).get('day'));
   const day = window.HC_LESSONS[requested] ? requested : 1;
   const lesson = window.HC_LESSONS[day];
@@ -14,15 +14,13 @@
     menu.append(link);
   });
   if (!lesson) return;
+  if (lesson.prepare) {
+    lesson.prepare();
+    return;
+  }
 
   // These short exhibits are fictional teaching examples, also shown on the cover slide.
   const exhibits = {
-    2: ['다우오피스 · 기안 연습', '장비 임차 품의서', [
-      ['현장', '가람항 자재 반입'],
-      ['임차 내역', '지게차 2대 · 12월 18일 하루'],
-      ['임차료', '견적 대기'],
-      ['붙임', '견적서 수령 후 첨부']
-    ], '지난달 품의서의 금액을 이번에도 써도 될까요?'],
     3: ['입찰 검토표 · A-17', '정정된 시각은 하나입니다', [
       ['현장설명', '1월 8일'],
       ['투찰 마감', '<del>1월 12일 14시</del> <ins>16시</ins>'],
@@ -72,7 +70,6 @@
   document.querySelector('.hero-map').outerHTML = exhibit;
   document.querySelector('.guide-foot p span').textContent = day + '회 · ' + lesson.title;
   const pedagogy = [
-    '공통 양식과 이번 문서의 사실을 구분합니다.',
     '공고문과 정정문에서 같은 항목을 나란히 찾습니다.',
     '평가자가 확인할 근거를 목차 옆에 적습니다.',
     '서명본과 검토안의 상태를 구분합니다.',
@@ -86,27 +83,11 @@
       {title:'어느 부분을 직접 고쳤나요?', body:lesson.warmup,
         pairs:[['오늘 만들 결과', lesson.outputs.join(' · ')], ['사용할 자료', '교재에 있는 연습 자료를 사용합니다. 현업에 적용할 때는 회사에서 승인한 업무와 자료 범위를 확인하세요.']]}
     ]},
-    {id:'basics', label:'기본 원리와 도구 사용법', title:'시작하기 전에', lead:pedagogy[day-2],
+    {id:'basics', label:'기본 원리와 도구 사용법', title:'시작하기 전에', lead:pedagogy[day-3],
       pages:lesson.concepts.map(entry => ({...entry,links:lessonLinks(entry)}))}
   ];
-  if (day === 2) units[1].pages.unshift({
-    title:'회사 Team에서는 어떤 자료를 쓸 수 있나요?',
-    body:'회사 Team의 입력과 답변은 상용 약관상 고객 기밀로 취급되며 기본적으로 모델 학습에 쓰이지 않습니다. 서비스 제공을 위해 기록이 보관되고 해외에서 처리될 수 있습니다.',
-    pairs:[
-      ['단가 비교', '사내 기준과 거래처 약정이 허용한 견적 비교라면 수량·단가·운반비를 남깁니다. 납기만 묻는 경우에는 금액도 뺍니다.'],
-      ['개인정보', '회사가 처리 목적과 근거, 위탁·국외 이전 요건을 확인한 범위에서 필요한 정보만 씁니다. 견적 비교에는 개인 휴대전화와 서명이 필요하지 않습니다.'],
-      ['발주처 자료', '외부 처리를 제한하는 과업 자료는 계약 조항과 필요한 승인을 확인한 다음 사용합니다.']
-    ],
-    links:[['상용 약관 B·E', 'https://www.anthropic.com/legal/commercial-terms'],['대화 보관 기준', 'https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data'],
-      ['처리위탁 · 제26조','https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034265383'],
-      ['국외 이전 · 제28조의8', 'https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029331979']]
-  });
   const basics = units[1].pages;
   const screenshots = {
-    2: [
-      ['새 결재에서 양식 찾기','왼쪽 위의 새 결재 진행을 누르고, 양식 목록에서 일반 → 업무기안을 선택합니다. 오른쪽 제목과 기안부서를 확인합니다.','daou-form','다우오피스 도움말 · 새 결재 진행과 업무기안 선택',2],
-      ['어느 칸에 붙여넣을까요?', '가운데 편집 도구 아래가 본문입니다. 결재선과 제목은 따로 확인하세요. 아래쪽에 첨부할 파일이 실제로 있는지도 살펴봅니다.','daou-draft','다우오피스 도움말 · 업무기안 예시 양식',2]
-    ],
     3: [['기존 대화를 옮기기 전 확인할 것','대화를 프로젝트로 옮길 때는 대상 이름과 공유 범위를 먼저 확인하세요. 같은 조직 안에서도 공고마다 자료 열람 대상이 다를 수 있습니다.','project-choice','Claude 도움말 · 프로젝트 이동 창의 Shared 표시',1]],
     5: [['질문할 문구를 선택하고 메모 열기','문서 사본에서 “검사 후 즉시” 부분을 선택합니다. 화면 위쪽 메모를 눌러 “검사 신청일과 합격일 중 언제부터 계산합니까?”라고 적어 보세요.','word-comment','Microsoft 지원 · Word에서 메모 창을 여는 위치',2]],
     7: [['사진을 넣기 전에 폴더부터 확인하기','Code에서 새 대화를 열고 실습용 폴더를 선택합니다. 그 안에 현장사진 폴더가 있는지 탐색기에서 먼저 확인하세요. 새 결과 파일도 같은 실습 폴더에 저장합니다.','ui-folder','Windows 폴더 선택 예시 · 이번에는 압축을 푼 상위 폴더를 선택합니다.',2]]

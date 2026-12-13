@@ -57,6 +57,7 @@ window.HC_INSTRUCTOR = {
     ).join('')+'</ul>';
   }
   window.HC_EXAMPLE = function example(page) {
+    if (page.visual) return window.HC_SESSION.lesson.visual(page.visual);
     if (page.code) return '<pre class="example-code">'+escape(page.code)+'</pre>';
     if (!page.table) return '';
     const [head,...rows] = page.table;
@@ -76,8 +77,8 @@ window.HC_INSTRUCTOR = {
   function prompt(page) {
     const isChecklist = page.id === 'participant-input-rules';
     const value = page.prompt;
-    const title = isChecklist ? '내 문서에 보관할 입력 기준' : page.test ? '프로젝트 지침 설정에 붙여넣기' : 'Claude에 붙여넣을 예문';
-    const action = isChecklist ? '기준표 복사' : page.test ? '지침 복사' : '예문 복사';
+    const title = page.copyTitle || (isChecklist ? '내 문서에 보관할 입력 기준' : page.test ? '프로젝트 지침 설정에 붙여넣기' : 'Claude에 붙여넣을 예문');
+    const action = page.copyAction || (isChecklist ? '기준표 복사' : page.test ? '지침 복사' : '예문 복사');
     const test = page.test ? '<div class="trial"><strong>새 대화에서 시험하기</strong><button type="button" data-prompt="'+escape(page.test)+'">'+copy+'시험 문장 복사</button></div><pre>'+escape(page.test)+'</pre>' : '';
     return '<section class="copy-panel"><div><strong>'+title+'</strong><button type="button" data-prompt="'+escape(value)+'">'+copy+action+'</button></div>'+
       '<pre>'+escape(value)+'</pre>'+test+'</section>';
@@ -85,7 +86,7 @@ window.HC_INSTRUCTOR = {
   function resources(links) {
     return '<div class="lesson-links">'+links.map(([label, href]) => {
       const isExternal = /^https?:\/\//.test(href);
-      const attributes = isExternal ? ' target="_blank" rel="noopener noreferrer"' : /\.(zip|txt)$/.test(href) ? ' download' : '';
+      const attributes = isExternal ? ' target="_blank" rel="noopener noreferrer"' : /\.(zip|txt|csv|hwpx)$/.test(href) ? ' download' : '';
       return '<a href="'+escape(href)+'"'+attributes+'>'+escape(label)+(isExternal?external:arrow)+'</a>';
     }).join('')+'</div>';
   }
@@ -116,7 +117,7 @@ window.HC_INSTRUCTOR = {
   function participantChapter(unit) {
     const pages = unit.audience === 'instructor' ? [] : unit.pages
       .map((page, index) => ({...page, id: page.id || unit.id+'-p-'+(index+1)}))
-      .filter(page => page.audience !== 'instructor');
+      .filter(page => page.audience !== 'instructor' && !page.deckOnly);
     const tasks = window.HC_PRACTICE[unit.id] || [];
     const fallback = tasks.find(page => page.id === 'participant-report-restart');
     for (const task of tasks) {
@@ -151,6 +152,7 @@ window.HC_INSTRUCTOR = {
   const toc = document.querySelector('#contents-links');
   toc.innerHTML = chapters.map(unit => '<li><a href="#'+escape(unit.id)+'"><span>'+escape(unit.label)+'</span></a></li>').join('');
   document.querySelector('#units').innerHTML = chapters.map(chapter).join('');
+  window.HC_SESSION?.lesson.decorate?.(chapters);
 
   const facts = instructor.facts.map(([label, lines])=>'<section>'+(label ? '<h3>'+escape(label)+'</h3>' : '')+
     lines.map(line=>'<p>'+escape(line)+'</p>').join('')+'</section>').join('');
