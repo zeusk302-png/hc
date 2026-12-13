@@ -107,6 +107,9 @@
   }
   function lesson(item) {
     const { page, unit, type } = item;
+    if (page.scene) {
+      return '<iframe class="pd-security" title="'+escape(page.title)+'" src="lessons/security/index.html?embed=1#'+page.scene+'"></iframe>';
+    }
     if (type === 'assignment') {
       return '<article class="pd-lesson pd-practice pd-assignment">' + header(unit.title, unit.exercise) +
         '<p class="pd-task-direction">' + escape(page.body) + '</p>' + links(page.links) + promptPaper(page, false) + '</article>';
@@ -214,10 +217,10 @@
     const returnLabel = item.unit.exercise ? '참가자 교재 열기' : '교재로 돌아가기';
     const target = document.querySelector('#deck');
     const active = target.contains(document.activeElement) && document.activeElement.closest('[data-pd-nav]')?.dataset.pdNav;
-    target.innerHTML = '<div class="pd-frame"><header class="pd-mast"><a href="#contents" aria-label="강의 목차"><img src="assets/haechun-logo.png" alt="해천"></a>' +
+    const markup = '<div class="pd-frame"><header class="pd-mast"><a href="#contents" aria-label="강의 목차"><img src="assets/haechun-logo.png" alt="해천"></a>' +
       '<span class="pd-section">' + (window.HC_SESSION?.day === 2 ? '<span>'+escape(mastLabel)+'</span>' +
       (current === 2 ? '' : '<a class="pd-outline" href="#ppt/2">발표 목차</a>') : escape(mastLabel)) + '</span>' +
-      (window.HC_SESSION?.day === 2 ? '<a class="pd-downloads" href="assets/day2/haechun-02.zip" download>' + icon('download') + '실습 자료</a>' :
+      (window.HC_SESSION?.day === 2 ? '<button type="button" class="pd-downloads" data-qr aria-label="참가자 교재 QR">' + icon('qr') + '<span>교재 QR</span></button>' :
         '<a class="pd-downloads" href="pdf/" target="_blank" rel="noopener" aria-label="강사 시연용 원본 PDF 받기 (새 탭)">' + icon('download') + '원본 PDF 받기</a>') +
       '<button data-fullscreen type="button" aria-label="전체 화면 전환">' + icon('full') + '<span>전체 화면</span></button></header>' +
       '<div class="pd-board" tabindex="0" role="region" aria-label="' + escape((item.page?.title || item.label || '표지') + ' 발표 내용') + '">' +
@@ -228,7 +231,36 @@
       '</div><nav aria-label="발표 장 이동"><span data-pd-nav="prev">' + nav(current-1, 'back') +
       '</span><span data-pd-nav="next">' + nav(current+1,'next') + '</span></nav></footer>' +
       '<div class="pd-progress" aria-hidden="true"><span style="width:' + (100*current/slides.length) + '%"></span></div></div>';
+    // Keep the WebGL context and keyboard focus while moving between security scenes.
+    const frame = target.querySelector('.pd-security');
+    if (item.page?.scene && frame) {
+      const shell = document.createElement('template');
+      shell.innerHTML = markup;
+      for (const name of ['.pd-mast','.pd-footer','.pd-progress']) {
+        target.querySelector(name).replaceWith(shell.content.querySelector(name));
+      }
+      target.querySelector('.pd-board').setAttribute('aria-label',item.page.title);
+      frame.title = item.page.title;
+      frame.contentWindow.postMessage({type:'hc-step',step:item.page.scene}, location.origin==='null'?'*':location.origin);
+    } else {
+      target.innerHTML = markup;
+    }
     if (active) target.querySelector('[data-pd-nav="'+active+'"] a')?.focus({preventScroll:true});
+  }
+  if (window.HC_SESSION?.day === 2) {
+    window.addEventListener('message', ({origin,source,data}) => {
+      const frame = document.querySelector('#deck:not([hidden]) .pd-security');
+      if (!frame || origin !== location.origin || source !== frame.contentWindow) return;
+      if (data?.type === 'hc-jump' && Number.isInteger(data.step)) {
+        const number = slideForPage('security-scene-'+data.step);
+        if (number) location.hash = 'ppt/'+number;
+      } else if (data?.type === 'hc-key') {
+        if (data.key==='Escape') location.hash = 'security';
+        else if (['ArrowLeft','ArrowRight','PageUp','PageDown','Home','End'].includes(data.key)) {
+          window.dispatchEvent(new KeyboardEvent('keydown',{key:data.key}));
+        }
+      }
+    });
   }
   window.HC_DECK = {count:slides.length, firstFor, slideForPage, render};
 })();

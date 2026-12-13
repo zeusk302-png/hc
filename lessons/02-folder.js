@@ -21,18 +21,18 @@ function sheetInk(i) {
     const hue=['#365971','#9b3831','#2369a0'][i];
     c.fillStyle='#fffefa';c.fillRect(0,0,768,1040);
     c.fillStyle=hue; c.fillRect(50,55,117,116);
-    text(c,['CSV','MD','한'][i],i===1?63:60,117,i===2?82:45,'white',850);
-    text(c,['견적 A','업무 지침','임차 품의서'][i],194,117,i===2?76:86,'#28231e',800);
+    text(c,['원','MD','안'][i],i===1?63:79,117,i===1?45:58,'white',850);
+    text(c,['내 자료','업무 지침','검토할 초안'][i],194,117,i===2?76:86,'#28231e',800);
     c.fillStyle=hue;c.fillRect(53,211,662,9);
     if(i===1){
-      ['입력자료 확인','운반비 검산','사본으로 저장'].forEach((v,k)=>{
+      ['입력자료 확인','예외 처리','사본으로 저장'].forEach((v,k)=>{
         const y=296+k*107;
         c.lineWidth=5;c.strokeStyle='#90695e';c.strokeRect(60,y-28,51,52);
         c.beginPath();c.moveTo(61,y-11);c.lineTo(86,y+8);c.lineTo(124,y-35);c.lineWidth=10;c.strokeStyle=hue;c.stroke();
         text(c,v,155,y,53,'#393534',620);
       });
     }else{
-      const rows=i===0?[['장비','지게차  2대'],['임차료','800,000'],['운반비','100,000']]:[['현장','가람항'],['수량','2대'],['합계','900,000원']];
+      const rows=i===0?[['범위','한 건'],['양식','내 문서'],['원본','보존']]:[['내용','근거 확인'],['누락','확인 필요'],['저장','새 사본']];
       rows.forEach(([label,value],k)=>{
         const y=254+k*102;
         c.fillStyle='#e5edf1';c.fillRect(52,y,200,100);
@@ -78,8 +78,8 @@ function frontInk(){
     c.shadowBlur=0;c.shadowColor='transparent';
     c.fillStyle='#843429';c.fillRect(98,106,155,277);
     text(c,'02',122,243,92,'#fff8e8',800);
-    text(c,'장비 임차',302,206,111,'#382d20',750);
-    text(c,'견적 검토  /  품의서 작성',308,313,49,'#735532',570);
+    text(c,'내 업무',302,206,111,'#382d20',750);
+    text(c,'자료 확인  /  초안 작성',308,313,49,'#735532',570);
     c.fillStyle='#563816';
     for(let i=0;i<32;i++)c.fillRect(1164+i*8,346,2+Math.floor(rand()*6),99);
     text(c,'HC   02    001',1162,475,39,'#503617');
@@ -153,7 +153,7 @@ export async function mount(){
     const to=defaults.map((p,i)=>idx===-1?p:i===idx?[p[0]*.89,.76,.27,p[3]*.56]:[p[0]*.95,-.21,p[2],p[3]*.7]);
     cancelAnimationFrame(frame);
     function step(now) {
-      const t=snap||reduced.matches?1:Math.min(1,(now-start)/530);
+      const t=snap||reduced.matches?1:Math.max(0,Math.min(1,(now-start)/530));
       const k=1-(1-t)**4;
       pose.forEach((p,i)=>p.forEach((_,j)=>p[j]=from[i][j]+(to[i][j]-from[i][j])*k));
       render();

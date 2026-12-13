@@ -176,3 +176,45 @@
   .workshop2 #guide .quiet-action {font-size:15px}
   .workshop2 #guide .doc-switch .g-icon {width:12px}
 }
+
+/* The first chapter shares one continuous data-flow reader with the deck. */
+.workshop2 #security .chapter-layout {display:block}
+.workshop2 #security .chapter-side {display:grid;grid-template-columns: .8fr 1.25fr;gap:6vw;align-items:start}
+.workshop2 #security .chapter-sticky {position:static}
+.workshop2 #security .chapter-reading {max-width:930px;margin:clamp(32px,4vw,64px) auto 0}
+.workshop2 #flow {padding-top:1.4em}
+.workshop2 .d-security-stage {margin-top:1.2em;box-shadow:0 8px 20px #5835160d;border:1px solid var(--rule)}
+.workshop2 .d-security-stage iframe {display:block;border:0;width:100%;height:clamp(510px,min(52vw,100dvh - 90px),820px)}
+.workshop2 #deck .pd-security {display:block;width:100%;height:100%;border:0}
+.workshop2 #guide .sample-return {display:none}
+.workshop2 #guide:has(#sample[open]) .sample-return {display:inline-block;color:var(--accent);font-weight:650;margin-bottom:.75em;text-decoration:underline;text-underline-offset:4px}
+.workshop2 .d-minimum {background:#efe9df;padding:1.25em 1.3em;line-height:1.5}
+.workshop2 #guide .d-minimum {margin-top:1.25em}
+.workshop2 .d-minimum>b {font-size:1.2em;font-weight:720}
+.workshop2 :is(#guide,#deck) .d-minimum p {display:flex;gap:.4em 1em;flex-wrap:wrap;margin:.65em 0 .85em;color:#834433}
+.workshop2 .d-minimum s {text-decoration-thickness:2px}
+.workshop2 .d-minimum div {display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #cbbca9}
+.workshop2 .d-minimum div :is(b,span) {padding:.55em .42em}
+.workshop2 .d-minimum div b {color:var(--accent);background:#fffdf7}
+.workshop2 .d-minimum .d-form-line {grid-template-columns:1fr 1.3fr}
+.workshop2 .d-minimum small {display:block;font-size:.85em;margin-top:1em;color:#5b4b42}
+.workshop2 #deck .pd-board:has(.pd-security) {overflow:hidden}
+.workshop2 #deck .pd-unit-agenda .pd-argument {grid-template-columns:.95fr 1.05fr}
+.workshop2 .pd-section .pd-outline,.workshop2 .d-agenda span {white-space:nowrap}
+@media(max-width:960px) {
+  .workshop2 #security .chapter-side {display:block}
+  .workshop2 #guide #flow {margin-top:1.2em}
+  .workshop2 .d-security-stage iframe {height:700px}
+}
+@media(max-width:800px) {
+  .workshop2 #deck .pd-unit-agenda .pd-argument {grid-template-columns:1fr}
+  .workshop2 #guide .d-minimum {font-size:17px;padding:1em}
+}
+@media(max-width:730px) {
+  .workshop2 .d-security-stage {margin-inline:calc(-1 * var(--gutter));border-inline:0}
+  .workshop2 .d-security-stage iframe {height:1080px}
+}
+@media(max-width:380px) {
+  .workshop2 .d-security-stage iframe {height:1210px}
+  .workshop2 #guide .d-minimum {font-size:16px;padding:.85em}
+}

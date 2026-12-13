@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Team · 내 업무 자료는 어디까지 갈까요?</title>
+<meta name="description" content="Claude Team의 조직 권한과 내 PC의 업무 자료가 모델에 전달되는 과정을 여덟 장면으로 알아봅니다.">
+<link rel="icon" href="../../assets/haechun-logo.png">
+<link rel="stylesheet" href="security.css">
+<script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embed");</script></head>
+<body><main>
+<div class="top"><div class="brand"><img src="../../assets/haechun-logo.png" alt="해천"><b>Claude Team <span> · Windows에서 쓰는 Claude Code</span></b></div><div class="utility">
+<button class="map-open" aria-haspopup="dialog">전체 구성도</button>
+<button class="refs" aria-haspopup="dialog">설명과 근거</button>
+<button class="full" aria-label="전체 화면 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>전체 화면</span></button></div></div>
+<nav class="navline" aria-label="개념 선택"></nav>
+<article aria-label="Claude Team 데이터 처리 원리">
+<header class="intro"><h1 aria-live="polite"></h1><p></p></header>
+<figure class="chart" aria-label="자료의 위치와 전달 방향">
+<div class="scene"><div class="static" aria-hidden="true"></div><span class="route a"></span><span class="route b"></span></div>
+<figcaption class="explain"></figcaption>
+</figure>
+<div class="hint"><b></b><p></p></div></article>
+<footer class="pager"><div class="linekey">수업용 개념도 · 실제 해천 계정이나 통신 내용은 조회하지 않습니다.</div>
+<button class="replay" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>흐름 다시 보기</button>
+<div class="move"><span class="count"></span><button class="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>이전</button><button class="next"></button></div></footer>
+<progress max="8" aria-label="슬라이드 진행"></progress>
+</main>
+<dialog aria-labelledby="refheading"><div class="modal-head"><h2 id="refheading">설명과 공식 근거</h2><button id="close">닫기 ×</button></div>
+<div class="detail"><p></p><h3>공식 문서에서 확인하기</h3><ul></ul><small>Claude Team 일반 구성과 Windows용 Claude Code의 로컬 실행 예시입니다. 관리 설정과 계약에 따라 실제 경로가 달라집니다. 로그인·업데이트·운영 진단·오류 신고 등 부가 통신은 생략했습니다. 외부 링크는 새 창에서 열립니다.</small></div></dialog>
+<dialog id="overview" aria-labelledby="map-title">
+<div class="modal-head"><h2 id="map-title">Claude Team에서 내 자료가 거치는 곳</h2><button class="exitmap">닫기 ×</button></div>
+<div class="map-content">
+<button class="adminrow" data-jump="0"><img loading="lazy" src="images/roles.webp" alt=""><span><b>회사 Team 조직</b><em>대표 소유자 · 소유자 · 관리자</em></span><span>계정과 역할을 관리하고 직원별로 좌석을 배정합니다. 대표 소유자는 조직 데이터 내보내기를 요청할 수 있습니다.</span></button>
+<div class="lanes">
+<div class="lane blue">
+<h3>내 PC 안에서</h3>
+<button data-jump="1"><img loading="lazy" src="images/folder.webp" alt=""><b>연습용 사본</b><span>전송이 허용된 칸만 남깁니다.</span></button>
+<div class="vertical">↓　파일 읽기</div>
+<button data-jump="2"><img loading="lazy" src="images/pc.webp" alt=""><b>Claude Code · Local</b><span>업무 지침을 읽고 도구를 실행합니다.</span></button>
+<div class="vertical">↓　승인한 작업 실행</div>
+<button data-jump="4"><img loading="lazy" src="images/result.webp" alt=""><b>작성 예시 · 한글 저장</b><span>사본을 열어 금액과 서식을 검토합니다.</span></button>
+</div>
+<div class="bridge">
+<button data-jump="3"><b>모델에 보내는 정보</b><span>질문과 지침, 도구가 읽은 금액 등</span><i></i></button>
+<button data-jump="4"><i></i><b>모델에서 받는 정보</b><span>답변 또는 도구 실행 요청</span></button>
+</div>
+<div class="lane rust">
+<h3>Anthropic 서비스에서</h3>
+<button data-jump="3"><img loading="lazy" src="images/cloud.webp" alt=""><b>모델이 요청 처리</b><span>질문과 도구 결과를 바탕으로 응답합니다.</span></button>
+<button data-jump="5"><img loading="lazy" src="images/history.webp" alt=""><b>대화와 처리 기록</b><span>서비스와 PC의 보관 기준이 다릅니다.</span></button>
+<button data-jump="5"><img loading="lazy" src="images/policy.webp" alt=""><b>생성 모델 학습</b><span>Team 입력과 출력은 기본적으로 제외됩니다.</span></button>
+</div>
+</div>
+<div class="routes">
+<button data-jump="6"><img loading="lazy" src="images/peers.webp" alt=""><b>공유를 선택하면</b><span>일반 채팅을 공유한 대상이 대화를 봅니다.</span></button>
+<button data-jump="6"><img loading="lazy" src="images/external.webp" alt=""><b>외부 도구를 호출하면</b><span>실행에 필요한 정보가 해당 서비스로 갈 수 있습니다.</span></button>
+<button data-jump="7"><img loading="lazy" src="images/python.webp" alt=""><b>PC에서만 검산하려면</b><span>외부 통신이 없는 검산 프로그램을 별도로 실행합니다.</span></button>
+</div>
+<p>수업용 개념도입니다. 항목을 누르면 해당 장면으로 이동합니다. 실제 계정 설정과 통신 내역은 조회하지 않습니다.</p>
+</div>
+</dialog>
+<noscript>그림과 설명을 보려면 자바스크립트를 켜 주세요.</noscript>
+<script src="content.js"></script>
+<script src="security.js"></script>
+<script src="model.js" defer></script>
+</body></html>

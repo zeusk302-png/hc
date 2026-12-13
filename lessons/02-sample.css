@@ -1,0 +1,50 @@
+#sample {
+  margin-top: 16px;
+  border-block: 1px solid var(--rule);
+  scroll-margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+#sample summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em 1.1em;
+  font-size: 17px;
+  line-height: 1.55;
+  background: var(--leaf);
+  cursor: pointer;
+}
+#sample summary::-webkit-details-marker {display:none}
+#sample summary:hover {background:#e9dfd0}
+#sample summary:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+#sample summary b {display:block;font-size:1.21em;letter-spacing:-.025em}
+#sample .sample-toggle {display:flex;align-items:center;gap:.45em;flex-shrink:0;font-weight:680;color:var(--accent)}
+#sample[open] .sample-toggle span:first-child, #sample:not([open]) .sample-toggle span:last-of-type {display:none}
+#sample[open] .sample-toggle svg {transform:rotate(180deg)}
+#sample>section {padding:1.55em .25em;scroll-margin-top:12px}
+#sample>section+section {border-top:1px solid var(--rule)}
+#sample h3 {font-size:clamp(22px,2vw,30px);line-height:1.35;letter-spacing:-.03em}
+#guide #sample h4 {font-size:1.15em;margin-top:1.2em}
+#guide #sample p {margin-top:.7em;line-height:1.65;color:#3e3833}
+#guide #sample .copy-panel>div {flex-wrap:wrap}
+#guide #sample .copy-panel pre {overflow-wrap:anywhere}
+#guide #sample .lesson-links a[download] {gap:.5em;min-height:48px}
+#guide #sample .lesson-links a[download]:hover {background:#59211c}
+#guide #sample .sample-tree {margin-top:1em;padding:.25em 1em;background:#f1ebe0}
+#sample .sample-tree div {display:grid;grid-template-columns:minmax(8em,30%) 1fr;gap:.35em;padding:.58em 0}
+#sample .sample-tree div+div {border-top:1px solid var(--rule)}
+#sample .sample-tree dt {font-weight:660;color:var(--clay)}
+#sample .sample-forms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+#guide #sample .form-preview button {padding:4%}
+#guide #sample .form-preview img {height:auto;width:100%;aspect-ratio:794/1122}
+@media(max-width:650px) {
+  #sample {font-size:17px}
+  #sample summary {font-size:15px;gap:.45em;padding:.95em .8em}
+  #sample .sample-toggle {gap:.2em}
+  #sample>section {padding-inline:0}
+  #sample .sample-tree div {grid-template-columns:1fr;gap:0}
+  #sample .sample-forms {gap:.6em}
+  #guide #sample .lesson-links a[download] {padding:.5em .8em}
+}
