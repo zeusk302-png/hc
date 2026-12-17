@@ -39,7 +39,16 @@
     image.alt = trigger.dataset.alt || '수업 화면';
     const caption = document.createElement('p');
     caption.textContent = image.alt;
-    box.append(image,caption);
+    if (trigger.dataset.image?.startsWith('assets/real3/today/')) {
+      const frame = document.createElement('div');
+      frame.className = 'today-zoom';
+      frame.dataset.image = trigger.dataset.image;
+      frame.dataset.alt = image.alt;
+      frame.append(image);
+      box.append(frame,caption);
+    } else {
+      box.append(image,caption);
+    }
     openViewer('화면 크게 보기',box,trigger);
   }
   function showQR(trigger) {

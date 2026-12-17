@@ -72,7 +72,7 @@
 .beginner3 :is(#deck,#guide) .b3-notion h3{font-weight:750;font-size:1.28em}
 .beginner3 .b3-notion p{color:#355975}
 
-.beginner3 #guide .contents-links {grid-template-rows:repeat(4,1fr)}
+.beginner3 #guide .contents-links {grid-template-rows:repeat(5,1fr)}
 .beginner3 .b3-paper {background:#fffefa;border-block:2px solid #935043;padding:1.25em 1.4em;margin:.8em 0;font:inherit;line-height:1.56;overflow-wrap:anywhere}
 .beginner3 .b3-paper>header {font-size:1.04em;font-weight:700;color:#873125;padding-bottom:.65em}
 .beginner3 .b3-paper>div {display:grid;grid-template-columns:6.1em 1fr;gap:.6em;padding:.8em 0;border-top:1px solid #d6cabc}
@@ -112,3 +112,35 @@
 .beginner3 #deck .b3-paper:has([data-status]){font-size:clamp(15px,min(1.46vw,2.53vh),29px)}
 .beginner3 #deck .b3-paper:has([data-status])>div{padding-block:.63em}
 @media(max-width:900px){.beginner3 #guide .op-lists{display:block}.beginner3 #guide .op-entry{gap:.6em}.beginner3 #guide .op-files a{font-size:1em}}
+
+/* 3회차 · 공고 조회 경로 */
+.beginner3 .today-quick {display:flex;align-items:center;flex-wrap:wrap;gap:1.1em 2em;padding-block:1.25em;border-block:1px solid #cebcac;font-weight:650}
+.beginner3 .today-quick a {color:#5e4437;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.beginner3 .today-quick a:first-child {color:#922f22;margin-right:auto}
+.beginner3 .today-console {margin:0;background:#272426;color:#fffaf3;padding:1.55em 1.35em;font:inherit;line-height:1.6;overflow-wrap:anywhere}
+.beginner3 .today-console figcaption {color:#e4cdc2;margin-bottom:1em;font-size:.91em}
+.beginner3 .today-console strong {display:block;margin:.65em 0;border:2px solid #fc826a;padding:.3em .55em;color:#fff}
+.beginner3 .today-console p {margin:1.6em 0 0;color:#e8d5c4;font-size:.88em}
+.beginner3 :is(#deck,#guide) button[data-image*="real3/today/"] {position:relative;display:block;width:100%;padding:0;overflow:visible;margin-bottom:3.2em}
+.beginner3 :is(#deck,#guide) button[data-image*="real3/today/"] img {display:block;width:100%;height:auto;max-height:none}
+.beginner3 :is(#deck,#guide) [data-image*="real3/today/"] :is(.pd-zoom,.zoom-icon) {bottom:auto;top:calc(100% + .5em)}
+.beginner3 .today-zoom {position:relative;width:fit-content;max-width:100%;margin:0 auto;isolation:isolate}
+.beginner3 :is(button,.today-zoom)[data-image*="real3/today/"]::before,
+.beginner3 :is(button,.today-zoom)[data-image$="/service.png"]::after {content:"";display:block;position:absolute;z-index:1;pointer-events:none;border:clamp(2px,.21vw,4px) solid #cd331f;box-shadow:0 0 0 1px #fffb;border-radius:4px;box-sizing:border-box;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh)}
+.beginner3 [data-image$="/service.png"]{--bx:12.7%;--by:89%;--bw:9%;--bh:7%}
+.beginner3 [data-image$="/img-openapi-3.png"]{--bx:61.5%;--by:40.5%;--bw:6.9%;--bh:9.5%}
+.beginner3 [data-image$="/my-menu.png"]{--bx:64%;--by:29%;--bw:24%;--bh:22%}
+.beginner3 [data-image$="/params.png"]{--bx:2%;--by:42%;--bw:49.5%;--bh:13.5%}
+.beginner3 [data-image$="/notion-add.png"]{--bx:5.4%;--by:78%;--bw:25.8%;--bh:13%}
+.beginner3 [data-image$="/new-page.png"]{--bx:20%;--by:8%;--bw:5%;--bh:6%}
+.beginner3 [data-image$="/notionpage-3-1.png"]{--bx:12%;--by:26%;--bw:20%;--bh:10%}
+.beginner3 [data-image$="/notiondb-6-0.8.png"]{--bx:86%;--by:7%;--bw:5.3%;--bh:5.7%}
+.beginner3 [data-image$="/biz-search.png"]{--bx:82%;--by:42%;--bw:7.5%;--bh:33%}
+.beginner3 [data-image$="/biz-result.png"]{--bx:13%;--by:72%;--bw:30%;--bh:14%}
+.beginner3 [data-image$="/biz-detail.png"]{--bx:1%;--by:27%;--bw:33%;--bh:11%}
+.beginner3 [data-image$="/service.png"]::after{--bx:84%;--by:6%;--bw:15%;--bh:6%}
+.beginner3 [data-image$="/notiondb-6-0.8.png"][data-alt*="제목 옆 OPEN"]{--bx:30.3%;--by:41%;--bw:8.3%;--bh:5.7%}
+@media (max-width:660px){
+  .beginner3 .today-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;font-size:16px}
+  .beginner3 .today-quick a:first-child{grid-column:1/-1}
+}

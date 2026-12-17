@@ -30,7 +30,7 @@
     8:['마감 알림','교차 시험','업무 Skill','효과 측정','확산 계획']
   };
   const stories={
-    3:[['실제 공고','90일','계약일부터','부산교통공사의 전력케이블 구매 공고에서 납품기한을 확인합니다.'],['구매설명서','211m','첫 품목','구입개요 첫 행의 규격은 6/10kV HFCO 35㎟/1C입니다.'],['가상 견적','3곳','회신 비교','실제 규격에 맞춰 만든 견적 세 건에서 배송비와 세금, 도착일을 비교합니다.']],
+    3:[['회사정보.md','해천','우리 회사','회사정보.md에 정리한 면허와 업종을 먼저 읽습니다.'],['공고 조회','오늘','한국 시각','기업마당과 나라장터에서 새로 조회하고 공고 원문을 대조합니다.'],['Notion','공고함','기록과 갱신','담당자가 확인한 한 건부터 적습니다. 다시 실행해도 같은 행이 늘지 않아야 합니다.']],
     4:[['보유 장비','2대','A + B','두 대를 보유해도 이 일에 쓸 수 있는지는 별도입니다.'],['배정 확인','1대','장비 A','확정된 건 한 대입니다. B는 확답이 올 때까지 제외합니다.'],['추가 확인','2대','A + B','배정 확인서를 받은 뒤 본문과 발표의 수치를 함께 고칩니다.']],
     5:[['기존 계약','6월 30일','종료','처음에는 계약과 보증이 같은 날 끝납니다.'],['변경 합의','7월 15일','연장','계약이 늘어도 보증까지 연장됐는지 따로 확인합니다.'],['보증 대장','15일','확인 필요','갱신본이 없다면 7월 1일부터 15일까지의 증빙을 요청합니다.']],
     6:[['발주','100개','주문','발주 수량은 받기로 한 수량입니다.'],['입고 명세','96개','60 + 36','실제 명세 두 건을 합하면 네 개가 덜 들어왔습니다.'],['매입 전표','132개','중복 후보','36개짜리 명세가 한 번 더 보입니다. 삭제 전에 원전표를 확인합니다.']],
@@ -38,8 +38,8 @@
     8:[['종전 업무','40분','한 건','먼저 직접 처리했을 때 걸린 시간을 잽니다.'],['자동화 후','20분','8 + 12','실행 8분에 직접 검토하고 고친 12분을 더합니다.'],['첫 달 효과','3시간','12건 기준','12건에서 줄인 240분 중 첫 설정 60분을 뺍니다.']]
   };
   const story=stories[day];
-  const storyCaption=day===3?'공고와 구매설명서는 실제 자료입니다. 견적과 메일만 가상입니다.':'가상 사례 · 항목을 눌러 판단 근거를 확인하세요.';
-  const exhibit='<figure class="lesson-model" data-model="'+day+'"><div class="model-scene" role="img" aria-label="'+escape(story.map(r=>r.slice(0,3).join(' ')).join(' → '))+'"><img src="assets/lessons/story-'+day+'.webp" width="1600" height="810" alt="" fetchpriority="high"></div>'+
+  const storyCaption=day===3?'회사 정보에서 시작해 공고 검토표까지, 항목을 눌러 순서를 확인하세요.':'가상 사례 · 항목을 눌러 판단 근거를 확인하세요.';
+  const exhibit='<figure class="lesson-model" data-model="'+day+'"><div class="model-scene" role="img" aria-label="'+escape(story.map(r=>r.slice(0,3).join(' ')).join(' → '))+'"><img src="assets/lessons/story-'+day+'.webp'+(day===3?'?v=today':'')+'" width="1600" height="810" alt="" fetchpriority="high"></div>'+
     '<figcaption><div class="model-tabs" role="group" aria-label="수업 사례">'+story.map(([label,value],i)=>'<button type="button" data-pick="'+i+'" aria-pressed="false"><span>'+label+'</span>'+value+'</button>').join(arrow)+'</div><p aria-live="polite">'+storyCaption+'</p></figcaption></figure>';
   window.HC_SESSION={day,lesson,exhibit};
   document.body.classList.add('series-day','workshop2','applied');
