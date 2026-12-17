@@ -63,12 +63,30 @@
   .applied #guide .hero-standfirst {max-width:34em}
 }
 
-.applied .retrieval-flow {margin:0;padding:0;list-style:none}
-.applied .retrieval-flow li {display:flex;align-items:center;gap:1em;padding:.72em 0;border-top:1px solid var(--rule)}
-.applied .retrieval-flow img {width:20%;height:5.2em;object-fit:contain}
-.applied .retrieval-flow :is(small,strong,span) {display:block;line-height:1.42;overflow-wrap:anywhere}
-.applied .retrieval-flow small {font-size:.83em;font-weight:700;color:var(--clay)}
-.applied .retrieval-flow strong {font-size:1.13em;margin:.15em 0}
-.applied .retrieval-flow li:last-child {border-top:2px dashed var(--clay)}
-.applied #deck .retrieval-flow {font-size:clamp(16px,min(1.5vw,2.7vh),32px)}
-@media(max-width:480px){.applied .retrieval-flow li {gap:.5em}.applied .retrieval-flow strong {font-size:1em}}
+/* 3회차 공고 원문 대조와 보고 예시 */
+.b3-offline [data-qr]{display:none!important}
+.beginner3 .b3-notion{display:grid;gap:1em;background:white;border:1px solid #d9d2c9;padding:1.6em;font-size:clamp(17px,1.5vw,28px);line-height:1.65}
+.beginner3 .b3-notion>div:first-child{font-size:.82em;color:#80564a;border-bottom:1px solid #ded9d4;padding-bottom:.7em}
+.beginner3 .b3-notion i{display:inline-grid;place-items:center;position:absolute;left:0;top:.15em;font:700 .87em/1.5 var(--sans);width:1.5em;background:#963d2a;color:white;border-radius:50%}
+.beginner3 :is(#deck,#guide) .b3-notion :is(h3,p,div:not(:first-child)){position:relative;padding:0 0 0 2em;margin:0;font-size:1em;line-height:1.65}
+.beginner3 :is(#deck,#guide) .b3-notion h3{font-weight:750;font-size:1.28em}
+.beginner3 .b3-notion p{color:#355975}
+
+.beginner3 #guide .contents-links {grid-template-rows:repeat(4,1fr)}
+.beginner3 .b3-paper {background:#fffefa;border-block:2px solid #935043;padding:1.25em 1.4em;margin:.8em 0;font:inherit;line-height:1.56;overflow-wrap:anywhere}
+.beginner3 .b3-paper>header {font-size:1.04em;font-weight:700;color:#873125;padding-bottom:.65em}
+.beginner3 .b3-paper>div {display:grid;grid-template-columns:6.1em 1fr;gap:.6em;padding:.8em 0;border-top:1px solid #d6cabc}
+.beginner3 .b3-paper>footer {font-size:.92em;color:#675341;border-top:1px solid #d6cabc;padding-top:1em}
+.beginner3 #deck .b3-paper {font-size:clamp(17px,min(1.56vw,2.82vh),32px);margin:0}
+.beginner3 #guide .chapter-reading>.lesson-page:has(.b3-paper) {min-width:0}
+.beginner3 #guide .b3-paper {font-size:clamp(17px,1.24vw,21px)}
+.beginner3 #deck .study-films a{display:grid;grid-template-columns:3.2em 1fr 1.2em;gap:1em;align-items:center;border-block-start:1px solid var(--rule);padding:1em 0;font-size:clamp(15px,min(1.52vw,2.7vh),31px);text-decoration:none}
+.beginner3 #deck .study-films .g-icon{width:1.2em;transform:rotate(-45deg)}
+.beginner3 :is(#deck,#guide) button:is([data-image$="/spec.png"],[data-image$="/bid.png"]){position:relative;display:block;width:100%;padding:0}
+.beginner3 :is(#deck,#guide) button:is([data-image$="/spec.png"],[data-image$="/bid.png"]) img{display:block;width:100%;height:auto;max-height:none}
+.beginner3 :is(#deck,#guide) [data-image$="/spec.png"]::before,.beginner3 :is(#deck,#guide) [data-image$="/bid.png"]::before{content:"";display:block;position:absolute;z-index:1;pointer-events:none;border:clamp(2px,.2vw,4px) solid #c4331d;border-radius:4px}
+.beginner3 [data-image$="/spec.png"]::before{inset:53% 22.7% 23% 1%}
+.beginner3 [data-image$="/bid.png"]::before{inset:77% 53% 12% 2%}
+.beginner3 :is(#deck,#guide) [data-image$="/spec.png"]{margin-bottom:3.4em;overflow:visible}
+.beginner3 :is(#deck,#guide) [data-image$="/spec.png"] :is(.pd-zoom,.zoom-icon){bottom:auto;top:calc(100% + .65em)}
+@media(max-width:560px){.beginner3 .b3-paper>div{grid-template-columns:auto}.beginner3 .b3-paper{padding:1em}}

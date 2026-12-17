@@ -202,7 +202,7 @@
     const item = slides[current-1];
     let mastLabel = item.label || item.unit.label;
     if (window.HC_SESSION && item.page) {
-      mastLabel = (item.instructor ? '강사 시연  /  ' : item.page.prompt ? '참가자 실습  /  ' : '') + (item.unit.short || item.unit.label);
+      mastLabel = (item.instructor ? '강사 시연  /  ' : item.page.prompt ? (window.HC_SESSION?.day===3?'함께 만들기  /  ':'참가자 실습  /  ') : '') + (item.unit.short || item.unit.label);
     } else if (window.HC_SESSION) {
       mastLabel = item.label || item.unit.label;
     } else if (item.instructor) {

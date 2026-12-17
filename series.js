@@ -1,6 +1,6 @@
 (function prepareLesson() {
   'use strict';
-  const titles=['AI 첫걸음','업무 자동화','근거 검색','제안서','계약 검토','구매 대조','시공 기록','팀 자동화'];
+  const titles=['AI 첫걸음','업무 자동화','업무 비서','제안서','계약 검토','구매 대조','시공 기록','팀 자동화'];
   const requested=Number(new URLSearchParams(location.search).get('day'));
   const day=window.HC_LESSONS[requested]?requested:1;
   const lesson=window.HC_LESSONS[day];
@@ -23,7 +23,6 @@
   const title=escape(lesson.title);
   const dayLabel=day+'회';
   const exerciseLabels={
-    3:['질문과 범위','검색 도구','검색어 비교','근거로 답변','정정 반영'],
     4:['목차','수행계획','증빙','자체 검토','발표 자료'],
     5:['조건표','확인 질문','변경 비교','협의안','관리 대장'],
     6:['견적 요청','조건 비교','전표 대조','입고 검산','월간 보고'],
@@ -31,7 +30,7 @@
     8:['마감 알림','교차 시험','업무 Skill','효과 측정','확산 계획']
   };
   const stories={
-    3:[['첫 공고','14시','원문','처음 찾은 시각만으로 답하면 이후 정정을 놓칩니다.'],['정정 1호','16시','변경','같은 공고번호인지 보고 바뀐 항목만 확인합니다.'],['최종 근거','1월 12일','16시','무엇이 바뀌었는지 두 원문의 위치와 함께 남깁니다.']],
+    3:[['실제 공고','90일','계약일부터','부산교통공사의 전력케이블 구매 공고에서 납품기한을 확인합니다.'],['구매설명서','211m','첫 품목','구입개요 첫 행의 규격은 6/10kV HFCO 35㎟/1C입니다.'],['가상 견적','3곳','회신 비교','실제 규격에 맞춰 만든 견적 세 건에서 배송비와 세금, 도착일을 비교합니다.']],
     4:[['보유 장비','2대','A + B','두 대를 보유해도 이 일에 쓸 수 있는지는 별도입니다.'],['배정 확인','1대','장비 A','확정된 건 한 대입니다. B는 확답이 올 때까지 제외합니다.'],['추가 확인','2대','A + B','배정 확인서를 받은 뒤 본문과 발표의 수치를 함께 고칩니다.']],
     5:[['기존 계약','6월 30일','종료','처음에는 계약과 보증이 같은 날 끝납니다.'],['변경 합의','7월 15일','연장','계약이 늘어도 보증까지 연장됐는지 따로 확인합니다.'],['보증 대장','15일','확인 필요','갱신본이 없다면 7월 1일부터 15일까지의 증빙을 요청합니다.']],
     6:[['발주','100개','주문','발주 수량은 받기로 한 수량입니다.'],['입고 명세','96개','60 + 36','실제 명세 두 건을 합하면 네 개가 덜 들어왔습니다.'],['매입 전표','132개','중복 후보','36개짜리 명세가 한 번 더 보입니다. 삭제 전에 원전표를 확인합니다.']],
@@ -39,8 +38,9 @@
     8:[['종전 업무','40분','한 건','먼저 직접 처리했을 때 걸린 시간을 잽니다.'],['자동화 후','20분','8 + 12','실행 8분에 직접 검토하고 고친 12분을 더합니다.'],['첫 달 효과','3시간','12건 기준','12건에서 줄인 240분 중 첫 설정 60분을 뺍니다.']]
   };
   const story=stories[day];
+  const storyCaption=day===3?'공고와 구매설명서는 실제 자료입니다. 견적과 메일만 가상입니다.':'가상 사례 · 항목을 눌러 판단 근거를 확인하세요.';
   const exhibit='<figure class="lesson-model" data-model="'+day+'"><div class="model-scene" role="img" aria-label="'+escape(story.map(r=>r.slice(0,3).join(' ')).join(' → '))+'"><img src="assets/lessons/story-'+day+'.webp" width="1600" height="810" alt="" fetchpriority="high"></div>'+
-    '<figcaption><div class="model-tabs" role="group" aria-label="설명용 가상 사례">'+story.map(([label,value],i)=>'<button type="button" data-pick="'+i+'" aria-pressed="false"><span>'+label+'</span>'+value+'</button>').join(arrow)+'</div><p aria-live="polite">가상 사례 · 항목을 눌러 판단 근거를 확인하세요.</p></figcaption></figure>';
+    '<figcaption><div class="model-tabs" role="group" aria-label="수업 사례">'+story.map(([label,value],i)=>'<button type="button" data-pick="'+i+'" aria-pressed="false"><span>'+label+'</span>'+value+'</button>').join(arrow)+'</div><p aria-live="polite">'+storyCaption+'</p></figcaption></figure>';
   window.HC_SESSION={day,lesson,exhibit};
   document.body.classList.add('series-day','workshop2','applied');
   document.title=dayLabel+' · '+lesson.title+' | 해천 임직원 교육';
@@ -65,27 +65,29 @@
     const active=button.getAttribute('aria-pressed')==='true'?-1:Number(button.dataset.pick);
     container.dataset.selected=String(active);
     container.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===active)));
-    container.querySelector('p').textContent=active<0?'가상 사례 · 항목을 눌러 판단 근거를 확인하세요.':story[active][3];
+    container.querySelector('p').textContent=active<0?storyCaption:story[active][3];
     container.dispatchEvent(new CustomEvent('select-part',{bubbles:true,detail:active}));
   });
   if(location.protocol!=='file:')import('./lessons/story.js?v=13e').then(m=>m.mount(day,story)).catch(()=>{});
 
-  const videos=window.HC_VIDEOS[day];
+  const videos=lesson.videos||window.HC_VIDEOS[day];
   const agenda=()=>'<ol class="d-agenda">'+units.filter(u=>u.min).map(unit=>
     '<li><a href="#ppt/'+window.HC_DECK.firstFor(unit.id)+'"><b>'+escape(unit.short||unit.label)+'</b><span>'+unit.min+'분 '+arrow+'</span></a></li>').join('')+'</ol>';
   const films=()=>'<div class="study-films">'+videos.map(([id,channel,name,body,language],idx)=>
     '<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+id+'"><span class="play-film" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M11 7l12 8-12 8z"/></svg></span><span><small>'+escape(channel)+(language?' · '+escape(language):'')+'</small><strong>'+escape(name)+'</strong><span>'+escape(body)+'</span></span>'+arrow+'</a>').join('')+'</div>';
   const diagram=()=>'<div class="method-plate">'+story.map(([name,value,sub,desc],i)=>'<div><span>'+name+'</span><b>'+value+'</b><p>'+desc+'</p></div>').join('')+'</div>';
-  const retrieval=()=>'<ol class="retrieval-flow">'+[
-    ['folder','내 PC · 입력','03_입력자료 / 검색대상','허용된 TXT 사본만 넣습니다.'],
-    ['pc','내 PC · 검색','검색시작.bat → 색인.json','일치한 줄에서 문서명과 위치를 봅니다.'],
-    ['cloud','회사 계정 · 답변','질문과 선택한 발췌','보내도 되는 문장만 골라 붙입니다.']
-  ].map(([img,stage,name,detail])=>'<li><img src="lessons/security/images/'+img+'.webp" alt=""><div><small>'+stage+'</small><strong>'+name+'</strong><span>'+detail+'</span></div></li>').join('')+'</ol>';
-  lesson.visual=name=>({agenda,films,diagram,retrieval})[name]();
-
+  let units;
+  lesson.visual=name=>({agenda,films,diagram,...lesson.views})[name]();
+  if(lesson.course){
+    units=lesson.course;
+    window.HC_COURSE=units;
+    window.HC_PRACTICE={};
+    lesson.init(arrow);
+    return;
+  }
   const exercise=(page,instructor=false)=>({...attachLinks(page),...(instructor?{audience:'instructor'}:{copyTitle:'Claude Code에서 내 업무로 실습하기',copyAction:'요청문 복사'})});
   const taskTitle=day===8?'현업 적용':'숙제';
-  const units=[
+  units=[
     {id:'agenda',label:'수업 순서',pages:[{deckOnly:true,title:'오늘의 수업',body:lesson.subtitle+'\n\n180분 · 휴식 10분 포함',visual:'agenda'}]},
     {id:'review',label:'지난 과제와 오늘 쓸 자료',short:'과제와 자료 확인',min:20,title:'지난 결과에서 출발합니다',lead:lesson.warmup,pages:[
       {deckOnly:true,title:'지난번에 어디까지 해 보셨나요?',body:lesson.warmup,points:lesson.outputs},
@@ -99,11 +101,6 @@
     ]},
     {id:'basics',label:'업무 원리와 도구 사용법',short:'개념과 사용법',min:30,title:'실습 전에 확인할 원리',lead:'내 업무에서 그대로 쓸 수 있는 규칙과 담당자가 판단할 부분을 구분합니다.',pages:lesson.concepts.map(attachLinks)}
   ];
-  if(day===3)units.find(u=>u.id==='basics').pages.splice(1,0,{
-    title:'어디까지 내 PC에서 처리할까요?',
-    body:'도구를 만드는 대화를 마친 뒤 탐색기에서 검색을 실행합니다. 아래는 외부 통신이 없는 도구로 확인한 경우의 흐름입니다.\n\n사람이 고른 문장을 Claude에 보내는 순간 그 내용이 PC 밖으로 나갑니다. 보내기 전 회사 기준을 다시 확인하세요.',
-    visual:'retrieval',links:[['데이터 흐름 자세히 보기','lessons/security/index.html#map']]
-  });
   const evidence={'assets/safety-manual.pdf#page=11':'assets/lessons/review.png'};
   for(const [name,numbers] of [['gntp',[4,5,7,10,12,13,14,18,19]],['port',[7,9,14]]]){
     for(const page of numbers)evidence['assets/'+name+'.pdf#page='+page]='assets/lessons/demos/'+name+'-'+page+'.webp';
