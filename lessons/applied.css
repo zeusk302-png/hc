@@ -90,3 +90,25 @@
 .beginner3 :is(#deck,#guide) [data-image$="/spec.png"]{margin-bottom:3.4em;overflow:visible}
 .beginner3 :is(#deck,#guide) [data-image$="/spec.png"] :is(.pd-zoom,.zoom-icon){bottom:auto;top:calc(100% + .65em)}
 @media(max-width:560px){.beginner3 .b3-paper>div{grid-template-columns:auto}.beginner3 .b3-paper{padding:1em}}
+
+/* 3회차. 공고별 원문은 아래 교재의 상세 설명과 연결된다. */
+.beginner3 #guide .op-board{border-top:2px solid var(--ink);padding:2em 0 2.6em;font-size:clamp(16px,1.15vw,21px);line-height:1.55;scroll-margin-top:6em}
+.beginner3 #guide .op-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.85em}
+.beginner3 #guide .op-head h2{font:600 clamp(29px,2.85vw,60px)/1.3 var(--serif);letter-spacing:-.04em}
+.beginner3 #guide .op-head p,.beginner3 #guide .op-lists h3{color:#8d3825;font-size:1.02em;font-weight:700}
+.beginner3 #guide .op-files{display:flex;gap:.6em 1.2em;flex-wrap:wrap}
+.beginner3 #guide .op-files a{border-bottom:1px solid;font-weight:680;font-size:.98em}
+.beginner3 #guide .op-board>p{margin-top:1em;color:#4e453c}
+.beginner3 #guide .op-board .op-fine{font-size:.92em;margin-top:1.6em}
+.beginner3 #guide .op-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.2%}
+.beginner3 #guide .op-lists h3{margin-top:1.6em;padding:.6em 0;border-top:2px solid #925240}
+.beginner3 #guide .op-entry{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:1em;padding:.82em .1em;border-top:1px solid #d8cdc0;text-decoration:none}
+.beginner3 #guide .op-entry:hover b,.beginner3 #guide .op-entry:focus-visible b{text-decoration:underline;text-underline-offset:.19em}
+.beginner3 #guide .op-entry span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.beginner3 #guide .op-entry span:first-child b{font-size:1.12em;letter-spacing:-.035em}
+.beginner3 #guide .op-entry small{display:block;color:#60564c;font-size:.91em;line-height:1.5;margin-top:.16em}
+.beginner3 #guide .op-entry [data-status]{color:#86432c;font-weight:650}
+.beginner3 #guide [id^="notice-"].lesson-page{scroll-margin-top:6em}
+.beginner3 #deck .b3-paper:has([data-status]){font-size:clamp(15px,min(1.46vw,2.53vh),29px)}
+.beginner3 #deck .b3-paper:has([data-status])>div{padding-block:.63em}
+@media(max-width:900px){.beginner3 #guide .op-lists{display:block}.beginner3 #guide .op-entry{gap:.6em}.beginner3 #guide .op-files a{font-size:1em}}
