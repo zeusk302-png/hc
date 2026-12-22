@@ -1,0 +1,60 @@
+/* Keep the introductory examples out of the numbered hands-on exercises. */
+#guide #excel-work { --pine:#165546; border-top:2px solid var(--ink);padding:32px 0 40px;line-height:1.58;font-size:clamp(16px,1.28vw,19px);letter-spacing:-.02em }
+#excel-work .xw-head,#excel-work .xw-head>div+div,#excel-work .xw-note { display:flex;align-items:center;gap:12px 22px;justify-content:space-between;flex-wrap:wrap }
+#excel-work .xw-head>div:first-child p { font-size:15px;letter-spacing:.02em;font-weight:700;color:var(--accent) }
+#excel-work .xw-head h2 { font:700 clamp(26px,2.4vw,38px)/1.42 var(--serif);letter-spacing:-.045em;margin:4px 0 }
+#excel-work .xw-head a,#excel-work #xw-save,#excel-work #xw-reset,#excel-work .xw-note a {font-weight:650;color:var(--pine);text-decoration:underline;text-underline-offset:4px;padding:3px 0;font-size:16px}
+#excel-work .xw-how { margin:12px 0 20px;max-width:61em;color:#4a413a }
+#excel-work .xw-groups {display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+#excel-work .xw-groups button {background:#eee9df;font-weight:670;line-height:1.4;padding:14px 4px}
+#excel-work .xw-groups button[aria-pressed=true],#excel-work #xw-detail button,#deck .xw-live button {background:var(--pine,#165546);color:#fff}
+#excel-work button:hover,#deck .xw-live button:hover {text-decoration:underline;text-underline-offset:.2em}
+#excel-work .xw-body {display:grid;grid-template-columns:minmax(238px,29%) minmax(0,1fr);background:#fffefa;border-bottom:1px solid var(--rule)}
+#excel-work .xw-side {padding:22px 20px;background:#f3f0e9;border-right:1px solid #dfd8cb}
+#excel-work #xw-index button {display:flex;gap:.6em;align-items:baseline;text-align:left;line-height:1.5;padding:.85em .7em;width:100%;border-left:3px solid transparent;border-bottom:1px solid #d9d4c8;font-size:clamp(16px,1.25vw,19px)}
+#excel-work #xw-index span {font-size:.85em; color:#6f5644;font-weight:600;font-variant-numeric:tabular-nums}
+#excel-work #xw-index [aria-pressed=true] {color:var(--pine);background:white;border-left-color:var(--pine);font-weight:720}
+#excel-work .xw-side p {font-size:16px;color:#63594e;margin:22px 0 9px}
+#excel-work #xw-detail {padding:clamp(18px,2.6vw,38px);min-width:0}
+#excel-work #xw-case {font-size:clamp(22px,1.9vw,30px);line-height:1.42;letter-spacing:-.04em;font-weight:720;margin-bottom:.3em}
+#excel-work .xw-data {display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+#excel-work .xw-scroll {flex:1 1 290px;min-width:0;overflow:auto}
+#excel-work .xw-scroll table,#deck .xw-live table {border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.95em}
+#excel-work .xw-scroll caption {font-weight:700;padding-bottom:4px;text-align:left;color:#6c4a37}
+#excel-work .xw-scroll :is(th,td),#deck .xw-live :is(th,td) {padding:.43em .65em;text-align:left;border-bottom:1px solid #ddd5c8;line-height:1.45;vertical-align:top}
+#excel-work .xw-scroll th,#deck .xw-live th {background:#e6efe9;border-top:2px solid #366355;color:#19493c;font-weight:700}
+#excel-work .xw-scroll td:first-child {white-space:nowrap}
+#excel-work .xw-request {padding:16px 19px;background:#f1f6f2;margin:18px 0}
+#excel-work #xw-detail button,#deck .xw-live button {padding:.6em .95em;margin-top:.75em;border:0;cursor:pointer;font-weight:650;font-size:.95em;border-radius:3px}
+#excel-work #xw-detail details {border-top:1px solid var(--rule)}
+#excel-work #xw-detail summary {padding:.75em 0;color:#733128;font-weight:670;cursor:pointer}
+#excel-work #xw-detail details p {white-space:pre-line;overflow-wrap:anywhere;margin:0 0 12px}
+#excel-work .xw-prompt {padding:14px 18px;background:#f6f3eb}
+#excel-work .xw-note {padding-top:16px;font-size:16px;color:#574e45}
+#excel-work .xw-note p {flex:1 1 580px}
+#deck .xw-overview,#deck .xw-live {font:500 clamp(16px,min(1.48vw,2.68vh),30px)/1.48 Pretendard,"Malgun Gothic",sans-serif}
+#deck .xw-overview {border-top:3px solid #175546}
+#deck .xw-overview>div {display:grid;gap:.7em;grid-template-columns:5.8em 1fr;border-bottom:1px solid #cfc8bd;padding:.8em .55em}
+#deck .xw-overview b {color:#174c40}
+#deck .xw-overview .today {background:#e0eee5}
+#deck .xw-live p {font-size:1em;line-height:1.5;font-weight:600;padding:.65em .8em;color:#165546;background:#e0eee5;margin:.65em 0 0}
+#deck .xw-live td:first-child {white-space:nowrap}
+@media(max-width:840px){
+  #excel-work .xw-body {grid-template-columns:1fr}
+  #excel-work .xw-side {padding:8px 0;border-right:0}
+  #excel-work #xw-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #excel-work .xw-side p {display:none}
+  #excel-work #xw-reset {margin:8px 10px 0;font-size:15px}
+  #excel-work #xw-index button {font-size:15px;padding:.65em .45em;gap:.35em}
+  #excel-work #xw-detail {padding:16px 8px}
+  #excel-work .xw-groups {grid-template-columns:repeat(3,1fr)}
+  #excel-work .xw-groups button {font-size:15px;padding:11px 0}
+  #excel-work .xw-scroll :is(th,td) {padding:.5em .42em;min-width:4em;word-break:normal}
+  #excel-work .xw-request {padding:12px}
+}
+@media(max-width:400px){
+  #excel-work .xw-groups {grid-template-columns:repeat(2,1fr)}
+  #excel-work .xw-groups button:last-child {grid-column:1/-1}
+  #excel-work #xw-index {display:block}
+  #excel-work #xw-index button {padding:.46em .35em}
+}

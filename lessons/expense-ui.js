@@ -179,10 +179,10 @@
 
   function agenda() {
     return '<ol class="d-agenda">'+units.map(u =>
-      '<li><a href="#ppt/'+window.HC_DECK.firstFor(u.id)+'"><b>'+esc(u.short || u.label)+'</b><span>'+
+      '<li><a href="#ppt/'+window.HC_DECK.firstFor(u.id==='review' ? 'excel-work' : u.id)+'"><b>'+esc(u.short || u.label)+'</b><span>'+
       u.min+'분 '+arrow+'</span></a></li>').join('')+'</ol>';
   }
-  lesson.visual = name => ({agenda, monthLab:window.HC_MONTH_LAB, expenseDemo:demo, guardDemo, scopeLab, ...window.HC_EXPENSE_CHECKS, ...lesson.views})[name]();
+  lesson.visual = name => ({agenda, ...window.HC_EXCEL_WORK.visuals, monthLab:window.HC_MONTH_LAB, expenseDemo:demo, guardDemo, scopeLab, ...window.HC_EXPENSE_CHECKS, ...lesson.views})[name]();
   lesson.cover = (exhibit, qr) =>
     '<article class="pd-cover series-cover"><div class="pd-cover-copy"><p class="session-date">'+day+'회 / '+esc(lesson.systems)+
     '</p><h1>'+esc(lesson.title)+'</h1><p>'+esc(lesson.question)+'</p><div class="pd-cover-actions">'+
@@ -203,6 +203,7 @@
     }];
     window.HC_COURSE = [
       {id:'agenda',label:'수업 순서',pages:[{deckOnly:true,title:'오늘의 수업',body:lesson.subtitle+'\n\n'+duration,visual:'agenda'}]},
+      window.HC_EXCEL_WORK.intro,
       ...units
     ];
     document.title = day+'회 · '+lesson.title+' | 해천 임직원 교육';
@@ -213,7 +214,7 @@
     $('.hero-standfirst').textContent = lesson.subtitle;
     $('.hero-map').outerHTML = window.HC_SESSION.exhibit;
     $('.hero-actions').innerHTML = '<a class="guide-action primary" href="'+zip+'" download>'+fileLabel+' 받기 · ZIP '+download+
-      '</a><a class="quiet-action" href="#review">첫 단계로 '+arrow+'</a>';
+      '</a><a class="quiet-action" href="#excel-work">엑셀 업무 20가지 '+arrow+'</a>';
     $('.nav-material').textContent = fileLabel+' 받기';
     $('.nav-material').href = zip;
     $('.nav-material').setAttribute('download','');
@@ -224,6 +225,7 @@
     $('.guide-foot nav').insertAdjacentHTML('afterbegin','<a href="?day='+(day+1)+'">'+nextLabel+' →</a>');
   };
   lesson.decorate = chapters => {
+    window.HC_EXCEL_WORK.mount();
     $('#contents').insertAdjacentHTML('beforeend',
       '<nav class="ep-steps" aria-label="필수 실습 바로가기"><strong>실습 번호로 찾아가기</strong>'+
       '<div>'+steps.map((page,i) => '<a href="#'+page.id+'"><b>'+(i+1)+'</b>'+esc(page.step)+'</a>').join('')+'</div>'+
