@@ -204,6 +204,7 @@
     window.HC_COURSE = [
       {id:'agenda',label:'수업 순서',pages:[{deckOnly:true,title:'오늘의 수업',body:lesson.subtitle+'\n\n'+duration,visual:'agenda'}]},
       window.HC_EXCEL_WORK.intro,
+      window.HC_KC_GUIDE.intro,
       ...units
     ];
     document.title = day+'회 · '+lesson.title+' | 해천 임직원 교육';
@@ -214,7 +215,9 @@
     $('.hero-standfirst').textContent = lesson.subtitle;
     $('.hero-map').outerHTML = window.HC_SESSION.exhibit;
     $('.hero-actions').innerHTML = '<a class="guide-action primary" href="'+zip+'" download>'+fileLabel+' 받기 · ZIP '+download+
-      '</a><a class="quiet-action" href="#excel-work">엑셀 업무 20가지 '+arrow+'</a>';
+      '</a><a class="quiet-action" href="#kclep-work">케이렙과 클로드 '+arrow+'</a>'+
+      (day===4?'<a class="quiet-action" href="#ocr-basics">OCR이란? '+arrow+'</a>':'')+
+      '<a class="quiet-action" href="#excel-work">엑셀 업무 20가지 '+arrow+'</a>';
     $('.nav-material').textContent = fileLabel+' 받기';
     $('.nav-material').href = zip;
     $('.nav-material').setAttribute('download','');
@@ -226,6 +229,7 @@
   };
   lesson.decorate = chapters => {
     window.HC_EXCEL_WORK.mount();
+    window.HC_KC_GUIDE.mount();
     $('#contents').insertAdjacentHTML('beforeend',
       '<nav class="ep-steps" aria-label="필수 실습 바로가기"><strong>실습 번호로 찾아가기</strong>'+
       '<div>'+steps.map((page,i) => '<a href="#'+page.id+'"><b>'+(i+1)+'</b>'+esc(page.step)+'</a>').join('')+'</div>'+

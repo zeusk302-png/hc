@@ -1,0 +1,45 @@
+#guide .kc-read { --pine:#155243; border-top:2px solid var(--ink);padding:32px 0 36px; font-size:clamp(16px,1.32vw,19px);line-height:1.65;letter-spacing:-.02em; overflow-wrap:anywhere }
+#guide .kc-read .kc-label { font-size:15px;color:var(--accent);font-weight:690;letter-spacing:.02em }
+#guide .kc-read h2 {font:700 clamp(26px,2.4vw,38px)/1.4 var(--serif);letter-spacing:-.04em;margin:5px 0 0}
+#guide .kc-read h3 {font-size:clamp(20px,1.6vw,25px);line-height:1.45;color:var(--pine);letter-spacing:-.04em;margin-bottom:6px}
+#guide .kc-read .kc-top,#guide .kc-read .kc-links {display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+#guide .kc-read .kc-links {justify-content:flex-start;margin-top:18px}
+#guide .kc-read a {color:var(--pine);font-weight:660;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+#guide .kc-read .kc-lead {max-width:59em;margin:14px 0 22px}
+#guide .kc-brief {background:#e8efe9;border-left:4px solid var(--pine);padding:16px 22px;margin-bottom:20px}
+#guide .kc-brief b {color:var(--pine)}
+#guide .kc-read table {border-collapse:collapse;width:100%;font-size:.96em;background:#fffefa;text-align:left}
+#guide .kc-read thead {background:var(--pine);color:white}
+#guide .kc-read :is(td,th){padding:.78em .9em;vertical-align:top;border-bottom:1px solid #d6cfc4}
+#guide .kc-grid tr>:first-child {width:19%}
+#guide .kc-grid tr>:nth-child(2) {width:25%}
+#guide .kc-grid tbody th {color:var(--pine)}
+#guide .kc-grid tbody tr:nth-child(even) {background:#f3f0e9}
+#guide #kc-example {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin:26px 0 15px;padding:24px;background:#f2ede3}
+#guide #kc-example h3 {margin:6px 0 8px}
+#guide #kc-example h4 {font-size:1em}
+#guide #kc-example dl {margin-top:10px}
+#guide #kc-example dl div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 10px;padding:7px 0;border-top:1px solid var(--rule);font-size:.95em}
+#guide #kc-example dd {font-weight:670;font-variant-numeric:tabular-nums}
+#guide #kc-example blockquote {margin:10px 0 14px;background:#fffefa;border-left:3px solid var(--accent);padding:12px 16px}
+#guide .kc-read .kc-note {margin-top:18px;color:#574f46;font-size:16px;line-height:1.6}
+#guide .kc-photo {display:grid;grid-template-columns:minmax(230px,31%) 1fr;gap:clamp(18px,3.8vw,60px);align-items:center;background:#fffefa;padding:22px clamp(14px,3vw,42px);border-block:1px solid var(--rule)}
+#guide .kc-photo a {display:grid;justify-items:center;gap:8px}
+#guide .kc-photo img {width:100%;height:auto;max-height:440px;object-fit:contain}
+#guide .kc-photo .kc-stages>div+div {border-top:1px solid var(--rule);margin-top:16px;padding-top:16px}
+#guide .kc-photo table {margin-top:12px;font-variant-numeric:tabular-nums}
+#guide .kc-photo :is(th,td){padding:.45em .6em}
+#guide .kc-photo td:last-child {color:var(--pine);font-weight:730;background:#e8efe9}
+@media(max-width:780px){
+  #guide .kc-photo,#guide #kc-example {grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 12px}
+  #guide .kc-photo img {max-height:340px}
+  #guide .kc-grid,#guide .kc-grid :is(tbody,tr,td,th){display:block}
+  #guide .kc-grid thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #guide .kc-grid tbody tr>:nth-child(n) {width:100%;padding:3px 14px;border:0}
+  #guide .kc-grid tbody tr {padding:12px 0;border-top:1px solid var(--rule)}
+  #guide .kc-grid tbody th {font-size:1.2em}
+  #guide .kc-grid tbody td:first-of-type {color:#7c382c;font-weight:620}
+  #guide .kc-grid tbody td:first-of-type:before {content:'자료　'}
+  #guide .kc-brief {padding:14px}
+  #guide .kc-photo :is(th,td){padding:.44em .3em;font-size:14px}
+}

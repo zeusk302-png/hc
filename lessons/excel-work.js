@@ -102,7 +102,7 @@
     id:'excel-work',label:'엑셀 업무',min:0,
     pages:[
       {deckOnly:true,title:'클로드로 할 수 있는 엑셀 업무',body:'매달 엑셀을 열면 가장 먼저 무엇을 하시나요? 반복해서 손으로 맞추는 표를 하나 떠올려 보세요.',visual:'excelOverview',links:[['업무 20가지와 요청문 열기','#excel-work']]},
-      {deckOnly:true,title:isCard?'영수증 네 장의 카드 결제 순액은?':'합계가 같으면 급여도 맞을까요?',body:isCard?'“영수증에서 카드로 낸 금액만 뽑아 줘. 취소는 원승인을 찾아 한 번만 빼고 가려진 금액은 비워 둬.”':'“사번별로 급여에 반영한 시간에서 근태 시간을 빼 줘. 합계가 같아도 차이가 난 직원은 모두 보여 줘.”',visual:'excelDemo',links:[['가상 자료와 요청문 복사하러 가기','#excel-work']]}
+      {deckOnly:true,title:isCard?'OCR로 읽은 영수증에서 카드액 찾기':'합계가 같으면 급여도 맞을까요?',body:isCard?'OCR(오씨알)은 사진 속 글자와 숫자를 읽는 광학 문자 인식입니다. 읽은 숫자 중 카드로 낸 금액을 고르고 취소분을 빼는 일은 다음 단계입니다.':'“사번별로 급여에 반영한 시간에서 근태 시간을 빼 줘. 합계가 같아도 차이가 난 직원은 모두 보여 줘.”',visual:'excelDemo',links:isCard?[['영수증 사진으로 OCR 이해하기','#ocr-basics'],['요청문 보기','#excel-work']]:[['가상 자료와 요청문 복사하러 가기','#excel-work']]}
     ]
   };
   function excelOverview(){
