@@ -1,0 +1,124 @@
+/* Days 4–5 use a small ledger in both the participant guide and the slide viewer. */
+.ep-local [data-qr] { display:none!important }
+.ep-local #deck .pd-mast { grid-template-columns:auto minmax(0,1fr) auto }
+.expense-course #guide .contents-links { grid-template-rows:repeat(var(--ep-count),1fr) }
+.expense-course #guide .contents-links li::before { content:none }
+.expense-course #guide .contents-links small { display:flex;gap:.2em;align-items:center;white-space:nowrap }
+.expense-course #guide .contents-links li a { gap:.4em }
+.expense-course #guide .quiet-action { display:inline-flex;align-items:center }
+.expense-course #guide .hero-standfirst { max-width:28em }
+.expense-course #guide .chapter-reading .ep-example { margin-top:1.2em }
+.expense-course #guide .lesson-page { overflow-wrap:anywhere }
+.expense-course #guide .ep-steps { grid-column:1/-1; padding:1.25em 0 0; border-top:1px solid var(--rule); font-size:17px; line-height:1.6 }
+.expense-course #guide .ep-steps>div { display:flex; flex-wrap:wrap; gap:.6em; margin-top:.65em }
+.expense-course #guide .ep-steps>div>a { display:flex; align-items:center; gap:.55em; padding:.55em .9em; background:#185747; color:white; text-decoration:none }
+.expense-course #guide .ep-steps>div>a:hover { background:#80352a }
+.expense-course #guide .ep-steps b { font-variant-numeric:tabular-nums; border-right:1px solid #ffffff60; padding-right:.55em }
+.expense-course #guide :is(.ep-steps,.ep-help)>a { color:#185747; display:inline-block; margin-top:.35em; text-decoration:underline; text-underline-offset:.2em }
+.expense-course #guide .practice-direction { padding:.7em .9em; background:#e9f0e9; color:#104536; font-weight:630 }
+.expense-course #guide :is(.ep-extra,.ep-help) { font-size:17px; line-height:1.65; color:#493d30 }
+.expense-course #guide :is(.ep-extra,.ep-help) summary { cursor:pointer; font-weight:650; color:#793728; padding:.7em 0 }
+.expense-course #guide .ep-extra { border-top:1px solid var(--rule); padding-top:.4em }
+.expense-course #guide .ep-extra .lesson-page { padding:0; border:0 }
+.expense-course #guide .ep-extra .lesson-body { margin-top:0 }
+@media(max-width:540px) {
+  .expense-course #guide .ep-steps>div { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); font-size:15px }
+  .expense-course #guide .ep-steps>div>a { padding:.7em .42em; gap:.36em }
+}
+.expense-course #guide .lesson-figure img[src*="/expense/"] { max-height:460px;object-fit:contain }
+.expense-course #deck .pd-image-open img[src*="/expense/"] { height:min(66vh,50vw) }
+.expense-course #deck .pd-cover-actions svg { width:1.15em;height:1.15em }
+.expense-course #deck .pd-lesson:has(.ep-example) .pd-argument { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) }
+.expense-course #deck .pd-argument .pd-heading p { line-height:1.55 }
+.expense-course #deck .pd-prompt-text { overflow-wrap:anywhere }
+.expense-course #deck .d-agenda span { white-space:nowrap }
+.expense-course #deck .pd-cover h1 { overflow-wrap:anywhere }
+.expense-course .ep-example {
+  --green:#185747;
+  width:100%;min-width:0;background:#fffefa;color:#292924;
+  border:1px solid #c9c5b9;border-top:3px solid var(--green);
+  box-shadow:0 7px 0 -3px #f3f0e8,0 7px 0 -2px #ccc5b9,0 11px 21px #382a1710;
+  padding:1.22em 1.5em .9em;
+  font:500 clamp(16px,1.25vw,21px)/1.45 Pretendard,"Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:-.012em;
+}
+.expense-course #deck .ep-example { font-size:clamp(16px,min(1.46vw,2.55vh),29px) }
+.expense-course .ep-example figcaption { display:flex;gap:.5em;align-items:center;font-size:1.16em;font-weight:710 }
+.expense-course :is(#guide,#deck) .ep-example figcaption svg { width:1.15em;height:1.15em;color:var(--green) }
+.expense-course .ep-example figcaption small { color:#655d57;font-weight:510;margin-left:auto;font-size:.75em }
+.expense-course .ep-options { display:flex;gap:.1em;margin:.85em 0 .5em;background:#f2efe8;padding:3px }
+.expense-course :is(#guide,#deck) .ep-options button {
+  flex:1;padding:.39em .22em;min-height:40px;line-height:1.3;font-weight:630;color:#51473d;
+}
+.expense-course :is(#guide,#deck) .ep-options button:hover { background:#e8e1d3 }
+.expense-course :is(#guide,#deck) .ep-options button[aria-pressed=true] { color:#fff;background:var(--green) }
+.expense-course .ep-rows { width:100%;border-collapse:collapse }
+.expense-course .ep-rows :is(th,td) { padding:.38em .35em;border-bottom:1px solid #e3dfd6;text-align:left }
+.expense-course .ep-rows thead th { color:#675f56;font-size:.9em;font-weight:600;border-bottom-color:#bcb7a9 }
+.expense-course .ep-rows tbody th { color:#665f55;font-weight:510 }
+.expense-course .ep-rows :is(th,td):nth-last-child(-n+2) { text-align:right }
+.expense-course .ep-rows tfoot :is(th,td) { font-weight:730;border-top:1px solid #797466;border-bottom:0;padding-top:.62em }
+.expense-course .ep-rows tr:last-child > * { border-bottom:0 }
+.expense-course .ep-warning { background:#fff2d9;color:#893d16;font-weight:700 }
+.expense-course .ep-clear { color:var(--green);font-weight:640 }
+.expense-course .ep-guard .ep-options { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px }
+.expense-course .ep-guard .ep-options button { background:#faf8f3 }
+.expense-course .ep-guard>small { display:block;color:var(--muted);line-height:1.45;margin-top:.8em }
+.expense-course #deck .ep-guard { font-size:clamp(16px,min(1.34vw,2.24vh),27px);padding-block:1em }
+.expense-course .ep-guard .ep-note strong { padding:.1em .25em;white-space:nowrap }
+.expense-course .ep-facts div { display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:.43em .25em;border-bottom:1px solid #dedcd3 }
+.expense-course .ep-facts div:last-child { border:0;padding-top:.6em;color:var(--clay) }
+.expense-course .ep-facts dd { text-align:right;font-weight:720 }
+.expense-course .em-review { container-type:inline-size }
+.expense-course :is(#guide,#deck) .em-review .ep-options button:nth-child(2) { flex:1.5 }
+.expense-course .em-review .em-sum { display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.15em .5em;margin:.72em 0 .68em;color:#174f43 }
+.expense-course .em-sum b { font-size:1.14em }
+.expense-course .em-inputs { display:grid;grid-template-columns:1fr 1.08fr;gap:1em }
+.expense-course :is(#guide,#deck) .em-review table { width:100%;font-size:.96em;line-height:1.45;letter-spacing:-.015em;border-collapse:collapse }
+.expense-course .em-review caption { text-align:left;font-weight:680;padding:0 0 .34em }
+.expense-course .em-review :is(td,th) { padding:.46em .25em;border-bottom:1px solid #dfdbcf;text-align:right;white-space:nowrap }
+.expense-course .em-review th:first-child { text-align:left }
+.expense-course .em-review th { font-weight:540 }
+.expense-course .em-review thead th { background:#edece4;color:#575349;font-size:.9em }
+.expense-course .em-review th small { font-size:.81em;color:#6f6154;display:inline-block;padding-left:.5em }
+.expense-course .em-review .em-status { color:#185747;text-align:right;font-weight:660;margin:.6em 0 0 }
+.expense-course .em-block { text-align:center;padding:1.7em .5em;background:#fff3db;color:#794016;line-height:1.8 }
+@container (max-width:480px) {
+  .expense-course .em-review .em-inputs { gap:.48em }
+  .expense-course .em-review th small { display:block;padding:0 }
+  .expense-course .em-review .ep-options { display:grid;grid-template-columns:1fr 1fr }
+  .expense-course .em-review .em-inputs th { height:3.1em }
+  .expense-course .em-review .em-inputs thead th {height:2.3em}
+  .expense-course .em-review .em-output :is(td,th) { padding-inline:.08em;font-size:clamp(12px,4.35cqw,16px) }
+}
+.expense-course :is(#guide,#deck) .ep-note {
+  border-top:1px solid #c3b9a9;color:#554a40;
+  margin-top:.6em;padding:.75em .2em 0;font-size:.94em;line-height:1.48;min-height:3.75em;
+}
+@media(max-width:1000px) {
+  .expense-course .ep-example { padding:1em }
+  .expense-course .ep-rows :is(td,th) { padding-inline:.15em }
+  .expense-course #guide .hero-actions { gap:1em }
+}
+@media(max-width:800px) {
+  .expense-course #deck .pd-image-open img[src*="/expense/"] { height:min(55vh,92vw) }
+  .expense-course #deck .pd-lesson:has(.ep-example) .pd-argument { grid-template-columns:minmax(0,1fr) }
+  .expense-course :is(#guide,#deck) .ep-example { max-width:600px;margin-inline:auto }
+  .expense-course #guide .guide-foot>.g-wrap { flex-wrap:wrap }
+  .expense-course #guide .guide-foot nav { flex-wrap:wrap }
+  .expense-course #guide .hero-copy h1,.expense-course #deck .pd-cover h1 { font-size:clamp(32px,7.6vw,49px) }
+}
+@media(max-width:460px) {
+  .expense-course :is(#guide,#deck) .ep-example { font-size:15px;padding:1em .8em .8em }
+  .expense-course .ep-rows :is(td,th) { padding:.54em .1em }
+  .expense-course #guide .hero-actions { gap:.7em }
+  .expense-course #guide .hero-actions a { gap:.4em }
+  .expense-course .ep-example figcaption { font-size:1.09em }
+}
+@media(max-width:370px) {
+  .expense-course :is(#guide,#deck) .ep-example { padding-inline:.5em;font-size:14px }
+}
+@media print {
+  .expense-course .ep-example { break-inside:avoid;box-shadow:none }
+  .expense-course :is(#guide,#deck) .ep-options button[aria-pressed=true] { color:#131313;font-weight:bold;text-decoration:underline }
+}

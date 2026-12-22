@@ -1,0 +1,76 @@
+/* Practice sheets share the workbook and slide panel styles in expense-ui.css. */
+.expense-course :is(#guide,#deck) .ec-lab {
+  padding:1em 1.15em .85em;
+  container-type:inline-size;
+}
+.expense-course :is(#guide,#deck) .ec-lab button {
+  min-height:42px;
+  border:1px solid #b9b6ab;
+  padding:.36em .65em;
+  background:#fffefa;
+  color:#373630;
+  font-weight:650;
+  line-height:1.35;
+}
+.expense-course :is(#guide,#deck) .ec-lab button:hover { background:#eee9dc }
+.expense-course :is(#guide,#deck) .ec-lab .ec-primary,
+.expense-course :is(#guide,#deck) .ec-switch button[aria-pressed=true] {
+  background:var(--green);border-color:var(--green);color:white;
+}
+.expense-course :is(#guide,#deck) .ec-lab .ec-primary:hover { background:#103d32 }
+.expense-course :is(#guide,#deck) .ec-lab :is(button,input):focus-visible {
+  outline:3px solid #a33c22;outline-offset:2px;position:relative;z-index:1;
+}
+.ec-lab .ec-switch { display:grid;grid-template-columns:1fr 1.7fr;gap:5px;margin:.68em 0 .35em }
+.expense-course .ec-ledger :is(th,td) { padding:.29em .25em;white-space:nowrap }
+.expense-course .ec-ledger tr>:first-child { text-align:center;width:10%;background:#f3f0e8 }
+.expense-course .ec-ledger tfoot :is(th,td) { padding:.36em .25em }
+.ec-lab .ec-formula { font-size:.92em;line-height:1.55;color:#555149;text-align:right }
+.ec-lab .ec-message {
+  margin-top:.65em;padding:.65em 0 0;border-top:1px solid #ccc5b9;
+  min-height:3.55em;line-height:1.45;color:#504a42;word-break:keep-all;
+}
+.ec-lab .ec-message[data-ec-state=pass] { color:var(--green);font-weight:670 }
+.ec-lab .ec-message[data-ec-state=warn] { color:#8e3714;font-weight:650 }
+.ec-lab .ec-actions,.ec-lab .ec-sum:not([hidden]) {
+  display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin-top:.75em;
+}
+.ec-lab .ec-sum label {
+  flex:1;display:flex;align-items:center;gap:.4em;white-space:nowrap;min-width:11em;
+}
+.ec-lab .ec-sum input {
+  width:0;flex:1;min-height:42px;font:inherit;font-size:max(16px,1em);text-align:right;
+  background:white;color:inherit;padding:.32em .5em;border:1px solid #7d786e;
+}
+.ec-lab .ec-sum input::placeholder { color:#645f57 }
+.ec-lab .ec-count { color:var(--green);margin-right:auto;font-weight:650 }
+.ec-lab .ec-facts { margin:.42em 0 .68em;color:#564f46 }
+.ec-lab .ec-docs { display:grid;gap:.34em }
+.expense-course :is(#guide,#deck) .ec-docs button {
+  display:grid;grid-template-columns:1.05em 2.5em 2.2em minmax(0,1fr);text-align:left;
+  gap:.5em;align-items:center;padding:.52em .55em;width:100%;
+}
+.ec-docs .ec-mark {
+  border:1.5px solid #746d62;width:1.05em;height:1.05em;display:grid;
+  place-content:center;line-height:1;color:#fff;
+}
+.ec-docs .ec-details { font-weight:510;text-align:right }
+.expense-course :is(#guide,#deck) .ec-docs button[aria-pressed=true] {
+  border-color:var(--green);background:#e5f3ed;color:#124738;
+}
+.ec-docs [aria-pressed=true] .ec-mark { background:var(--green);border-color:var(--green) }
+.ec-docs [aria-pressed=true] .ec-mark::before { content:"✓" }
+@container (max-width: 380px) {
+  .expense-course :is(#guide,#deck) .ec-lab button { padding-inline:.35em }
+  .expense-course .ec-ledger :is(th,td) { padding-inline:.1em }
+  .expense-course :is(#guide,#deck) .ec-docs button {
+    grid-template-columns:1.1em 2.2em 1fr;gap:.12em .5em;
+  }
+  .ec-docs .ec-details { grid-column:2/-1;text-align:left }
+  .ec-lab .ec-sum label { min-width:100% }
+  .ec-lab .ec-sum .ec-primary { flex:1 }
+  .ec-lab .ec-actions { gap:.34em }
+}
+@media (max-width:460px) {
+  .expense-course :is(#guide,#deck) .ec-lab { padding:.85em .55em .65em }
+}

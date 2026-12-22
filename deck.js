@@ -115,7 +115,8 @@
         '<p class="pd-task-direction">' + escape(page.body) + '</p>' + links(page.links) + promptPaper(page, false) + '</article>';
     }
     const isPrompt = type === 'prompt';
-    const heading = header(page.title, isPrompt && item.followup ? '' : page.body);
+    const direction = page.step && page.done ? page.body + '\n완료 기준　' + page.done : page.body;
+    const heading = header(page.title, isPrompt && item.followup ? '' : direction);
     if (unit.id === 'break') return '<article class="pd-pause">' + header(page.pauseTitle || '잠시 쉬어 갑니다', page.pauseBody || '다음에는 가상 공지에서 담당자가 할 일과 기한을 찾아봅니다.') + '</article>';
     let main;
     if (isPrompt) {
