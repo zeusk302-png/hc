@@ -17,79 +17,9 @@ function drawing(canvas){
  const sky=(top,bottom,a,b)=>{const grad=c.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,a);grad.addColorStop(1,b);return grad};
  return {c,path,line,rect,dot,text,sky};
 }
-window.paintSite=(canvas,mask)=>{
+function connect(canvas){
  const {c,path,line,rect,dot,text,sky}=drawing(canvas);
- c.lineJoin='round';c.lineCap='round';
- rect(0,0,860,620,sky(0,400,'#9ad7ef','#ffeed0'));
- dot(692,116,62,'#fff4ce');
- path([[0,249],[92,190],[145,213],[260,112],[345,207],[422,171],[503,246],[657,136],[760,187],[819,147],[860,154],[860,307],[0,309]],'#78a4aa');
- rect(0,284,860,160,'#4a94a0');
- for(let i=0;i<38;i++)rect(i*149%860,287+(i*37%150),26+i*7%80,4,'#7ab6b5');
- const steel='#294957',amber='#ffa735',ink='#173743',milk='#fff6e1';
- // Lattice jib, cables and the distant quay.
- rect(0,321,464,25,steel);
- for(let i=0;i<4;i++)rect(8+i*103,344,28,37,steel);
- for(let i=0;i<2;i++){
-  const x=65+i*268;
-  line([[x,316],[x+11,248],[x+34,248],[x+54,316]],steel,14);
-  line([[x-14,233],[x+66,233],[x+134,120],[x+123,120],[x+47,219],[x-14,219],[x-14,233]],'#b06635',8);
-  line([[x-11,219],[x+4,164],[x+127,120]],steel,4);
-  line([[x+126,119],[x+126,242]],steel,3);
-  rect(x+117,241,18,12,steel);
-  rect(x+12,235,53,32,steel);
- }
- rect(0,451,860,169,'#9eafb0');
- for(let k=0;k<5;k++)line([[411+k*84,450],[224+k*182,620]],'#889b9f',3);
- rect(0,419,860,28,'#445766');
- for(let i=-25;i<865;i+=53)path([[i,419],[i+32,419],[i+7,447],[i-25,447]],'#ffd663');
- for(let i=0;i<2;i++)rect(528+i*246,207,14,319,steel);
- rect(489,223,340,203,ink);rect(499,233,320,183,milk);
- rect(507,241,304,50,'#275769');text('내부 일정표',658,277,29,'white','center');
- text('A구역 출입 시간',530,338,30,ink);text('오전 8시 ~ 9시',530,386,29,ink);
- // Original fictional worker portrait.
- path([[43,620],[60,480],[85,433],[160,395],[263,394],[384,444],[414,470],[457,620]],'#1f414f');
- path([[168,337],[268,327],[268,410],[233,451],[166,416]],'#d78d6d');
- path([[121,208],[317,213],[313,310],[293,355],[260,386],[220,387],[166,361],[142,313],[115,259]],'#f4af83');
- dot(133,285,23,'#e99670');dot(141,284,12,'#ca795b');
- path([[130,267],[101,207],[167,175],[329,185],[319,246],[289,236],[277,217],[189,225],[168,270],[158,305],[146,300],[146,263]],ink);
- line([[189,257],[218,253]],ink,7);line([[272,253],[294,257]],ink,7);
- dot(209,275,5.5,ink);dot(281,275,5.5,ink);
- line([[247,280],[257,302],[246,307]],'#c1785c',5);
- line([[227,330],[247,336],[267,329]],'#7f4036',5);
- c.beginPath();c.arc(212,218,120,Math.PI,Math.PI*2);c.fillStyle=amber;c.fill();
- path([[94,212],[111,156],[135,132],[151,129],[130,185],[289,185],[324,209]],'#d17622');
- path([[191,186],[197,100],[211,89],[241,89],[250,187]],'#ffd05c');
- rect(86,198,276,29,'#ffbe3b');rect(91,222,263,8,'#a66829');
- path([[105,413],[161,387],[215,472],[253,620],[87,620]],'#ed782f');
- path([[273,389],[339,422],[396,620],[245,620],[247,465]],'#ff9332');
- path([[114,424],[150,405],[169,486],[187,620],[143,620]],'#ecedb9');
- path([[279,409],[314,423],[376,620],[321,620]],'#ecedb9');
- path([[89,548],[217,548],[230,580],[88,580]],'#eff2be');
- path([[259,554],[374,554],[384,585],[259,585]],'#eff2be');
- rect(227,480,163,73,ink);rect(230,483,157,66,'#fffef8');
- text('김 예 시',309,528,33,ink,'center');
- function patch(x,y,w,h,label){
-  rect(x,y,w,h,ink);
-  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
-  for(let i=0;i<w+h;i+=12)line([[x+i,y],[x+i-h,y+h]],'#2b5261',5);
-  c.restore();
-  rect(x+10,y+h/2-24,w-20,48,'#163949');
-  text(label,x+w/2,y+h/2+10,27,'#f2f7ee','center');
- }
- if(mask>=1)patch(103,230,222,166,'얼굴 가림');
- if(mask===2){patch(227,480,163,73,'명찰 가림');patch(499,233,320,183,'게시판 가림')}
-};
-const $=id=>document.getElementById(id);
-const canvas=$('scene');
-const {c,path,line,rect,dot,text,sky}=drawing(canvas);
-let active=false,playing=false,q=.52,view=1,frame=0,stage=-1,elapsed=0,started=0;
-const length=21000;
-const stages=[
- ['출발점','왼쪽 부두에서 출발해 케이블의 한쪽 끝이 이어집니다.'],
- ['풀리는 구간','배가 앞으로 움직이면 뒤에서 케이블이 풀려 물속으로 내려갑니다.'],
- ['이어진 경로','바닥에 놓인 노란 선을 따라 배가 지나온 경로를 확인하세요.']
-];
-const steps=Array.from(document.querySelectorAll('[data-step]'));
+ let q=.54,view=1;
 function paint(){
  const w=canvas.clientWidth,h=canvas.clientHeight,small=w<610;
  if(!w||!h)return;
@@ -100,7 +30,7 @@ function paint(){
  c.setTransform(dpr,0,0,dpr,0,0);c.lineCap='round';c.lineJoin='round';
  const yaw=(small?.22:.29)*view,pitch=(small?.33:.31)*view;
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
- const top=small?112:83;
+ const top=12;
  const unit=Math.min((w-(small?12:30))/21.5,(h-top)/(small?8.95:9.35));
  const depth=small?Math.min(7.4,Math.max(3.6,(h-top)/unit-5.45)):3.48;
  const waterY=(h+top)/2-(depth-1.44)*unit/2;
@@ -252,48 +182,35 @@ function paint(){
  dot(px,py,5,'#ffd932',navy,1.6);
  rect(bx,by,bw,bh,'#10364ce8');
  text(title,bx+bw/2,by+bh/2+fs*.35,fs,'#fff','center');
- if(stage!==s){
-   stage=s;
-   $('stage-name').textContent=stages[s][0];
-   $('stage-copy').textContent=stages[s][1];
-   steps.forEach((btn,i)=>btn.setAttribute('aria-pressed',s===i));
+}
+ let start=0,last=0,frameId=0;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ function tick(time){
+   if(!start) start=time;
+   if(time-last>=40){
+     q=Math.min(1,((time-start)%15500)/12500);
+     paint();last=time;
+   }
+   frameId=requestAnimationFrame(tick);
  }
+ const observer=new IntersectionObserver(([entry])=>{
+   cancelAnimationFrame(frameId);
+   if(entry.isIntersecting){
+     paint();
+     if(!motion.matches)frameId=requestAnimationFrame(tick);
+   }
+ });
+ observer.observe(canvas);
+ const size=new ResizeObserver(paint);
+ size.observe(canvas);
+ return ()=>{observer.disconnect();size.disconnect();cancelAnimationFrame(frameId)};
 }
-let last=0;
-function run(time){
- if(!playing)return;
- const t=performance.now();
- q=Math.min(1,(elapsed+t-started)/length);
- if(t-last>33||q===1){paint();last=t}
- if(q<1)frame=requestAnimationFrame(run);
- else{stop();$('play').textContent='▶ 다시 재생'}
-}
-function stop(){
- if(playing){cancelAnimationFrame(frame);playing=false}
- $('play').textContent=q>=1?'▶ 다시 재생':'▶ 이어서 재생';
-}
-let initial=true;
-$('play').onclick=()=>{
- if(playing){stop();return}
- if(initial||q>=1)q=0;
- initial=false;
- elapsed=q*length;started=performance.now();playing=true;
- $('play').textContent='Ⅱ 일시 정지';
- frame=requestAnimationFrame(run);
+if(Number(new URLSearchParams(location.search).get('day'))!==5)return;
+const active=new Map();
+const mount=()=>{
+ active.forEach((dispose,el)=>{if(!el.isConnected){dispose();active.delete(el)}});
+ document.querySelectorAll('canvas.hc5-cable').forEach(c=>{if(!active.has(c))active.set(c,connect(c))});
 };
-$('angle').onclick=()=>{
- view=1-view;
- $('angle').textContent=view?'옆에서 보기':'입체로 보기';
- paint();
-};
-steps.forEach((btn,i)=>btn.onclick=()=>{
- q=[0,.52,1][i];initial=false;stop();paint();
-});
-window.cableScene=visible=>{
- active=visible;
- if(!visible){if(playing)stop();return}
- paint();
-};
-window.addEventListener('resize',()=>{if(active)paint()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+new MutationObserver(mount).observe(document.getElementById('deck'),{childList:true});
+document.addEventListener('DOMContentLoaded',mount);
 })();

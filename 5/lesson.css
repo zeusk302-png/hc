@@ -1,0 +1,81 @@
+/* The common guide and presentation own the layout. These rules apply only to lesson 5 exhibits. */
+.hc5 .b5-result{min-width:0;font:500 18px/1.5 Pretendard,"Malgun Gothic",sans-serif;overflow-wrap:anywhere;word-break:keep-all;letter-spacing:-.018em}
+.hc5 #guide .b5-result{margin-top:1.25em}
+.hc5 .b5-result figure,.hc5 .b5-result dl,.hc5 .b5-result p,.hc5 .b5-result table{margin:0}
+.hc5 :is(#guide,#deck) .b5-plate{font-size:clamp(16px,1.4vw,21px)}
+.hc5 :is(#guide,#deck) .b5-plate figcaption{padding-bottom:.63em;border-bottom:1px solid #bcb7a9}
+.hc5 :is(#guide,#deck) .b5-plate .ep-note{min-height:0;margin:0;padding:.7em 0 .24em;color:#654536}
+.hc5 .b5-lines>div,.hc5 .b5-rank>div{display:grid;grid-template-columns:minmax(5em,25%) 1fr;gap:.8em;padding:.68em 0;align-items:baseline}
+.hc5 .b5-lines>div+div,.hc5 .b5-rank>div+div{border-top:1px solid #e0dbcf}
+.hc5 .b5-lines dt,.hc5 .b5-rank strong{color:var(--green);font-weight:730}
+.hc5 .b5-lines dd{margin:0}
+.hc5 .b5-subject{padding:.74em 0;font-weight:700;font-size:1.28em;line-height:1.41;letter-spacing:-.03em;border-bottom:1px solid var(--rule)}
+.hc5 .b5-rank>div{grid-template-columns:8.3em 1fr 2.3em;align-items:center}
+.hc5 .b5-rank span{background:#eae8df;height:.66em}
+.hc5 .b5-rank i{display:block;background:var(--green);height:100%}
+.hc5 .b5-grid{width:100%;border-collapse:collapse;line-height:1.44;font-size:.94em}
+.hc5 .b5-grid :is(td,th){text-align:left;padding:.62em .42em;vertical-align:top}
+.hc5 .b5-grid th{font-weight:660}
+.hc5 .b5-grid thead{color:#185747;background:#f0efe8}
+.hc5 .b5-grid tbody th{width:23%}
+.hc5 .b5-grid tr+tr{border-top:1px solid #e0dbcf}
+.hc5 .b5-grid:has(tr:first-child>th:nth-child(3)) tr>:last-child{min-width:2.8em}
+.hc5 .b5-paths>div{display:grid;grid-template-columns:1fr 1.22fr 1fr;align-items:center;gap:.5em;padding-block:1.2em;text-align:center}
+.hc5 .b5-paths>div+div{border-top:1px solid #dfdbcf}
+.hc5 .b5-paths b{font-size:1.02em}
+.hc5 .b5-paths small{display:block;font-weight:550}
+.hc5 .b5-paths span{color:#185747;font-size:.9em;padding-bottom:.2em;border-bottom:3px solid;position:relative;font-weight:700}
+.hc5 .b5-paths span:after{position:absolute;content:"";right:0;bottom:-.46em;border:.4em solid transparent;border-right:0;border-left:.65em solid}
+.hc5 .b5-before,.hc5 .b5-after{padding:1em 1.1em;font-size:1.09em;line-height:1.53}
+.hc5 .b5-before{background:#faf0e8;color:#6f3729;border-top:2px solid #a15b44}
+.hc5 .b5-after{background:#f4f7f0;color:#173f32;border-top:2px solid #185747}
+.hc5 .b5-plate .b5-before,.hc5 .b5-plate .b5-after{font-size:1em}
+.hc5 .b5-before b,.hc5 .b5-after b,.hc5 .b5-request b{display:block;margin-bottom:.4em;font-size:.86em;font-weight:720}
+.hc5 .b5-after small:last-child{display:block;color:#4a685e;font-size:.79em;margin-top:.55em}
+.hc5 .b5-boxes{padding:.54em;display:flex;gap:.72em;text-align:center;font-size:1.18em;color:white;background:linear-gradient(130deg,#482696,#2264ad)}
+.hc5 .b5-boxes i{flex:1;padding:.65em .3em;border-radius:.6em;background:#ffffff25;font-style:normal}
+.hc5 .b5-result .b5-request{margin-top:1em;padding-left:.86em;border-left:3px solid #185747;color:#2b312c;font-size:1em;line-height:1.5}
+.hc5 .b5-request b{color:#185747;margin-bottom:.16em}
+.hc5 .b5-refs{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5em 1.2em;margin-top:.9em;font-size:.92em}
+.hc5 :is(#guide,#deck) .b5-refs a{color:#185747;text-decoration:underline;text-underline-offset:.2em}
+.hc5 .b5-shot img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain}
+.hc5 .b5-shot img[width="369"]{width:min(100%,368px)}
+.hc5 .b5-shot figcaption{margin-top:.55em;color:#604b37;font-size:.94em}
+.hc5 .b5-shot+.b5-shot{margin-top:1.1em}
+.hc5 canvas.hc5-cable{display:block;width:100%;height:auto;aspect-ratio:2.25;max-width:100%}
+.hc5 #guide .b5-copy{margin-top:0}
+.hc5 .b5-result .practice-direction{margin-top:.9em;font-size:1em}
+.hc5 .b5-result .b5-help{margin-top:.84em;font-size:.97em;color:#694132}
+.hc5 #deck .b5-copy{border-top:3px solid #185747;background:#fffefa;border-bottom:1px solid #d5d2c7}
+.hc5 #deck .b5-copy>div{display:flex;align-items:center;gap:.55em;flex-wrap:wrap;justify-content:space-between;padding:1em 1.1em .4em;color:#185747}
+.hc5 #deck .b5-copy button{background:#185747;color:white;padding:.54em .88em;font-weight:660}
+.hc5 #deck .b5-copy pre{font:inherit;white-space:pre-wrap;padding:.8em 1.15em 1em;margin:0}
+.hc5 #deck .practice-direction{padding:.65em .95em;background:#e9f0e9;color:#104536}
+.hc5 #deck .b5-result{font-size:clamp(16px,min(1.47vw,2.52vh),30px)}
+.hc5 #deck .pd-lesson .b5-plate{font-size:1.03em}
+.hc5 #deck .b5-result .b5-request{font-size:.97em}
+.hc5 #deck .pd-argument:has(.b5-result){grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.hc5 #deck .b5-shot+.b5-shot img{max-height:31vh;object-position:left}
+.hc5 #deck .b5-shot:first-child:has(+.b5-shot) img{max-height:22vh;object-position:left}
+.hc5 #deck .b5-refs{margin-top:.6em}
+@media (max-width:800px){
+ .hc5 #deck .pd-lesson .pd-argument:has(.b5-result){grid-template-columns:minmax(0,1fr)}
+ .hc5 .b5-result{font-size:17px}
+ .hc5 .b5-grid{font-size:.96em}
+ .hc5 .b5-lines>div{grid-template-columns:5em 1fr;gap:.48em}
+ .hc5 .b5-rank>div{grid-template-columns:7.4em 1fr 2.3em;gap:.44em}
+ .hc5 .b5-grid :is(td,th){padding:.58em .21em}
+ .hc5 .b5-plate figcaption{flex-wrap:wrap}
+ .hc5 #deck .pd-lesson .b5-plate{font-size:1em}
+ .hc5 .b5-paths>div{gap:.21em}
+ .hc5 .b5-paths{font-size:.91em}
+}
+@media print{.hc5 .b5-result{break-inside:avoid}}
+.hc5 #guide .b5-result .b5-request{margin:1.5em 0 0;padding:.18em 0 .18em 1em;font-size:1.06em}
+.hc5 #guide .b5-result .b5-help{margin:.86em 0 0}
+.hc5 #guide .b5-copy+.b5-shot{margin:1.65em 0 1em}
+.hc5 #guide .b5-copy+.b5-shot img{width:min(100%,660px)}
+.hc5 #guide .b5-copy+.b5-shot figcaption{font-weight:650;color:#185747}
+.hc5 #guide .b5-plate .b5-subject{margin:0}
+.hc5 .hc5-case .hc5-paper canvas.hc5-cable{aspect-ratio:2.45;object-fit:fill}
+@media(max-width:600px){.hc5 #guide .b5-result .b5-request{font-size:1em}}

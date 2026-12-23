@@ -1,0 +1,81 @@
+/* 교재와 발표에서 같은 시안을 쓴다. 예시가 놓인 열의 폭에 맞춰 글자와 배치를 조정한다. */
+.hc5-tool {
+  --t5-green:#185747;
+  --t5-rust:#903923;
+  --t5-line:#d4d1c6;
+  --t5-soft:#eaf1ec;
+  width:100%; min-width:0;
+  container:tool5 / inline-size;
+  color:#272d29;
+  font:520 17px/1.45 Pretendard,"Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.018em; text-align:left; word-break:keep-all; overflow-wrap:anywhere;
+}
+.hc5-tool * {box-sizing:border-box;min-width:0}
+.hc5-tool .t5-paper {
+  background:#fffefa;
+  border:1px solid #c9c5b9;
+  border-top:3px solid var(--t5-green);
+  box-shadow:0 6px 0 -3px #f3f0e8,0 6px 0 -2px #ccc5b9,0 11px 21px #382a1710;
+  font-size:clamp(15px,3cqi,21px);padding:.92em 1.15em .8em;
+}
+.hc5-tool b {font-weight:740}
+.hc5-tool .t5-name {color:var(--t5-green);font-size:1.04em;font-weight:760;line-height:1.35;margin-bottom:.85em}
+.hc5-tool .t5-title {font-weight:760;font-size:1.25em;line-height:1.32;margin-block:.3em .8em;letter-spacing:-.035em}
+.hc5-tool .t5-note {font-size:max(14px,.86em);line-height:1.48;color:#61574c;border-top:1px solid var(--t5-line);margin-top:.95em;padding-top:.65em}
+.hc5-tool .t5-flag {font-weight:740;color:var(--t5-rust);margin-top:.8em}
+.hc5-tool .t5-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em}
+.hc5-tool .t5-pair img {display:block;width:100%;height:auto;margin:0;border:1px solid var(--t5-line);object-fit:contain}
+.hc5-tool .t5-label {margin-bottom:.42em;font-weight:680;color:#554c43;font-size:.9em}
+.hc5-tool .t5-key {color:var(--t5-green);font-size:1.07em;font-weight:720;margin-top:.44em}
+.hc5-tool .t5-change {display:flex;align-items:center;flex-wrap:wrap;gap:.5em;margin-top:.75em;color:#5d5349}
+.hc5-tool .t5-change b {color:var(--t5-rust);font-size:1.15em}
+.hc5-tool .t5-covers {grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr);align-items:center}
+.hc5-tool .t5-cover {background:#30492e;color:#fff9eb;padding:1em 1.1em;font-size:max(.78em,14px)}
+.hc5-tool .t5-cover b {display:block;font-size:1.14em;color:#ffc1c9;line-height:1.32;margin:.75em 0;letter-spacing:-.03em}
+.hc5-tool .t5-ledger {display:grid;grid-template-columns:35% 1fr;border-top:1px solid var(--t5-line)}
+.hc5-tool .t5-ledger>div {padding:.55em .3em;border-bottom:1px solid var(--t5-line)}
+.hc5-tool .t5-ledger>div:nth-child(odd) {background:var(--t5-soft);font-weight:700;color:var(--t5-green);padding-left:.6em}
+.hc5-tool .t5-ledger>div:nth-child(even) {padding-left:.8em}
+.hc5-tool .t5-ledger b {white-space:nowrap}
+.hc5-tool .t5-months {border-collapse:collapse;width:100%;line-height:1.35;font-size:1em}
+.hc5-tool .t5-months th,.hc5-tool .t5-months td {text-align:left;padding:.56em .4em;border-bottom:1px solid var(--t5-line)}
+.hc5-tool .t5-months thead th {color:white;background:var(--t5-green);font-weight:680}
+.hc5-tool .t5-months tbody th {font-weight:690;white-space:nowrap;color:var(--t5-green)}
+.hc5-tool .t5-months tbody tr:nth-child(2) {background:#f4f4ef}
+.hc5-tool .t5-track {display:grid;grid-template-columns:1fr 1.15fr 1.2fr;gap:1em 1.55em;text-align:center;line-height:1.35}
+.hc5-tool .t5-track>div {position:relative;display:grid;place-content:center;border:1px solid #a4bcb2;padding:.84em .15em}
+.hc5-tool .t5-track>div:nth-child(3n+1) {background:var(--t5-soft)}
+.hc5-tool .t5-track>div:nth-child(3n) {color:white;background:var(--t5-green);border-color:var(--t5-green);font-weight:690}
+.hc5-tool .t5-track>div:not(:nth-child(3n))::after {content:"→";position:absolute;left:100%;width:1.55em;top:50%;transform:translateY(-50%);color:var(--t5-green);font-weight:780}
+.hc5-tool .t5-sea {display:grid;grid-template-columns:46% 44%;justify-content:space-between;text-align:center;color:var(--t5-green);font-weight:720}
+.hc5-tool .t5-sketch {display:block;width:100%;max-height:210px;height:auto;margin:.28em auto}
+.hc5-tool .t5-bars {display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:.87em .74em;padding-block:.2em}
+.hc5-tool .t5-bars i {display:block;height:1.1em;background:var(--t5-green)}
+.hc5-tool .t5-bars i:first-of-type {background:var(--t5-rust)}
+.hc5-tool .t5-bars b {text-align:right}
+.hc5-tool .t5-steps>div {display:flex;align-items:baseline;gap:1em;padding:.66em .1em;border-top:1px solid var(--t5-line)}
+.hc5-tool .t5-steps>div:last-child {padding-bottom:0}
+.hc5-tool .t5-steps span {font-size:1.35em;font-weight:750;line-height:1;color:var(--t5-green);flex:none}
+.hc5-tool .t5-steps b {display:block;margin-bottom:.12em}
+.hc5-tool .t5-steps>div:nth-child(2) b {color:var(--t5-rust)}
+.hc5-tool .t5-stage {padding:1em;color:#fffefa;background:var(--t5-green)}
+.hc5-tool .t5-stage div {font-size:.86em;color:#d6ebe0}
+.hc5-tool .t5-stage b {display:block;font-size:1.3em;line-height:1.28;letter-spacing:-.03em;margin:.34em 0}
+.hc5-tool .t5-script {display:grid;grid-template-columns:max-content 1fr;gap:.56em 1em;margin-top:1em}
+.hc5-tool .t5-script b {color:var(--t5-green)}
+@container tool5 (max-width:450px) {
+  .hc5-tool .t5-paper {padding:.85em}
+  .hc5-tool .t5-pair {grid-template-columns:1fr;gap:1em}
+  .hc5-tool .t5-ledger {grid-template-columns:1fr}
+  .hc5-tool .t5-ledger>div {padding:.5em}
+  .hc5-tool .t5-track {gap:.6em .9em;font-size:14px}
+  .hc5-tool .t5-track>div:not(:nth-child(3n))::after {width:.9em}
+  .hc5-tool .t5-months {font-size:14px}
+  .hc5-tool .t5-sketch text {display:none}
+  .hc5-tool .t5-months td,.hc5-tool .t5-months th {padding:.6em .23em}
+  .hc5-tool .t5-bars {gap:.8em .4em}
+  .hc5-tool .t5-steps>div {gap:.56em}
+  .hc5-tool .t5-change {gap:.24em .5em}
+  .hc5-tool .t5-script {column-gap:.55em}
+}
