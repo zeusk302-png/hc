@@ -1,0 +1,101 @@
+{
+  "checked": "2026-12-23",
+  "scope": "5회차 수업용 시각 자료",
+  "notice": "각 저장소의 공식 공개 예시를 수정 없이 보관했다. 영문 그림과 별도로 적은 한국어 요청문은 수업용 예시이며 원작자의 입력문이나 실행을 검증한 결과가 아니다. 스킬은 MIT로 공개되며 Claude Code 이용 조건과 비용은 별도다. 이미지를 재배포할 때 해당 저작권 표시와 라이선스 전문을 함께 보존한다.",
+  "skills": [
+    {
+      "id": "whiteboard",
+      "title": "Excalidraw Whiteboard",
+      "description": "파일 처리 과정에서 빠진 단계를 찾아 고치는 세 장면",
+      "repo": "https://github.com/jimjeffers/excalidraw-whiteboard-skill",
+      "commit": "f81830aaf2dac6cd403ebf05ddf30807065e6678",
+      "readme": "https://github.com/jimjeffers/excalidraw-whiteboard-skill/blob/f81830aaf2dac6cd403ebf05ddf30807065e6678/README.md",
+      "skill": "https://github.com/jimjeffers/excalidraw-whiteboard-skill/blob/f81830aaf2dac6cd403ebf05ddf30807065e6678/skills/whiteboard/SKILL.md",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Jim Jeffers",
+      "license_file": "LICENSE-whiteboard.txt",
+      "license_url": "https://github.com/jimjeffers/excalidraw-whiteboard-skill/blob/f81830aaf2dac6cd403ebf05ddf30807065e6678/LICENSE",
+      "evidence": "README.md에 설명된 검토 대화의 세 단계가 모두 스킬로 그려진 예시다.",
+      "requirements": "Node.js, npm, Git, 로컬 브라우저 등이 필요하며 Excalidraw 가입과 별도 API 키는 필요하지 않다.",
+      "korean_class_prompt": "접수한 서류에 서명이 빠지면 어떤 단계에서 되돌려 보내는지 흐름도에 추가해 줘.",
+      "images": [
+        {
+          "file": "whiteboard.png",
+          "caption": "초안, 빠진 조건 확인, 조건을 반영한 새 도식",
+          "source": "https://github.com/jimjeffers/excalidraw-whiteboard-skill/blob/f81830aaf2dac6cd403ebf05ddf30807065e6678/examples/collaborative-iteration.png",
+          "raw": "https://raw.githubusercontent.com/jimjeffers/excalidraw-whiteboard-skill/f81830aaf2dac6cd403ebf05ddf30807065e6678/examples/collaborative-iteration.png",
+          "width": 1360,
+          "height": 1200,
+          "bytes": 74219,
+          "sha256": "b3a5a5e337d2dd9eae0d29bf61b56c2dc34edc73f9078e1489061d761c027f70"
+        }
+      ]
+    },
+    {
+      "id": "infographic",
+      "title": "Infographic",
+      "description": "데이터의 흐름과 분류 기준을 한눈에 보는 도표 모음",
+      "repo": "https://github.com/remybroun/infographic",
+      "commit": "a6d76dba583f08ed7697e58ce1eefdb41bbaff38",
+      "readme": "https://github.com/remybroun/infographic/blob/a6d76dba583f08ed7697e58ce1eefdb41bbaff38/README.md",
+      "skill": "https://github.com/remybroun/infographic/blob/a6d76dba583f08ed7697e58ce1eefdb41bbaff38/SKILL.md",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Remy Broun",
+      "license_file": "LICENSE-infographic.txt",
+      "license_url": "https://github.com/remybroun/infographic/blob/a6d76dba583f08ed7697e58ce1eefdb41bbaff38/LICENSE",
+      "evidence": "README.md의 표본 그림으로 유형을 분류해 보여 준다. 제작자가 README 그림을 모두 이 스킬로 만들었다고 밝혔다.",
+      "requirements": "Python 3.12 이상과 Chromium 계열 브라우저에서 작업한다. 별도 외부 이미지 서비스가 필요하지 않다.",
+      "korean_class_prompt": "처음 접수한 건이 부서별로 어떻게 나뉘고 몇 건이 처리됐는지 그림으로 정리해 줘.",
+      "images": [
+        {
+          "file": "infographic.png",
+          "caption": "흐름도, 계층도 등 구조를 설명하는 도식",
+          "source": "https://github.com/remybroun/infographic/blob/a6d76dba583f08ed7697e58ce1eefdb41bbaff38/assets/gallery-structure-diagram.png",
+          "raw": "https://raw.githubusercontent.com/remybroun/infographic/a6d76dba583f08ed7697e58ce1eefdb41bbaff38/assets/gallery-structure-diagram.png",
+          "width": 992,
+          "height": 1173,
+          "bytes": 65546,
+          "sha256": "735e95aa6cfc84d813cbf14eea8522c14c93f3b617d6cc47e7bbb1131e49e48c"
+        }
+      ]
+    },
+    {
+      "id": "diagram-design",
+      "title": "Diagram Design",
+      "description": "일정과 공통점을 보여 주는 간단한 도식",
+      "repo": "https://github.com/mahip-kakan/diagram-design",
+      "commit": "cce30787ec82b8f2e7c531e092a22594664777be",
+      "readme": "https://github.com/mahip-kakan/diagram-design/blob/cce30787ec82b8f2e7c531e092a22594664777be/README.md",
+      "skill": "https://github.com/mahip-kakan/diagram-design/blob/cce30787ec82b8f2e7c531e092a22594664777be/skills/diagram-design/SKILL.md",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Mahip Kakan",
+      "license_file": "LICENSE-diagram-design.txt",
+      "license_url": "https://github.com/mahip-kakan/diagram-design/blob/cce30787ec82b8f2e7c531e092a22594664777be/LICENSE",
+      "evidence": "저장소 docs/screenshots에 게시된 일정표와 벤 다이어그램이다. README.md에서 자연어 사용 예시를 확인할 수 있다.",
+      "requirements": "독립형 HTML과 SVG를 만들며 일반 브라우저로 열 수 있다. 외부 의존성과 추가 API 키가 없다.",
+      "korean_class_prompt": "제안서 마감부터 발표일까지 준비할 일을 시간순으로 한 줄에 보여 줘.",
+      "images": [
+        {
+          "file": "timeline.png",
+          "caption": "시간순으로 배치한 주요 일정",
+          "source": "https://github.com/mahip-kakan/diagram-design/blob/cce30787ec82b8f2e7c531e092a22594664777be/docs/screenshots/timeline.png",
+          "raw": "https://raw.githubusercontent.com/mahip-kakan/diagram-design/cce30787ec82b8f2e7c531e092a22594664777be/docs/screenshots/timeline.png",
+          "width": 2800,
+          "height": 1800,
+          "bytes": 117525,
+          "sha256": "618313d9689daeb6ea495958b2bea2f8234563677ff6e822d602b2179deed302"
+        },
+        {
+          "file": "venn.png",
+          "caption": "세 가지 기준과 겹치는 부분",
+          "source": "https://github.com/mahip-kakan/diagram-design/blob/cce30787ec82b8f2e7c531e092a22594664777be/docs/screenshots/venn.png",
+          "raw": "https://raw.githubusercontent.com/mahip-kakan/diagram-design/cce30787ec82b8f2e7c531e092a22594664777be/docs/screenshots/venn.png",
+          "width": 2800,
+          "height": 1800,
+          "bytes": 147807,
+          "sha256": "6e7ab8e238a72297984b025de9c8d435bc1002de80e2414cc30901850540505e"
+        }
+      ]
+    }
+  ]
+}

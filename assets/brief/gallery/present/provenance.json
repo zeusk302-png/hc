@@ -1,0 +1,112 @@
+{
+  "checked": "2026-12-24",
+  "scope": "각 프로젝트가 공개한 결과 예시입니다. 아래 한국어 요청문은 해천 수업용 제안으로 원본 이미지 생성에 쓰인 문장이 아닙니다. 기본 웹 발표 기능을 기준으로 비교했습니다. 이 화면을 보는 데에는 설치나 로그인이 필요 없습니다. 직접 사용하는 경우 기존 Claude Code 계정의 사용량과 설정이 적용됩니다.",
+  "items": [
+    {
+      "title": "Frontend Slides",
+      "file": "frontend.png",
+      "caption": "제작자가 소개한 Editorial Forest의 다섯 번째 화면입니다. 숫자는 이 양식에 있는 예시입니다.",
+      "width": 1920,
+      "height": 1080,
+      "case": "분기별 매출 비교",
+      "kind": "Claude Code 플러그인 또는 독립 스킬",
+      "repo": "https://github.com/zarazhangrui/frontend-slides",
+      "source": "https://github.com/zarazhangrui/beautiful-html-templates/blob/e5e204fb1f3b06290846e7dcd7aceddabeceec8c/screenshots/editorial-forest-5.png",
+      "readme": "https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/README.md",
+      "requires": "기본 HTML 발표는 스킬을 미리 등록한 Claude Code에서 요청하고 브라우저에서 엽니다. 기존 PPT를 변환하는 기능에는 별도 준비가 필요합니다.",
+      "naturalLanguageEvidence": "I want to create a pitch deck for my AI startup",
+      "exampleRequest": "두 연도의 같은 분기 매출을 나란히 놓아 주세요. 올해와 작년의 색을 다르게 하고 막대 위에 값을 써 주세요.",
+      "license": "MIT",
+      "notices": [
+        {
+          "local": "LICENSE-Frontend-Slides.txt",
+          "source": "https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/LICENSE",
+          "copyright": "Copyright (c) 2025 Zara Zhang"
+        },
+        {
+          "local": "LICENSE-Frontend-Templates.txt",
+          "source": "https://github.com/zarazhangrui/beautiful-html-templates/blob/e5e204fb1f3b06290846e7dcd7aceddabeceec8c/LICENSE",
+          "copyright": "Copyright (c) 2026 Zara Zhang"
+        }
+      ],
+      "sha256": "6b4fb1be20d82cb4adc39aa3040b8d145e2a522a2b1668d904f43e7305ffd425"
+    },
+    {
+      "title": "HTML PPT Studio",
+      "file": "html-ppt.jpg",
+      "caption": "공식 설명서의 발표자 모드 화면입니다. 왼쪽은 현재 장과 타이머, 오른쪽은 다음 장과 대본입니다.",
+      "width": 2536,
+      "height": 1614,
+      "case": "발표자 대본과 시간 관리",
+      "kind": "Claude Code 스킬",
+      "repo": "https://github.com/lewislulu/html-ppt-skill",
+      "source": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/docs/readme/presenter-mode.png",
+      "readme": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/README.md",
+      "requires": "스킬을 사전 등록한 후 발표를 요청합니다. 브라우저에서 완성된 발표를 열고 S 키를 누르면 발표자 창이 열립니다. 새 창 허용이 필요할 수 있습니다.",
+      "naturalLanguageEvidence": "turn this outline into a pitch deck",
+      "exampleRequest": "이 목차로 발표 화면을 만들어 주세요. 발표자 창에 현재 장, 다음 장, 제가 말할 핵심 단어와 남은 시간을 확인할 타이머를 배치해 주세요.",
+      "license": "MIT",
+      "notices": [
+        {
+          "local": "LICENSE-HTML-PPT.txt",
+          "source": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/LICENSE",
+          "copyright": "Copyright (c) 2026 lewis <sudolewis@gmail.com>"
+        }
+      ],
+      "sha256": "ba45a6030ed277092f5bdcc2d53de811544d6b8a216c1498072c77a33ecb1ea7",
+      "formatNote": "원본의 확장자는 png이지만 파일 자체가 JPEG입니다. 파일명만 바꾸고 원본 바이트를 유지했습니다."
+    },
+    {
+      "title": "Visualize",
+      "file": "visualize.png",
+      "caption": "제작자가 공개한 48차 시험 화면입니다. 영업 수치는 설명용 예시이며 해천 자료와 관련이 없습니다.",
+      "width": 1440,
+      "height": 900,
+      "case": "한국어 분기 영업 성과 보고",
+      "kind": "Claude Code 플러그인",
+      "repo": "https://github.com/careerhackeralex/visualize",
+      "source": "https://github.com/careerhackeralex/visualize/blob/301077038e988088f720e8f6452c8c8e8cbea6f1/eval/rounds/round-48/sales-performance-slides-light-1440.png",
+      "readme": "https://github.com/careerhackeralex/visualize/blob/301077038e988088f720e8f6452c8c8e8cbea6f1/README.md",
+      "requires": "플러그인을 미리 등록한 뒤 일반 문장으로 요청합니다. 완성된 HTML 파일은 브라우저에서 엽니다.",
+      "naturalLanguageEvidence": "Create a presentation about our Q4 results",
+      "exampleRequest": "이번 분기 실적을 한 장으로 요약해 주세요. 신규 고객 수와 매출, 평균 계약 규모, 목표 달성률을 크게 쓰고 전년 대비 변화는 아래에 적어 주세요.",
+      "license": "MIT",
+      "notices": [
+        {
+          "local": "LICENSE-Visualize.txt",
+          "source": "https://github.com/careerhackeralex/visualize/blob/301077038e988088f720e8f6452c8c8e8cbea6f1/LICENSE",
+          "copyright": "Copyright (c) 2025 SangHyeon (Alex) Ahn"
+        }
+      ],
+      "sha256": "9798e13858b03944212bded2ca4ed2e9203df4cc6e3437833a86e59c85efa895"
+    },
+    {
+      "title": "Guizang PPT · Magazine Web PPT",
+      "file": "guizang.png",
+      "caption": "OpenDesign에 수록된 기존 9장 예시의 첫 화면을 공식 양식으로 열어 캡처했습니다.",
+      "width": 1440,
+      "height": 810,
+      "case": "잡지형 발표 표지",
+      "kind": "Claude Code 스킬 · OpenDesign 수록본",
+      "repo": "https://github.com/nexu-io/open-design/tree/10d1412092580a9d57a48a20ef1bd57c1094a634/design-templates/guizang-ppt",
+      "source": "https://github.com/nexu-io/open-design/blob/10d1412092580a9d57a48a20ef1bd57c1094a634/design-templates/guizang-ppt/assets/example-slides.html",
+      "readme": "https://github.com/nexu-io/open-design/blob/10d1412092580a9d57a48a20ef1bd57c1094a634/design-templates/guizang-ppt/README.en.md",
+      "requires": "여기에 연결한 OpenDesign 수록 버전의 스킬 폴더를 사전 등록하면 잡지형 발표를 말로 요청할 수 있습니다. 예시는 브라우저에서 재생됩니다.",
+      "naturalLanguageEvidence": "Make me a magazine-style deck",
+      "exampleRequest": "표지는 잡지처럼 구성해 주세요. 어두운 배경에 사업의 핵심 단어를 크게 놓고 한 줄 설명을 그 아래에 붙여 주세요.",
+      "license": "MIT",
+      "notices": [
+        {
+          "local": "LICENSE-Guizang.txt",
+          "source": "https://github.com/nexu-io/open-design/blob/10d1412092580a9d57a48a20ef1bd57c1094a634/design-templates/guizang-ppt/LICENSE",
+          "copyright": "Copyright (c) 2026 op7418 (歸藏)"
+        }
+      ],
+      "sha256": "e41fad997e188004c7226de2ec4021a20716600841633469a2d078520200da67",
+      "template": "https://github.com/nexu-io/open-design/blob/10d1412092580a9d57a48a20ef1bd57c1094a634/design-templates/guizang-ppt/assets/template.html",
+      "skill": "https://github.com/nexu-io/open-design/blob/10d1412092580a9d57a48a20ef1bd57c1094a634/design-templates/guizang-ppt/SKILL.md",
+      "edition": "동봉된 MIT판에 한합니다. op7418의 최신 독립 저장소는 AGPL-3.0을 사용하므로 두 버전의 이용 조건을 구분하세요.",
+      "upstream": "https://github.com/op7418/guizang-ppt-skill/blob/main/LICENSE"
+    }
+  ]
+}

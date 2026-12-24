@@ -1,0 +1,43 @@
+.hc5-edit{width:100%;min-width:0;container-type:inline-size;box-sizing:border-box}
+.hc5-edit .he-paper{
+  --ever:#185747;--red:#8c3c2a;--line:#d6cfc0;
+  width:100%;min-width:0;border:1px solid #cbc4b7;border-top:4px solid var(--ever);background:#fffefa;
+  color:#292823;box-shadow:0 7px 0 -3px #f3f0e8,0 7px 0 -2px #ccc5b9,0 12px 22px #382a1710;
+  text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  font:520 18px/1.4 Pretendard,"Malgun Gothic",sans-serif;
+  font-size:clamp(15px,3.1cqw,23px);letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+  padding:.82em 1.13em .95em;
+}
+.hc5-edit .he-paper,.hc5-edit .he-paper *{box-sizing:border-box}
+.hc5-edit .he-label{display:flex;align-items:baseline;justify-content:space-between;gap:.2em .5em;flex-wrap:wrap}
+.hc5-edit .he-label b{font-weight:800;letter-spacing:-.02em;font-size:1em}
+.hc5-edit .he-label span{font-size:.83em;color:#665e51;font-weight:575}
+.hc5-edit .he-fault,.hc5-edit .he-fault span{color:var(--red)}
+.hc5-edit .he-fixed{margin-top:.79em;padding-top:.69em;border-top:1px solid var(--line);color:var(--ever)}
+.hc5-edit .he-draft{margin-top:.49em;font-weight:640;color:#554e46;font-size:1.02em;padding:.28em 0;line-height:1.42;word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
+.hc5-edit .he-draft del{color:var(--red);text-decoration:line-through 2px #b24c35;background:#fcf0e4}
+.hc5-edit .he-splash,.hc5-edit .he-tiles,.hc5-edit .he-jargon,.hc5-edit .he-film{padding:.65em .75em;background:linear-gradient(120deg,#5b3aad,#254db5);color:#fff;text-align:center;font-weight:700}
+.hc5-edit .he-tiles{display:flex;gap:.55em;justify-content:space-between;padding:.45em .5em}
+.hc5-edit .he-tiles span{flex:1;border:1px solid #ffffff50;border-radius:.56em;padding:.3em;background:#ffffff24;font-size:1.23em}
+.hc5-edit .he-math{text-align:center;font-size:1.24em;font-weight:730}
+.hc5-edit .he-amount{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4em;border-bottom:1px dashed var(--line)}
+.hc5-edit .he-amount strong{font-size:1.34em}
+.hc5-edit .he-jargon{background:#29273f;color:#f0e8ff;letter-spacing:.015em}
+.hc5-edit .he-film{background:#363942;display:flex;align-items:center;justify-content:center;gap:1em;text-align:left;line-height:1.5}
+.hc5-edit .he-film i{display:block;width:2.34em;height:1.68em;padding:0;border:2px solid #dce3e9;position:relative;flex-shrink:0}
+.hc5-edit .he-film i:before{content:"";position:absolute;inset:.18em auto .18em .34em;width:.15em;border-block:.18em dotted #dce3e9}
+.hc5-edit .he-film i:after{content:"";position:absolute;inset:.18em .34em .18em auto;width:.15em;border-block:.18em dotted #dce3e9}
+.hc5-edit .he-figure{display:block;width:100%;max-width:100%;height:auto;margin:.45em auto 0;letter-spacing:-.025em;overflow:visible;font-family:Pretendard,"Malgun Gothic",sans-serif}
+@container(max-width:450px){
+ .hc5-edit .he-paper{padding:.78em .62em}
+ .hc5-edit .he-draft{overflow-wrap:anywhere}
+ .hc5-edit .he-figure{letter-spacing:-.045em}
+ .hc5-edit .he-label span{font-size:.85em}
+ .hc5-edit .he-amount strong{font-size:1.15em}
+}
+@container(max-width:310px){
+ .hc5-edit .he-label{display:grid}
+ .hc5-edit .he-paper{padding:.68em .5em}
+ .hc5-edit .he-math{font-size:1.07em}
+ .hc5-edit .he-film{gap:.55em}
+}
