@@ -86,7 +86,9 @@
 .hc789 :is(#guide,#deck) .rg-reveal p:last-child{font-weight:650;color:#83361e}
 .hc789 :is(#guide,#deck) .rg-reveal p.rg-hidden{color:#766954;font-weight:500}
 .hc789 #deck .b5-result:has(.rg-panel,.rg-intro){font-size:clamp(16px,min(1.42vw,2.32vh),26px)}
-.hc789 #deck .rg-request details[open] pre{max-height:22vh;overflow:auto}
+/* 발표 중에는 요청문과 체험 화면을 교대로 표시한다. */
+.hc789 #deck .rg-panel:has(.rg-request details[open]) .rg-demo{display:none}
+.hc789 #deck .rg-request details[open] pre{max-height:42vh;overflow:auto}
 @media(max-width:640px){
   .hc789 #guide .hero-actions{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:.6em 1.1em}
   .hc789 .rg-intro .b5-lines>div{display:block}
@@ -116,4 +118,6 @@
 @media(max-height:660px) and (min-width:981px){
   .hc789 #guide #github .chapter-sticky{position:static}
   .hc789 #deck .rg-visual svg{max-height:8em}
+  .hc789 #deck .rg-poster{padding:.7em 1em}
+  .hc789 #deck .rg-poster strong{margin:.42em 0}
 }
