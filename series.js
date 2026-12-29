@@ -1,6 +1,6 @@
 (function prepareLesson() {
   'use strict';
-  const titles=['AI 첫걸음','업무 자동화','업무 비서','매입과 증빙','입찰과 PPT','직무별 비서','시공 기록','팀 자동화'];
+  const titles=['AI 첫걸음','업무 자동화','업무 비서','매입과 증빙','입찰과 PPT','직무별 비서','견적 비서','워크플로','동료 검증'];
   const requested=Number(new URLSearchParams(location.search).get('day'));
   const day=window.HC_LESSONS[requested]?requested:1;
   const lesson=window.HC_LESSONS[day];

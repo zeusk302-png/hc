@@ -1,0 +1,91 @@
+/* 7~9회차 실습. 교재와 발표 화면의 너비에 맞춰 독립적으로 조절한다. */
+[data-hc-lab] {
+  --sea:#185747;
+  --brick:#963e21;
+  --line:#d7d3c7;
+  min-width:0;
+  container-type:inline-size;
+  font:500 17px/1.45 Pretendard,"Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  letter-spacing:-.018em;
+  color:#292722;
+  background:#fffefa;
+  border-top:3px solid var(--sea);
+  border-bottom:1px solid var(--line);
+}
+[data-hc-lab] .harbour {font-size:clamp(15px,2.65cqi,20px)}
+#deck [data-hc-lab] .harbour {font-size:clamp(15px,min(2.7cqi,2.35vh),24px)}
+#deck .pd-board .pd-argument:has([data-hc-lab]) {grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}
+:is(#guide,#deck) [data-hc-lab] button {
+  cursor:pointer;
+  color:inherit;
+  background:none;
+  font:inherit;
+  font-weight:650;
+  border:0;
+  border-radius:0;
+  min-height:2.45em;
+  padding:0 .45em;
+  white-space:nowrap;
+}
+:is(#guide,#deck) [data-hc-lab] :focus-visible {outline:2px solid var(--brick);outline-offset:-2px}
+:is(#guide,#deck) [data-hc-lab] button:hover {background:#e8efe7}
+.hbr-picks {display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));border-bottom:1px solid var(--line)}
+:is(#guide,#deck) [data-hc-lab] .hbr-picks button {border-bottom:2px solid transparent;padding:.45em .1em;font-size:.96em}
+:is(#guide,#deck) [data-hc-lab] .hbr-picks button[aria-pressed=true] {background:#fcf0e4;border-color:var(--brick);color:var(--brick)}
+.hbr-picks i {font:inherit;font-weight:500;margin-right:.34em;font-size:.9em}
+.hbr-bed {background:radial-gradient(ellipse at 48% 50%,#f9fbf3 14%,#eff5ef 75%,#eaf1ea)}
+.hbr-view {position:relative;height:clamp(200px,44cqi,280px);touch-action:none;cursor:grab;user-select:none;overflow:hidden}
+#deck .hbr-view {height:clamp(180px,min(44cqi,34vh),360px)}
+.hbr-view:active {cursor:grabbing}
+.hbr-view canvas {position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
+.hbr-view[data-gl] .hbr-flat {display:none}
+.hbr-labels {position:absolute;inset:0;pointer-events:none}
+.hbr-labels span {
+  position:absolute;
+  background:#fffefa;
+  color:#21493e;
+  border:1px solid #b0c3b9;
+  font-size:inherit;
+  font-weight:700;
+  white-space:nowrap;
+  padding:.12em .48em;
+  transform:translate(-50%,-100%);
+  border-radius:2px;
+}
+.hbr-labels span[data-active] {color:white;background:var(--sea);border-color:var(--sea)}
+.hbr-labels span[data-wait] {color:white;background:var(--brick);border-color:var(--brick)}
+.hbr-bar {display:flex;align-items:center;justify-content:flex-end;gap:.42em;color:var(--sea);font-size:.83em;padding:0 .56em}
+.hbr-bar span {margin-right:auto;padding-left:.3em;display:flex;align-items:center;gap:.4em;color:#4e5e55}
+.hbr-bar svg {width:1.4em;height:1.4em}
+:is(#guide,#deck) [data-hc-lab] .hbr-bar button {text-decoration:underline;text-underline-offset:.22em}
+.hbr-status {padding:.7em 1em .86em;border-top:1px solid var(--line);line-height:1.47;font-size:.95em}
+.hbr-figure {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.1em .75em;font-size:.94em;color:#61584e;margin-bottom:.27em}
+.hbr-figure strong {color:var(--sea);font-weight:710;font-size:1.1em}
+.hbr-caption {display:flex;align-items:center;gap:.8em}
+.hbr-caption div {flex:1}
+.hbr-caption b {font-weight:710;color:var(--sea);margin-right:.4em}
+.hbr-caption b[data-wait] {color:var(--brick)}
+:is(#guide,#deck) [data-hc-lab] .hbr-caption button {background:var(--sea);color:#fff;font-size:.92em;padding:0 .8em}
+:is(#guide,#deck) [data-hc-lab] .hbr-caption button:hover {background:#813622}
+@container (max-width:485px) {
+  .hbr-picks i {display:block;margin:0;font-size:.85em}
+  .hbr-bar {gap:.1em;padding:0 .42em}
+  .hbr-bar span {font-size:13px;gap:.12em}
+  .hbr-bar svg {display:none}
+  .hbr-labels span {padding:.06em .3em}
+  .hbr-figure {display:grid;justify-content:start}
+  .hbr-status {padding:.6em .7em .8em}
+  .hbr-caption {gap:.55em;align-items:flex-start}
+  .hbr-caption button {margin-top:.12em}
+  .hbr-caption div {font-size:.98em}
+}
+@media(max-width:820px) {
+  #deck .pd-board .pd-argument:has([data-hc-lab]) {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  [data-hc-lab] {break-inside:avoid;print-color-adjust:exact}
+  .hbr-bar, .hbr-view canvas:not(.hbr-flat) {display:none}
+  .hbr-view[data-gl] .hbr-flat {display:block}
+}

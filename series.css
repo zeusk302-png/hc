@@ -1,4 +1,4 @@
-.series-nav { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); border-bottom:1px solid var(--rule) }
+.series-nav { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); border-bottom:1px solid var(--rule) }
 #guide .series-nav a { display:flex; justify-content:center; align-items:baseline; gap:.55em; padding:17px 3px 13px; border-bottom:3px solid transparent; line-height:1.4; font-size:clamp(15px,1.22vw,19px) }
 .series-nav a span { font-size:.87em; color:var(--muted); font-variant-numeric:tabular-nums }
 #guide .series-nav :is(a:hover,a[aria-current]) { color:var(--accent); border-bottom-color:var(--accent); background:#f3eee5 }
@@ -44,8 +44,8 @@
  .mast-inner .brand span { display:none }
 }
 @media (max-width:800px) {
- .series-nav { grid-template-columns:repeat(4,minmax(0,1fr)) }
- #guide .series-nav a { font-size:15px; gap:0 }
+ .series-nav { grid-template-columns:repeat(3,minmax(0,1fr)) }
+ #guide .series-nav a { font-size:15px; gap:.42em; flex-direction:row; justify-content:center; align-items:baseline }
  .series-day #guide .guide-hero, #deck .series-cover { grid-template-columns:1fr }
  .series-day .sample-page { padding:1em }
  .series-day .pd-prompt { padding:14px 12px }

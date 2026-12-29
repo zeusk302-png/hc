@@ -301,7 +301,7 @@
       plate('팀장 보고　<small>2차 검토 후</small>',
         '<div class="b5-before"><b>근거가 부족한 표현</b>금액 차이가 없어 모든 정산을 마쳤습니다.</div>'+
         '<div class="b5-after"><b>자료로 설명할 수 있는 표현</b>W01의 출역일수 차이는 정정표로 해소됐습니다. 공무팀은 정정표 첨부를, 자금팀은 W02 이체완료증을 확인해 주세요.</div>',
-        '다음 시간에는 이 기록을 현장 사진과 연결합니다. 모두 공개 가능한 가상 사례만 사용합니다.'))
+        '다음 시간에는 새 프로젝트에서 비용과 납기를 검토하는 AI 비서를 만듭니다. HC06은 원래 상태로 보관하세요.'))
   ]);
 
 
@@ -343,7 +343,7 @@
       $('#contents .section-heading').insertAdjacentHTML('beforeend','<p>'+date+'<br>'+duration+'</p>');
       $('#instructor').hidden=true;
       $('.guide-foot p span').textContent='6회 · '+lesson.title;
-      $('.guide-foot nav').insertAdjacentHTML('afterbegin','<a href="?day=7">7회 시공 기록 →</a>');
+      $('.guide-foot nav').insertAdjacentHTML('afterbegin','<a href="?day=7">7회 견적 비서 →</a>');
     },
     decorate(chapters){
       const links=document.querySelectorAll('#contents-links li a');

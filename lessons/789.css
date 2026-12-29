@@ -1,0 +1,53 @@
+/* 7–9회 실습 교재와 발표에서 같은 문항을 사용합니다. */
+.hc789 .hw-hero {
+  min-width:0;
+  background:#fffefa;
+  border:1px solid #ccc3b4;
+  border-top:3px solid #185747;
+  box-shadow:0 4px #f1ede4,0 5px #ccc3b4,0 12px 24px #38291710;
+  align-self:center;
+}
+.hc789 .hw-hero [data-hc-lab]{border:0}
+.hc789 .hw-label{
+  display:flex; justify-content:space-between; align-items:center; gap:1em;
+  padding:.76em 1em; font-size:clamp(17px,1.4vw,22px); border-bottom:1px solid #ccc3b4;
+}
+.hc789 .hw-label span{font-size:.83em;color:#725c48;white-space:nowrap}
+.hc789 :is(#guide,#deck) .hw-choices{display:grid;gap:.52em}
+.hc789 :is(#guide,#deck) .hw-choices button{
+  font:inherit; font-weight:650; text-align:left; background:#fffefa;
+  color:#185747; border:1px solid #bdc9bf; padding:.56em .8em; cursor:pointer;
+}
+.hc789 :is(#guide,#deck) .hw-choices button:hover{background:#e7f0e9}
+.hc789 :is(#guide,#deck) .hw-choices button[aria-pressed=true]{background:#185747;color:white}
+.hc789 :is(#guide,#deck) :is(.hw-feedback,.hw-meter p){margin-top:.95em; color:#80352a; font-weight:620; line-height:1.55}
+.hc789 :is(#guide,#deck) .hw-grid{overflow:auto; font-variant-numeric:tabular-nums}
+.hc789 :is(#guide,#deck) .hw-grid table{min-width:22em}
+.hc789 :is(#guide,#deck) .hw-grid tbody th{width:auto;white-space:nowrap}
+.hc789 :is(#guide,#deck) .hw-meter table{min-width:28em}
+.hc789 .hw-meter input{display:block; width:100%; min-width:3em; font:inherit; border:1px solid #aa9c86; background:#fffefa; padding:.3em}
+.hc789 .hw-meter output{color:#185747; font-weight:720}
+.hc789 .b5-lines dd,.hc789 .b5-copy pre,.hc789 .b5-result{min-width:0; overflow-wrap:anywhere}
+.hc789 #guide .b5-copy pre{white-space:pre-wrap}
+.hc789 #guide .ep-steps p a,.hc789 :is(#guide,#deck) .b5-plate a{color:#185747;text-decoration:underline;text-underline-offset:.2em}
+.hc789 #deck .study-films{display:grid; border-top:2px solid #185747}
+.hc789 #deck .study-films a{
+  display:grid;grid-template-columns:1.85em 1fr 1em;align-items:center;gap:.75em;
+  text-decoration:none;line-height:1.36;padding:.75em 0;border-bottom:1px solid #d5cebf;
+  font-size:clamp(15px,min(1.39vw,2.28vh),24px);
+}
+.hc789 #deck .study-films a:hover{background:#f2eee6}
+.hc789 #deck .study-films .play-film{display:block;width:1.85em;height:1.85em;background:#863629;color:white;border-radius:50%}
+.hc789 #deck .study-films .play-film svg{display:block;width:100%;height:100%;fill:currentColor}
+.hc789 #deck .study-films a small{display:block; color:#185747; font-weight:640}
+.hc789 #deck .study-films a strong{display:block; margin:.22em 0}
+.hc789 #deck .study-films .g-icon{height:1em;width:1em}
+.hc789 #guide .study-films a strong{display:block; line-height:1.42}
+.hc789 #guide .study-films a small{display:block; color:#185747; font-weight:600}
+.hc789 :is(#guide,#deck) .b5-plate :is(dd,td){overflow-wrap:anywhere}
+@media(max-width:750px){
+  .hc789 .hw-label{font-size:16px;gap:.5em;padding:.8em}
+  .hc789 .hw-hero{width:100%}
+  .hc789 :is(#guide,#deck) .hw-grid{font-size:.91em}
+  .hc789 #guide .hero-actions{column-gap:.85em}
+}

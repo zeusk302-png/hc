@@ -145,6 +145,7 @@
   viewer.addEventListener('close',()=>{if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});});
   window.addEventListener('hashchange',route);
   window.addEventListener('keydown',event=>{
+    if(event.defaultPrevented || event.target.closest?.("input,textarea,select,[contenteditable=true],[data-hc-lab] canvas")) return;
     if(!slide || viewer.open || event.ctrlKey || event.metaKey || event.altKey) return;
     const movement = {ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1};
     if(event.key in movement || event.key==='Home' || event.key==='End') {
