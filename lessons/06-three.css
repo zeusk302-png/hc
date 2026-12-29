@@ -1,0 +1,105 @@
+/* 6회차의 검색 실험. 수강생 교재와 발표 화면에서 같은 폭 기준을 쓴다. */
+.hc6 [data-hc6-vectors] {
+  --v6-green:#185747;
+  --v6-red:#a34425;
+  --v6-line:#d5d2c7;
+  min-width:0;
+  container-type:inline-size;
+  background:#fffefa;
+  border-top:3px solid var(--v6-green);
+  border-bottom:1px solid var(--v6-line);
+  color:#28221f;
+  font:500 17px/1.45 Pretendard,"Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+.hc6 [data-hc6-vectors] .v6-panel {font-size:clamp(15px,2.7cqi,28px)}
+.hc6 #deck [data-hc6-vectors] .v6-panel {font-size:clamp(15px,min(2.7cqi,2.48vh),28px)}
+.hc6 :is(#guide,#deck) [data-hc6-vectors] button {
+  font:inherit;
+  font-weight:640;
+  cursor:pointer;
+  white-space:nowrap;
+  color:inherit;
+  background:transparent;
+  border:none;
+  padding:0;
+  border-radius:0;
+}
+.hc6 :is(#guide,#deck) [data-hc6-vectors] button:hover {background:#f0eee7}
+.hc6 :is(#guide,#deck) [data-hc6-vectors] :focus-visible {outline:2px solid var(--v6-red);outline-offset:-2px}
+.hc6 .v6-queries {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.hc6 :is(#guide,#deck) .v6-queries button[data-query] {
+  min-height:2.65em;
+  border-bottom:2px solid var(--v6-line);
+  font-size:1.04em;
+}
+.hc6 :is(#guide,#deck) .v6-queries button[aria-pressed=true] {
+  border-color:var(--v6-red);
+  color:var(--v6-red);
+  background:#fbf0e6;
+}
+.hc6 .v6-body {display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:stretch}
+.hc6 .v6-chart {min-width:0;display:grid;grid-template-rows:1fr auto;background:radial-gradient(ellipse at 48% 48%,#eef6f1,transparent 70%)}
+.hc6 .v6-scene {position:relative;touch-action:none;cursor:grab;user-select:none;min-height:13em}
+.hc6 .v6-scene:active {cursor:grabbing}
+.hc6 .v6-scene :is(canvas,svg) {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hc6 .v6-scene[data-webgl] .v6-flat {display:none}
+.hc6 .v6-drag {display:flex;justify-content:space-between;align-items:center;padding:0 .85em;font-size:.84em;color:#625b51}
+.hc6 :is(#guide,#deck) .v6-drag button[data-reset] {min-height:2.35em;color:var(--v6-green);text-decoration:underline;text-underline-offset:.22em}
+.hc6 .v6-list {padding:.58em .76em .45em;border-left:1px solid var(--v6-line)}
+.hc6 .v6-cut {display:flex;align-items:center;justify-content:space-between;gap:.1em;white-space:nowrap}
+.hc6 .v6-cut strong {font-size:.9em;color:var(--v6-green)}
+.hc6 :is(#guide,#deck) .v6-cut button[data-k] {min-width:1.88em;min-height:1.88em;border:1px solid var(--v6-line)}
+.hc6 :is(#guide,#deck) .v6-cut button[aria-pressed=true] {background:var(--v6-green);color:#fff;border-color:var(--v6-green)}
+.hc6 .v6-list-head {display:flex;justify-content:space-between;font-size:.8em;color:#655d57;margin-top:.67em}
+.hc6 :is(#guide,#deck) .v6-list button[data-rank] {
+  display:grid;
+  width:100%;
+  position:relative;
+  grid-template-columns:1.26em 1fr auto;
+  align-items:center;
+  gap:.36em;
+  text-align:left;
+  padding:.18em .08em .3em;
+  height:2.41em;
+  font-size:.97em;
+  color:#716c65;
+  --bar:#c8c5bc;
+}
+.hc6 :is(#guide,#deck) .v6-list button[data-inside] {color:var(--v6-green);--bar:#39836b}
+.hc6 .v6-list button[data-rank]::after {
+  content:"";
+  position:absolute;
+  bottom:.14em;
+  left:1.7em;
+  right:0;
+  height:.18em;
+  background:linear-gradient(to right,var(--bar) var(--score),#eeeae2 var(--score));
+}
+.hc6 .v6-list button[data-rank] b {font-size:.83em;text-align:center;color:inherit;border-radius:50%;line-height:1.5;border:1px solid currentColor}
+.hc6 .v6-list button[data-inside] b {background:var(--v6-green);border-color:var(--v6-green);color:white}
+.hc6 .v6-list button[data-rank][aria-pressed=true] span {text-decoration:underline;text-underline-offset:.14em}
+.hc6 .v6-list button[data-rank][aria-pressed=true] {--bar:#155643}
+.hc6 .v6-list button[data-rank] span:last-child {text-decoration:none;font-weight:550}
+.hc6 .v6-detail {border-top:1px solid var(--v6-line);font-size:.91em;padding:.64em .9em .25em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.28em .55em}
+.hc6 .v6-detail b {color:var(--v6-green)}
+.hc6 .v6-detail b:first-child {color:var(--v6-red)}
+.hc6 .v6-note {font-size:.81em;color:#655d57;padding:0 .98em .76em}
+@container (max-width:490px) {
+  .hc6 .v6-body {grid-template-columns:minmax(0,1fr)}
+  .hc6 .v6-list {border-left:none;border-top:1px solid var(--v6-line);padding:.55em .8em}
+  .hc6 .v6-scene {min-height:clamp(220px,60cqi,265px)}
+  .hc6 .v6-cut {justify-content:flex-start;gap:.4em}
+  .hc6 .v6-cut strong {margin-right:auto}
+  .hc6 :is(#guide,#deck) .v6-cut button[data-k] {min-width:2.45em;min-height:2.3em}
+  .hc6 .v6-list-head {margin-top:.35em}
+  .hc6 :is(#guide,#deck) .v6-list button[data-rank] {height:2.48em;font-size:1.04em}
+  .hc6 .v6-detail {font-size:.95em}
+  .hc6 .v6-note {font-size:.9em}
+}
+@media print {
+  .hc6 [data-hc6-vectors] {break-inside:avoid;print-color-adjust:exact}
+  .hc6 .v6-scene[data-webgl] .v6-flat {display:block}
+  .hc6 .v6-scene canvas,.hc6 .v6-drag {display:none}
+}

@@ -1,0 +1,46 @@
+/* 공통 교재·발표 스타일 위에 6회차의 도표와 전체 요청문 보기만 추가한다. */
+.hc6 .h6-map { margin: .78em 0 .92em; color:#185747 }
+.hc6 .h6-map>svg { display:block; width:100% }
+.hc6 .h6-map>div { display:grid; grid-template-columns:repeat(4,1fr); text-align:center }
+.hc6 .h6-map>div>div { display:grid; justify-items:center; gap:.1em; padding-top:.45em }
+.hc6 .h6-map>div>div+div { border-left:1px solid #dedbd1 }
+.hc6 .h6-map>div svg { width:35%; max-width:74px }
+.hc6 .h6-map b { font-size:1.19em }
+.hc6 .h6-map span { font-size:.92em; color:#665539 }
+.hc6 :is(#guide,#deck) .h6-zips { display:flex; flex-wrap:wrap; gap:.7em; margin:1.35em 0 0 }
+.hc6 :is(#guide,#deck) a.h6-get { padding:.52em .86em; color:#fff; background:#185747; text-decoration:none; font-weight:660 }
+.hc6 :is(#guide,#deck) a.h6-get:hover { background:#80352a }
+.hc6 :is(#guide,#deck) .h6-code { margin:.6em 0; font:500 .94em/1.54 Consolas,"Malgun Gothic",monospace; color:#204c40;white-space:pre-wrap;overflow-wrap:anywhere }
+.hc6 :is(#guide,#deck) .h6-aid { margin-top:1.2em }
+.hc6 :is(#guide,#deck) :is(.h6-expand,.h6-aid) summary { cursor:pointer; font-size:.94em; color:#71352b; font-weight:650; text-decoration:underline; text-underline-offset:.25em; padding:.5em 0 }
+.hc6 :is(#guide,#deck) summary:focus-visible { outline:2px solid var(--clay); outline-offset:3px }
+.hc6 #guide .ep-steps p { margin:.9em 0 0 }
+.hc6 #guide .ep-steps .h6-aid { margin-top:.36em }
+.hc6 #guide .h6-aid ol { columns:2; padding-left:1.8em }
+.hc6 #guide .h6-aid li { line-height:1.95; break-inside:avoid; list-style:decimal-leading-zero; color:#185747 }
+.hc6 #guide .h6-aid li a { text-decoration:underline; text-underline-offset:.2em }
+.hc6 #guide .h6-aid li a:hover { color:#80352a }
+.hc6 #guide :is(.h6-preview,.h6-expand), .hc6 #deck .h6-whole { display:none }
+.hc6 #deck .b5-copy .h6-preview { margin:.62em 1.1em 0; font-size:1.06em; line-height:1.55 }
+.hc6 #deck .h6-expand { margin:0 1.1em .62em }
+.hc6 #deck .h6-expand pre { border-top:1px solid #dcd6ca; padding:.8em 0; font-size:.93em }
+.hc6 #deck .h6-switch [hidden]{display:none}
+.hc6 #deck .b5-copy button:hover { background:#71352b }
+.hc6 #deck .pd-argument:has([data-hc6-vectors]) { grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr) }
+.hc6 #deck .b5-plate figcaption { flex-wrap:wrap }
+.hc6 :is(#guide,#deck) .b5-grid tr th:first-child { width:auto; min-width:4.1em }
+.hc6 #guide .b5-grid tr th:first-child { width:25% }
+.hc6 #guide .b5-result .ep-note { margin-top:.3em }
+.hc6 #guide .lesson-page .h6-switch [hidden] { display:none }
+@media (max-width:800px) {
+ .hc6 #guide .h6-aid ol { columns:1 }
+ .hc6 #deck .pd-argument:has([data-hc6-vectors]) { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:540px) {
+ .hc6 :is(#guide,#deck) .b5-plate { padding:1em .78em .72em }
+ .hc6 :is(#guide,#deck) .b5-lines>div { grid-template-columns:minmax(4em,27%) 1fr }
+ .hc6 :is(#guide,#deck) .h6-map span { font-size:.84em }
+ .hc6 :is(#guide,#deck) .h6-map>div svg { width:53% }
+ .hc6 :is(#guide,#deck) .h6-switch .ep-options {flex-wrap:wrap}
+ .hc6 :is(#guide,#deck) .h6-switch button { font-size:.93em }
+}

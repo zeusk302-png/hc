@@ -159,7 +159,7 @@ const lesson={
    $('#contents .section-heading').insertAdjacentHTML('beforeend','<p>12월 24일 목요일　14:00–17:00<br>'+duration+'</p>');
    $('#instructor').hidden=true;
    $('.guide-foot p span').textContent='5회 · '+lesson.title;
-   $('.guide-foot nav').insertAdjacentHTML('afterbegin','<a href="?day=6">6회 구매 대조 →</a>');
+   $('.guide-foot nav').insertAdjacentHTML('afterbegin','<a href="?day=6">6회 직무별 비서 →</a>');
  },
  decorate(chapters){
    const links=document.querySelectorAll('#contents-links li a');

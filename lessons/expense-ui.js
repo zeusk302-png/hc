@@ -14,7 +14,7 @@
   const sheet = icon('M4 3h16v18H4zM4 9h16M4 15h16M10 9v12');
   const zip = day === 4 ? 'assets/expense/start.zip' : 'assets/expense/expense.zip';
   const fileLabel = day === 4 ? '시작 자료' : '스킬과 자료';
-  const nextLabel = day === 4 ? '5회 근태와 급여' : '6회 구매 대조';
+  const nextLabel = day === 4 ? '5회 입찰과 PPT' : '6회 직무별 비서';
   const units = lesson.course;
   const rest = units.findIndex(u => u.id === 'break');
   const total = units.reduce((minutes, unit) => minutes + unit.min, 0);
