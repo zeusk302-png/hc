@@ -51,6 +51,7 @@
     const timing=meta.date+'　14:00–'+clock(minute);
     const duration='총 '+(minute-840)+'분 · 휴식 10분 포함';
     const vids=movies(day);
+    const github=window.HC789_GITHUB(day,{page,unit,esc});
     const review=unit('videos',0,'추천 유튜브','수업을 마친 뒤 다시 볼 영상','새 탭에서 YouTube 영상이 열립니다. 시청할 때 확인할 내용을 함께 적었습니다.',[
       page('video-list','추천 유튜브','배운 절차를 실제 시연과 비교해 보세요.','<div class="study-films">'+vids.join('')+'</div>')
     ]);
@@ -59,7 +60,7 @@
     const lesson={
       ...meta,
       visual(id){
-        if(id==='agenda')return '<ol class="d-agenda">'+units.map(u=>`<li><a href="#ppt/${window.HC_DECK.firstFor(u.id)}"><b>${u.label}</b><span>${u.min}분 ${arrow}</span></a></li>`).join('')+'</ol>';
+        if(id==='agenda')return '<ol class="d-agenda">'+[...units,github].map(u=>`<li><a href="#ppt/${window.HC_DECK.firstFor(u.id)}"><b>${u.label}</b><span>${u.min?u.min+'분':'선택'} ${arrow}</span></a></li>`).join('')+'</ol>';
         const content = id==='rerun' && window.HC_DECK
           ? visuals[id].replace(/href="#(try-\d+)"/g,(_,key)=>'href="#ppt/'+window.HC_DECK.slideForPage(key)+'"')
           : visuals[id];
@@ -72,7 +73,7 @@
         document.body.classList.add('series-day','workshop2','applied','expense-course','hc5','hc6','hc789','hc-day'+day);
         window.HC_SESSION={day,lesson,exhibit};
         window.HC_PRACTICE={};
-        window.HC_COURSE=[{id:'agenda',label:'수업 순서',pages:[{deckOnly:true,title:'오늘의 수업',body:timing+'\n'+duration+'\n\n'+meta.subtitle,visual:'agenda'}]},...units,review];
+        window.HC_COURSE=[{id:'agenda',label:'수업 순서',pages:[{deckOnly:true,title:'오늘의 수업',body:timing+'\n'+duration+'\n\n'+meta.subtitle,visual:'agenda'}]},...units,github,review];
         document.title=day+'회 · '+meta.title+' | 해천 임직원 교육';
         $('meta[name=description]').content=meta.subtitle;
         $('.brand span').textContent=day+'회차 교재';
@@ -80,7 +81,7 @@
         $('#guide-heading').textContent=meta.title;
         $('.hero-standfirst').textContent=meta.subtitle;
         $('.hero-map').outerHTML=exhibit;
-        $('.hero-actions').innerHTML=`<a class="guide-action primary" href="#download">실습자료 받기 ${arrow}</a><a class="quiet-action" href="#practice-index">요청문 ${tasks.length}개 ${arrow}</a><a class="quiet-action" href="#videos">추천 영상 ${arrow}</a>`;
+        $('.hero-actions').innerHTML=`<a class="guide-action primary" href="#download">실습자료 받기 ${arrow}</a><a class="quiet-action" href="#practice-index">실습 ${tasks.length}개 ${arrow}</a><a class="quiet-action" href="#github">GitHub 추천 ${arrow}</a><a class="quiet-action" href="#videos">영상 ${arrow}</a>`;
         $('.nav-material').textContent='실습 예문';
         $('.nav-material').href='#practice-index';
         $('#contents-title').textContent='수업 순서';
@@ -94,13 +95,17 @@
         $('#contents-links').style.setProperty('--ep-count',Math.ceil(chapters.length/2));
         const anchors=[];
         chapters.forEach((u,i)=>{
-          const time=u.id==='videos'?'복습':u.min+'분';
+          const time=u.id==='videos'?'복습':u.id==='github'?'선택':u.min+'분';
           document.getElementById(u.id).querySelector('h2').insertAdjacentHTML('afterbegin',`<span class="chapter-no">${u.time?u.time+'　/　':''}${time}</span> `);
           links[i].insertAdjacentHTML('beforeend','<small>'+time+' '+arrow+'</small>');
           const first=u.pages.find(p=>p.id.startsWith('try-'));
           if(first)anchors.push(`<a href="#${first.id}"><b>${pad(first.id.slice(4))}</b>${u.label}</a>`);
         });
         $('#contents').insertAdjacentHTML('beforeend',`<nav class="ep-steps" id="practice-index" aria-label="실습 번호로 찾아가기"><strong>실습 번호로 찾아가기</strong><div>${anchors.join('')}</div><p>실습 하나씩 복사해 보내고 완료 기준을 확인하세요. <a href="#lab">3D 실습으로 이동 ↗</a></p><details class="h6-aid"><summary>실습 ${tasks.length}개 전체 목록</summary><ol>${tasks.map(t=>`<li><a href="#try-${t.n}">${t.title}</a></li>`).join('')}</ol></details></nav>`);
+        $('#practice-index').insertAdjacentHTML('beforeend','<a class="rg-more" href="#github">GitHub 추천 자료와 응용 요청문 3개 '+arrow+'</a>');
+        const shortcuts=github.shortcuts.map(({id,name},i)=>
+          '<a href="#'+id+'"><span>'+pad(i+1)+'</span>'+esc(name)+arrow+'</a>').join('');
+        $('#github .toc-return').insertAdjacentHTML('beforebegin','<nav class="rg-jump" aria-label="GitHub 추천 예시">'+shortcuts+'</nav>');
         const idx=units.findIndex(u=>u.id==='break'),after=units[idx+1];
         document.getElementById(after.id).insertAdjacentHTML('beforebegin',`<aside class="d-intermission" id="break"><div class="g-wrap"><strong>10분 휴식</strong><span>${after.time.slice(0,5)}에 다시 시작합니다.</span><a href="#${after.id}">${after.label} ${arrow}</a></div></aside>`);
       }

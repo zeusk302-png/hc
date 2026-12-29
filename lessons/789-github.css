@@ -1,0 +1,119 @@
+/* 선택 실습 · 프로젝트 링크와 수업용 가상 예시는 서로 다른 영역에 둔다. */
+.hc789 .rg-panel,.hc789 .rg-intro{
+  --pine:#185747;--rust:#87352a;--paper:#fffefa;--stroke:#d6cfc1;
+  border:1px solid var(--stroke);border-top:3px solid var(--pine);
+  background:var(--paper);box-shadow:0 4px #f1ede4,0 5px #ccc3b4;
+  color:#282721;min-width:0;font-variant-numeric:tabular-nums;
+}
+.hc789 :is(#guide,#deck) :is(.rg-panel,.rg-intro) a,
+.hc789 #guide .rg-more{color:#185747;font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em}
+.hc789 :is(#guide,#deck) :is(.rg-panel,.rg-intro) a:hover,.hc789 #guide .rg-more:hover{color:#87352a}
+.hc789 #guide .rg-more{display:inline-flex;align-items:center;gap:.45em;margin-top:.46em}
+.hc789 .rg-source,.hc789 .rg-links,.hc789 .rg-handout>div{
+  display:flex;gap:.45em 1.25em;flex-wrap:wrap;align-items:center;
+}
+.hc789 .rg-source{padding:.85em 1.1em .5em;justify-content:space-between}
+.hc789 :is(#guide,#deck) .rg-source a{
+  display:inline-flex;gap:.45em;align-items:center;min-width:0;font-size:1em;
+  text-decoration:none;color:#252e29;
+}
+.hc789 .rg-source svg{width:1.15em;height:1.15em;flex:none;color:var(--pine)}
+.hc789 .rg-source span{font-size:.83em;color:#71422e;font-weight:640}
+.hc789 .rg-intro{padding:0 1.15em 1em}
+.hc789 .rg-intro .rg-source{padding:.85em 0;justify-content:flex-start;gap:.55em;border-bottom:1px solid var(--stroke)}
+.hc789 .rg-intro .b5-lines>div{grid-template-columns:6em 1fr;gap:.6em}
+.hc789 .rg-handout{border-block:1px solid var(--stroke);padding:.8em 0}
+.hc789 .rg-handout>div{margin-top:.28em}
+.hc789 :is(#guide,#deck) .rg-help{margin-top:.75em;color:#615849;font-size:.9em}
+.hc789 .rg-links{padding:0 1.17em .9em;font-size:.93em;border-bottom:1px solid var(--stroke)}
+.hc789 .rg-demo{background:#f7f5ef;padding:.8em 1.1em}
+.hc789 .rg-label{font-size:.84em;font-weight:640;color:#755c4d;margin:0 0 .55em}
+.hc789 .rg-options{display:flex;background:var(--paper);border:1px solid #c9c6b9}
+.hc789 :is(#guide,#deck) .rg-options button{
+  flex:1;cursor:pointer;font:inherit;font-size:.94em;font-weight:620;line-height:1.35;
+  padding:.57em .24em;min-height:42px;border:none;background:none;color:#493f32;
+}
+.hc789 :is(#guide,#deck) .rg-options button+button{border-left:1px solid #d2cebf}
+.hc789 :is(#guide,#deck) .rg-options button:hover{background:#e6eee6}
+.hc789 :is(#guide,#deck) .rg-options button[aria-pressed=true]{color:white;background:var(--pine)}
+.hc789 .rg-visual{margin:.8em auto .6em}
+.hc789 .rg-visual svg{display:block;max-height:10em}
+.hc789 :is(#guide,#deck) .rg-note{line-height:1.52;font-size:.95em;min-height:3.05em}
+.hc789 .rg-request{
+  border-top:1px solid var(--stroke);display:flex;align-items:flex-start;justify-content:space-between;
+  gap:.5em;padding:.7em 1.1em;position:relative;
+}
+.hc789 .rg-request details{width:100%;min-width:0}
+.hc789 .rg-request summary{font-weight:650;cursor:pointer;color:#753529;line-height:1.45;padding:.56em 0;font-size:.94em}
+.hc789 :is(#guide,#deck) .rg-request pre{
+  margin:.45em 0 0;border-top:1px solid var(--stroke);padding:.85em 0 .1em;
+  white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:inherit;font-size:.97em;line-height:1.66;
+}
+.hc789 :is(#guide,#deck) .rg-request button{
+  background:var(--rust);font:inherit;font-size:.94em;font-weight:650;color:white;border:none;
+  white-space:nowrap;padding:.6em 1em;cursor:pointer;min-height:42px;
+}
+.hc789 :is(#guide,#deck) .rg-request button:hover{background:#64261f}
+.hc789 .rg-request:has(details[open]) summary{padding-right:8em}
+.hc789 .rg-request:has(details[open]) button{position:absolute;right:1.1em}
+.hc789 .rg-role{display:grid;gap:.5em;background:var(--paper);border-left:.25em solid var(--pine);padding:1em 1.2em}
+.hc789 .rg-role div{color:var(--pine);font-size:.88em}
+.hc789 .rg-role strong{font-size:1.16em}
+.hc789 .rg-bars,.hc789 .rg-timeline{display:grid;gap:.62em;padding:.3em .1em}
+.hc789 .rg-bars>div,.hc789 .rg-timeline>div{display:grid;grid-template-columns:2.3em 1fr 5.3em;gap:.74em;align-items:center;font-size:.93em}
+.hc789 .rg-bars>div:first-child{display:flex;justify-content:space-between;border-bottom:1px solid #c7beac;color:#6a4836}
+.hc789 .rg-bars>div>b:last-child{text-align:right}
+.hc789 .rg-bars span,.hc789 .rg-timeline span{position:relative;display:block;height:1em;background:#e6e3d8}
+.hc789 .rg-bars span::after{content:"";position:absolute;left:89.2857%;height:140%;top:-20%;border-left:2px dashed #74553a}
+.hc789 .rg-bars i,.hc789 .rg-timeline i{position:absolute;top:0;bottom:0;left:0}
+.hc789 .rg-timeline>div{grid-template-columns:4.4em 1fr}
+.hc789 .rg-timeline u{position:absolute;top:-62%;height:224%;border-left:2px dashed #73321f}
+.hc789 .rg-retry{display:flex;justify-content:space-between;gap:1.35em;padding:.8em 0}
+.hc789 .rg-retry>div{display:grid;gap:.23em;position:relative;flex:1;text-align:center;padding:.72em 0;background:#dbeae2;color:var(--pine)}
+.hc789 .rg-retry>div+div::before{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-1.35em;width:1.35em;color:#524739}
+.hc789 .rg-retry>div.rg-error{background:#f3ddd0;color:#802b1b}
+.hc789 .rg-retry>div.rg-idle{background:#e6e4db;color:#686359}
+.hc789 .rg-table>div{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:.6em;align-items:baseline;font-size:.96em;padding:.31em .6em}
+.hc789 .rg-table>div+div{border-top:1px solid #dbd8ce}
+.hc789 .rg-table>.rg-current{background:#dbeae2;color:#114d3f;font-weight:700;box-shadow:inset 3px 0 var(--pine)}
+.hc789 .rg-poster{background:#143e37;color:#fffcee;padding:1.15em 1.35em}
+.hc789 .rg-poster>div{font-size:.84em;border-bottom:1px solid #98aa8f;padding-bottom:.48em;display:flex;justify-content:space-between;color:#f3d299}
+.hc789 .rg-poster strong{display:block;font:600 1.6em/1.32 "Noto Serif KR","Batang",serif;letter-spacing:-.05em;margin:.64em 0 .55em}
+.hc789 :is(#guide,#deck) .rg-poster p{color:#f6f1de;font-size:.9em}
+.hc789 .rg-reveal{display:grid;gap:.35em;padding:.8em 1em;background:#fffcf5;border-left:.2em solid #ab6e37}
+.hc789 .rg-reveal div{margin-bottom:.1em;font-weight:680}
+.hc789 :is(#guide,#deck) .rg-reveal p{font-size:.96em}
+.hc789 :is(#guide,#deck) .rg-reveal p:last-child{font-weight:650;color:#83361e}
+.hc789 :is(#guide,#deck) .rg-reveal p.rg-hidden{color:#766954;font-weight:500}
+.hc789 #deck .b5-result:has(.rg-panel,.rg-intro){font-size:clamp(16px,min(1.42vw,2.32vh),26px)}
+.hc789 #deck .rg-request details[open] pre{max-height:22vh;overflow:auto}
+@media(max-width:640px){
+  .hc789 #guide .hero-actions{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:.6em 1.1em}
+  .hc789 .rg-intro .b5-lines>div{display:block}
+  .hc789 .rg-source,.hc789 .rg-links,.hc789 .rg-request,.hc789 .rg-demo,.hc789 .rg-intro{padding-inline:.76em}
+  .hc789 .rg-source{display:grid;gap:.22em}
+  .hc789 .rg-intro .rg-source{display:flex}
+  .hc789 :is(#guide,#deck) .rg-options button{font-size:.9em}
+  .hc789 .rg-retry{font-size:.88em}
+  .hc789 .rg-poster{padding:.9em}
+  .hc789 .rg-poster strong{font-size:1.33em}
+  .hc789 .rg-request:has(details[open]) button{right:.8em}
+}
+@media print{
+  .hc789 .rg-options button[aria-pressed=false],.hc789 .rg-request button{display:none}
+  .hc789 .rg-panel,.hc789 .rg-intro{break-inside:avoid}
+}
+.hc789 #guide .rg-jump{
+  display:grid; margin-top:1.25em; border-top:1px solid #cfc7b9;
+}
+.hc789 #guide .rg-jump a{
+  display:grid; grid-template-columns:1.7em 1fr 1em; gap:.3em; align-items:center;
+  padding:.7em .1em; border-bottom:1px solid #d9d1c3;
+  color:#185747; font-size:1em; font-weight:650; line-height:1.42; text-decoration:none;
+}
+.hc789 #guide .rg-jump a span{font-size:.87em;color:#86382c;font-variant-numeric:tabular-nums}
+.hc789 #guide .rg-jump a:hover{background:#f2eee5;color:#80352a}
+@media(max-height:660px) and (min-width:981px){
+  .hc789 #guide #github .chapter-sticky{position:static}
+  .hc789 #deck .rg-visual svg{max-height:8em}
+}
